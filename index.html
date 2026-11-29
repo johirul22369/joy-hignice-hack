@@ -196,7 +196,7 @@
             position: fixed;
             top: 85px;
             left: 24px;
-            width: 212px;
+            width: 204px;
             max-width: calc(100vw - 48px);
             display: none;
             z-index: 9999;
@@ -243,7 +243,7 @@
         }
 
         .term-brand {
-            font-size: 8.2px;
+            font-size: 8px;
             color: #00ff66;
             white-space: nowrap;
             overflow: hidden;
@@ -251,12 +251,12 @@
         }
 
         .term-market {
-            font-size: 6.5px;
+            font-size: 6.2px;
             color: #00e5ff;
         }
 
         .mini-hide {
-            font-size: 6.5px;
+            font-size: 6.2px;
             padding: 2px 5px;
             border-radius: 4px;
             border: 1px solid #ff3b5c;
@@ -282,7 +282,7 @@
             display: flex;
             align-items: center;
             gap: 5px;
-            font-size: 7px;
+            font-size: 6.8px;
             color: #ffae00;
         }
 
@@ -304,7 +304,7 @@
         }
 
         .srv-connect-btn {
-            font-size: 6.5px;
+            font-size: 6.2px;
             padding: 3px 7px;
             border-radius: 5px;
             border: 1px solid #00ff66;
@@ -327,7 +327,7 @@
             border-radius: 7px;
             padding: 4.5px 6px;
             margin-bottom: 5px;
-            font-size: 6.5px;
+            font-size: 6.3px;
             line-height: 1.35;
             color: #4ade80;
             height: 44px;
@@ -355,17 +355,17 @@
         }
 
         .locked-text {
-            font-size: 7.5px;
+            font-size: 7.2px;
             color: #ffae00;
             margin-bottom: 4px;
         }
 
         .locked-sub {
-            font-size: 6.2px;
+            font-size: 6px;
             color: #94a3b8;
         }
 
-        /* কানেক্ট হওয়ার পর লাইভ ইনজেক্ট ভিউ */
+        /* সিঙ্গেল অ্যাক্টিভ টার্গেট ডিসপ্লে (শুধু BIG অথবা শুধু SMALL) */
         .active-exploit-view {
             display: none;
         }
@@ -374,7 +374,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 6.8px;
+            font-size: 6.5px;
             padding: 3px 6px;
             margin-bottom: 5px;
             border-radius: 6px;
@@ -388,60 +388,58 @@
             background: #00ff66;
             padding: 1px 5px;
             border-radius: 4px;
-            font-size: 6.8px;
+            font-size: 6.5px;
         }
 
-        .exploit-grid {
-            display: grid;
-            grid-template-columns: 0.9fr 1.2fr 0.9fr;
-            gap: 4px;
-            align-items: center;
+        .single-target-stage {
+            border-radius: 10px;
+            padding: 8px 6px;
             margin-bottom: 5px;
-        }
-
-        .sig-box {
-            border-radius: 8px;
-            padding: 6px 2px;
             text-align: center;
-            background: #030705;
-            border: 1px solid #143622;
+            background: #010503;
+            border: 1.3px solid #144327;
         }
 
-        .sig-box.hit-big {
+        .single-target-stage.mode-big {
             border-color: #00ff66;
-            background: rgba(0, 255, 102, 0.14);
-            box-shadow: 0 0 10px rgba(0, 255, 102, 0.35);
+            background: radial-gradient(circle at top, rgba(0, 255, 102, 0.16), #010503 75%);
         }
 
-        .sig-box.hit-small {
+        .single-target-stage.mode-small {
             border-color: #00e5ff;
-            background: rgba(0, 229, 255, 0.14);
-            box-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+            background: radial-gradient(circle at top, rgba(0, 229, 255, 0.16), #010503 75%);
         }
 
-        .sig-label {
-            font-size: 8.5px;
+        .target-badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 12px;
+            border-radius: 6px;
+            margin-bottom: 2px;
+            background: rgba(255, 255, 255, 0.06);
             color: #ffffff;
         }
 
-        .sig-range {
-            font-size: 6px;
+        .mode-big .target-badge {
+            color: #00ff66;
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.65);
+        }
+
+        .mode-small .target-badge {
+            color: #00e5ff;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.65);
+        }
+
+        .target-sub {
+            font-size: 6.2px;
             color: #94a3b8;
+            margin-bottom: 6px;
         }
-
-        .sig-state {
-            font-size: 5.8px;
-            margin-top: 2px;
-            color: #64748b;
-        }
-
-        .hit-big .sig-state { color: #00ff66; }
-        .hit-small .sig-state { color: #00e5ff; }
 
         .node-wheel {
             position: relative;
-            width: 52px;
-            height: 52px;
+            width: 54px;
+            height: 54px;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -452,20 +450,24 @@
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            border: 1.5px dashed #00ff66;
+            border: 1.6px dashed #00ff66;
             animation: spinFast 4s linear infinite;
+        }
+
+        .mode-small .wheel-ring {
+            border-color: #00e5ff;
         }
 
         .node-num {
             position: relative;
             z-index: 2;
-            width: 30px;
-            height: 30px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 13px;
+            font-size: 14px;
             color: #ffffff;
             border: 1.5px solid #ffffff;
         }
@@ -549,7 +551,7 @@
                 </button>
             </div>
 
-            <!-- লাইভ হ্যাকার কনসোল লগ -->
+            <!-- লাইভ হ্যাকার লগ কনসোল -->
             <div class="live-console" id="hacker-console">
                 <div class="console-line">$ init joy_boss_root --market=wingo30s</div>
                 <div class="console-line">[IDLE] waiting for wingo socket link...</div>
@@ -562,29 +564,20 @@
                 <div class="locked-sub">CONNECT বাটনে চাপ দিয়ে Wingo সার্ভার হ্যাক ও সিঙ্ক চালু করুন</div>
             </div>
 
-            <!-- কানেক্ট হওয়ার পর লাইভ ডিক্রিপ্ট ভিউ -->
+            <!-- কানেক্ট হওয়ার পর শুধু একটি (BIG অথবা SMALL) লাইভ ভিউ -->
             <div class="active-exploit-view" id="active-state">
                 <div class="meta-strip">
                     <span id="period-val" onclick="ExploitEngine.copyPeriod()" style="cursor:pointer;">#--------</span>
                     <span class="timer-pill cyber-title" id="sec-left">30s</span>
                 </div>
 
-                <div class="exploit-grid">
-                    <div class="sig-box" id="box-big">
-                        <div class="sig-label cyber-title">BIG</div>
-                        <div class="sig-range">5 - 9</div>
-                        <div class="sig-state" id="st-big">STANDBY</div>
-                    </div>
+                <div class="single-target-stage mode-big" id="target-stage">
+                    <div class="target-badge cyber-title" id="target-mode-title">BIG</div>
+                    <div class="target-sub cyber-title" id="target-mode-range">RANGE: 5 - 9</div>
 
                     <div class="node-wheel">
                         <div class="wheel-ring"></div>
                         <div class="node-num n-green cyber-title" id="orb-digit">-</div>
-                    </div>
-
-                    <div class="sig-box" id="box-small">
-                        <div class="sig-label cyber-title">SMALL</div>
-                        <div class="sig-range">0 - 4</div>
-                        <div class="sig-state" id="st-small">STANDBY</div>
                     </div>
                 </div>
 
@@ -601,7 +594,7 @@
     <script>
         const SYS_CFG = {
             pass: "Zahirul22369",
-            storageKey: "joy_boss_hacker_shell_v1",
+            storageKey: "joy_boss_hacker_shell_v2",
             duration: 30,
             offset: 50000,
             salt: 0x9E3779B9
@@ -613,8 +606,7 @@
             connecting: false,
             lastPeriod: "",
             currentSignal: { type: "BIG", num: 7, acc: 94, color: "GREEN" },
-            loopStarted: false,
-            logTimer: null
+            loopStarted: false
         };
 
         const ConsoleLog = (() => {
@@ -887,19 +879,17 @@
                     AppCtx.currentSignal = calcSignal(slot, dSeed);
                 }
 
+                const stage = document.getElementById("target-stage");
+                const modeTitle = document.getElementById("target-mode-title");
+                const modeRange = document.getElementById("target-mode-range");
                 const orb = document.getElementById("orb-digit");
-                const bigBox = document.getElementById("box-big");
-                const smallBox = document.getElementById("box-small");
-                const bigSt = document.getElementById("st-big");
-                const smallSt = document.getElementById("st-small");
 
                 if (elapsed <= 2) {
+                    stage.className = "single-target-stage";
+                    modeTitle.textContent = "SCANNING";
+                    modeRange.textContent = "HOOKING WINGO NODE...";
                     orb.innerText = "..";
                     orb.className = "node-num n-violet cyber-title";
-                    bigBox.className = "sig-box";
-                    smallBox.className = "sig-box";
-                    bigSt.textContent = "HOOKING";
-                    smallSt.textContent = "HOOKING";
                     document.getElementById("stream-color").textContent = "DECRYPTING...";
                     document.getElementById("stream-acc").textContent = "PACKET SYNC";
                     ConsoleLog.push([
@@ -909,14 +899,14 @@
                     ]);
                 } else {
                     const s = AppCtx.currentSignal;
+                    const isBig = s.type === "BIG";
+
+                    stage.className = `single-target-stage ${isBig ? "mode-big" : "mode-small"}`;
+                    modeTitle.textContent = isBig ? "BIG" : "SMALL";
+                    modeRange.textContent = isBig ? "RANGE: 5 - 9" : "RANGE: 0 - 4";
+
                     orb.innerText = String(s.num);
                     orb.className = `node-num ${s.cls} cyber-title`;
-
-                    const isBig = s.type === "BIG";
-                    bigBox.className = `sig-box ${isBig ? "hit-big" : ""}`;
-                    smallBox.className = `sig-box ${!isBig ? "hit-small" : ""}`;
-                    bigSt.textContent = isBig ? "LOCKED" : "PASS";
-                    smallSt.textContent = !isBig ? "LOCKED" : "PASS";
 
                     document.getElementById("stream-color").textContent = `NODE: ${s.name}`;
                     document.getElementById("stream-acc").textContent = `SYNC: ${s.acc}%`;
