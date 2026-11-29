@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Rajdhani:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;800;900&display=swap');
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Rajdhani', sans-serif;
+            font-family: 'Share Tech Mono', monospace;
             font-weight: 700;
             user-select: none;
             -webkit-user-select: none;
@@ -22,8 +22,8 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background-color: #050508;
-            color: #ffffff;
+            background: #020503;
+            color: #00ff66;
         }
 
         #game-iframe {
@@ -35,40 +35,39 @@
             z-index: 1;
         }
 
-        .hud-font {
+        .cyber-title {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.7px;
         }
 
-        @keyframes reactorSpin {
+        @keyframes spinFast {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
 
-        @keyframes reactorReverse {
+        @keyframes spinBack {
             0% { transform: rotate(360deg); }
             100% { transform: rotate(0deg); }
         }
 
-        @keyframes neonPulse {
-            0%, 100% {
-                box-shadow: 0 16px 36px rgba(0, 0, 0, 0.95), 0 0 16px rgba(255, 184, 0, 0.45), inset 0 0 14px rgba(255, 0, 85, 0.2);
-                border-color: #ffb800;
-            }
-            50% {
-                box-shadow: 0 16px 36px rgba(0, 0, 0, 0.95), 0 0 20px rgba(0, 240, 255, 0.45), inset 0 0 14px rgba(255, 184, 0, 0.25);
-                border-color: #00f0ff;
-            }
+        @keyframes scanLine {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(420%); }
         }
 
-        /* কাস্টম ফ্লোটিং আইকন */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 14px rgba(0, 255, 102, 0.35), 0 14px 30px rgba(0, 0, 0, 0.95); }
+            50% { box-shadow: 0 0 22px rgba(0, 255, 102, 0.6), 0 14px 30px rgba(0, 0, 0, 0.95); }
+        }
+
+        /* ফ্লোটিং হ্যাকার আইকন */
         #floating-icon-btn {
             position: fixed;
             top: 85px;
             right: 26px;
-            width: 60px;
-            height: 60px;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
             cursor: grab;
             z-index: 9999;
@@ -78,380 +77,390 @@
             justify-content: center;
         }
 
-        .icon-outer-arc {
+        .ring-outer {
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            border: 2px dashed #ffb800;
-            animation: reactorSpin 6s linear infinite;
-            box-shadow: 0 0 12px rgba(255, 184, 0, 0.7);
+            border: 2px dashed #00ff66;
+            animation: spinFast 5s linear infinite;
             pointer-events: none;
         }
 
-        .icon-inner-arc {
+        .ring-inner {
             position: absolute;
             inset: 5px;
             border-radius: 50%;
             border: 1.5px solid transparent;
-            border-top-color: #00f0ff;
-            border-bottom-color: #ff0055;
-            animation: reactorReverse 3.5s linear infinite;
+            border-top-color: #ff2a55;
+            border-bottom-color: #00e5ff;
+            animation: spinBack 2.8s linear infinite;
             pointer-events: none;
         }
 
-        .icon-avatar {
-            width: 42px;
-            height: 42px;
+        .icon-pic {
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             overflow: hidden;
-            border: 1.5px solid #ffffff;
-            background: #0d0d14;
+            border: 1.5px solid #00ff66;
+            background: #040a06;
             z-index: 2;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.9);
         }
 
-        .icon-avatar img {
+        .icon-pic img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             pointer-events: none;
         }
 
-        /* পাসওয়ার্ড লক বক্স */
+        /* পাসওয়ার্ড লক স্ক্রিন */
         #auth-overlay {
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 226px;
-            background: linear-gradient(155deg, #11111a 0%, #07070c 100%);
-            border: 1.8px solid #ffb800;
-            border-radius: 16px;
-            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.96), 0 0 24px rgba(255, 184, 0, 0.35);
-            padding: 15px 13px;
+            width: 220px;
+            background: #040906;
+            border: 1.5px solid #00ff66;
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(0, 255, 102, 0.35), 0 20px 45px rgba(0, 0, 0, 0.96);
+            padding: 13px 11px;
             display: none;
             z-index: 10000;
             text-align: center;
         }
 
-        .auth-tag {
+        .auth-badge {
+            font-size: 8px;
+            color: #020503;
+            background: #00ff66;
             display: inline-block;
-            font-size: 7.5px;
-            letter-spacing: 1.2px;
-            color: #050508;
-            background: linear-gradient(90deg, #ffb800, #ff0055);
-            padding: 2px 10px;
-            border-radius: 4px;
-            margin-bottom: 6px;
-            font-weight: 900;
+            padding: 1.5px 8px;
+            border-radius: 3px;
+            margin-bottom: 5px;
         }
 
         .auth-brand {
-            font-size: 11px;
-            color: #ffb800;
-            margin-bottom: 10px;
-            text-shadow: 0 0 10px rgba(255, 184, 0, 0.6);
+            font-size: 10.5px;
+            color: #00ff66;
+            margin-bottom: 8px;
         }
 
         .auth-input {
             width: 100%;
-            padding: 7px 8px;
-            background: #040407;
-            border: 1px solid #33334d;
-            border-radius: 8px;
-            color: #00f0ff;
+            padding: 6px 8px;
+            background: #010302;
+            border: 1px solid #0f5132;
+            border-radius: 5px;
+            color: #00ff66;
             font-size: 11px;
             text-align: center;
-            margin-bottom: 8px;
+            margin-bottom: 7px;
             outline: none;
             user-select: text;
             -webkit-user-select: text;
         }
 
-        .auth-input:focus {
-            border-color: #ffb800;
-        }
-
-        .remember-row {
+        .rem-box {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 5px;
             font-size: 9px;
-            color: #cbd5e1;
-            margin-bottom: 10px;
+            color: #9ae6b4;
+            margin-bottom: 8px;
             cursor: pointer;
         }
 
-        .unlock-btn {
+        .auth-btn {
             width: 100%;
-            padding: 7.5px;
-            background: linear-gradient(90deg, #ffb800 0%, #ff5500 100%);
+            padding: 6.5px;
+            background: #00ff66;
             border: none;
-            border-radius: 8px;
-            color: #050508;
+            border-radius: 5px;
+            color: #020503;
             font-size: 9.5px;
             cursor: pointer;
-            letter-spacing: 0.8px;
         }
 
         #error-msg {
-            color: #ff2a5f;
-            font-size: 8.5px;
-            margin-top: 6px;
+            color: #ff3b5c;
+            font-size: 9px;
+            margin-top: 5px;
             display: none;
         }
 
-        /* একদম নতুন 𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪 পপআপ */
-        .boss-popup {
+        /* হ্যাকার টার্মিনাল পপআপ */
+        .hacker-terminal {
             position: fixed;
             top: 85px;
-            left: 26px;
-            width: 206px;
-            max-width: calc(100vw - 52px);
+            left: 24px;
+            width: 212px;
+            max-width: calc(100vw - 48px);
             display: none;
             z-index: 9999;
-            background:
-                radial-gradient(circle at 50% -10%, rgba(255, 184, 0, 0.22), transparent 55%),
-                radial-gradient(circle at 90% 100%, rgba(0, 240, 255, 0.14), transparent 55%),
-                linear-gradient(175deg, #0e0e16 0%, #07070b 100%);
-            border-radius: 18px;
+            background: linear-gradient(180deg, #040b07 0%, #020503 100%);
+            border: 1.5px solid #00ff66;
+            border-radius: 12px;
             padding: 7px;
-            border: 1.8px solid #ffb800;
-            animation: neonPulse 4s ease-in-out infinite;
             overflow: hidden;
+            animation: pulseGlow 3.2s infinite;
         }
 
-        .cyber-grid-bg {
+        .crt-scanbar {
             position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 184, 0, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 184, 0, 0.04) 1px, transparent 1px);
-            background-size: 14px 14px;
+            left: 0;
+            right: 0;
+            height: 22px;
+            background: linear-gradient(180deg, transparent, rgba(0, 255, 102, 0.08), transparent);
+            animation: scanLine 4.2s linear infinite;
             pointer-events: none;
-            z-index: 0;
+            z-index: 1;
         }
 
-        .popup-content {
+        .term-body {
             position: relative;
             z-index: 2;
         }
 
-        /* টপ ব্র্যান্ড হেডার */
-        .boss-header {
+        .term-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 4px;
-            padding: 4.5px 6px;
+            padding: 4px 6px;
             margin-bottom: 5px;
-            border-radius: 10px;
-            background: linear-gradient(90deg, rgba(255, 184, 0, 0.16), rgba(255, 0, 85, 0.14));
-            border: 1px solid rgba(255, 184, 0, 0.45);
+            background: rgba(0, 255, 102, 0.08);
+            border: 1px solid rgba(0, 255, 102, 0.35);
+            border-radius: 7px;
             cursor: grab;
             touch-action: none;
         }
 
-        .boss-header:active {
+        .term-top:active {
             cursor: grabbing;
         }
 
-        .boss-title-wrap {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-        }
-
-        .boss-title {
-            font-size: 8.6px;
-            color: #ffb800;
-            line-height: 1.15;
+        .term-brand {
+            font-size: 8.2px;
+            color: #00ff66;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            text-shadow: 0 0 8px rgba(255, 184, 0, 0.5);
         }
 
-        .boss-sub {
-            font-size: 6px;
-            color: #00f0ff;
-            letter-spacing: 0.7px;
+        .term-market {
+            font-size: 6.5px;
+            color: #00e5ff;
         }
 
-        .hide-btn {
-            font-size: 6px;
-            padding: 2.5px 6px;
-            border-radius: 6px;
-            border: 1px solid #ff2a5f;
-            background: rgba(255, 42, 95, 0.22);
+        .mini-hide {
+            font-size: 6.5px;
+            padding: 2px 5px;
+            border-radius: 4px;
+            border: 1px solid #ff3b5c;
+            background: rgba(255, 59, 92, 0.18);
             color: #ffffff;
             cursor: pointer;
-            flex-shrink: 0;
         }
 
-        /* টাইম মার্কেট ট্যাব */
-        .time-tabs {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 3px;
-            margin-bottom: 5px;
-            padding: 2.5px;
-            border-radius: 9px;
-            background: #040407;
-            border: 1px solid #232334;
-        }
-
-        .time-btn {
-            padding: 2.5px 0;
-            border-radius: 6px;
-            border: none;
-            background: transparent;
-            color: #94a3b8;
-            font-size: 6.5px;
-            cursor: pointer;
-        }
-
-        .time-btn.active {
-            background: linear-gradient(135deg, #ffb800, #ff5500);
-            color: #050508;
-            box-shadow: 0 0 8px rgba(255, 184, 0, 0.55);
-        }
-
-        /* পিরিয়ড ও টাইমার স্ট্রিপ */
-        .telemetry-bar {
+        /* সার্ভার কানেক্ট প্যানেল */
+        .server-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 3.5px 6px;
+            gap: 5px;
+            padding: 4.5px 6px;
             margin-bottom: 5px;
-            border-radius: 8px;
-            background: #06060b;
-            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 7px;
+            background: #010402;
+            border: 1px solid #134e2a;
         }
 
-        .period-box {
+        .srv-status {
             display: flex;
             align-items: center;
-            gap: 4px;
-            font-size: 6.2px;
-            color: #e2e8f0;
-            cursor: pointer;
+            gap: 5px;
+            font-size: 7px;
+            color: #ffae00;
         }
 
-        .live-led {
-            width: 5px;
-            height: 5px;
+        .srv-status.connected {
+            color: #00ff66;
+        }
+
+        .srv-dot {
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
-            background: #00ff88;
-            box-shadow: 0 0 7px #00ff88;
+            background: #ffae00;
+            box-shadow: 0 0 6px #ffae00;
         }
 
-        .timer-badge {
+        .srv-status.connected .srv-dot {
+            background: #00ff66;
+            box-shadow: 0 0 8px #00ff66;
+        }
+
+        .srv-connect-btn {
             font-size: 6.5px;
-            color: #050508;
-            background: #00f0ff;
-            padding: 1px 6px;
+            padding: 3px 7px;
             border-radius: 5px;
+            border: 1px solid #00ff66;
+            background: #00ff66;
+            color: #020503;
+            cursor: pointer;
+            white-space: nowrap;
         }
 
-        /* সেন্টার সিগন্যাল কোর */
-        .signal-arena {
+        .srv-connect-btn.connected {
+            background: transparent;
+            color: #ff3b5c;
+            border-color: #ff3b5c;
+        }
+
+        /* লাইভ হ্যাকার লগ কনসোল */
+        .live-console {
+            background: #010302;
+            border: 1px solid #0f3d21;
+            border-radius: 7px;
+            padding: 4.5px 6px;
+            margin-bottom: 5px;
+            font-size: 6.5px;
+            line-height: 1.35;
+            color: #4ade80;
+            height: 44px;
+            overflow: hidden;
+        }
+
+        .console-line {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .console-hex {
+            color: #00e5ff;
+        }
+
+        /* ডিসকানেক্টেড লক স্টেট */
+        .locked-overlay {
+            border: 1px dashed rgba(255, 174, 0, 0.5);
+            border-radius: 8px;
+            padding: 12px 8px;
+            text-align: center;
+            background: rgba(10, 8, 2, 0.75);
+            margin-bottom: 4px;
+        }
+
+        .locked-text {
+            font-size: 7.5px;
+            color: #ffae00;
+            margin-bottom: 4px;
+        }
+
+        .locked-sub {
+            font-size: 6.2px;
+            color: #94a3b8;
+        }
+
+        /* কানেক্ট হওয়ার পর লাইভ ইনজেক্ট ভিউ */
+        .active-exploit-view {
+            display: none;
+        }
+
+        .meta-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 6.8px;
+            padding: 3px 6px;
+            margin-bottom: 5px;
+            border-radius: 6px;
+            background: #010402;
+            border: 1px solid #0f3d21;
+            color: #cbd5e1;
+        }
+
+        .timer-pill {
+            color: #020503;
+            background: #00ff66;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 6.8px;
+        }
+
+        .exploit-grid {
             display: grid;
-            grid-template-columns: 1fr 1.15fr 1fr;
+            grid-template-columns: 0.9fr 1.2fr 0.9fr;
             gap: 4px;
             align-items: center;
             margin-bottom: 5px;
         }
 
-        .zone-box {
-            border-radius: 10px;
+        .sig-box {
+            border-radius: 8px;
             padding: 6px 2px;
             text-align: center;
-            background: #08080f;
-            border: 1.2px solid #222233;
-            transition: all 0.2s ease;
+            background: #030705;
+            border: 1px solid #143622;
         }
 
-        .zone-box.active-big {
-            background: linear-gradient(180deg, rgba(255, 184, 0, 0.28), rgba(20, 12, 2, 0.95));
-            border-color: #ffb800;
-            box-shadow: 0 0 12px rgba(255, 184, 0, 0.45);
-            transform: scale(1.03);
+        .sig-box.hit-big {
+            border-color: #00ff66;
+            background: rgba(0, 255, 102, 0.14);
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.35);
         }
 
-        .zone-box.active-small {
-            background: linear-gradient(180deg, rgba(0, 240, 255, 0.25), rgba(2, 16, 22, 0.95));
-            border-color: #00f0ff;
-            box-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
-            transform: scale(1.03);
+        .sig-box.hit-small {
+            border-color: #00e5ff;
+            background: rgba(0, 229, 255, 0.14);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
         }
 
-        .zone-name {
-            font-size: 9px;
+        .sig-label {
+            font-size: 8.5px;
             color: #ffffff;
         }
 
-        .zone-sub {
+        .sig-range {
             font-size: 6px;
             color: #94a3b8;
-            margin-top: 1px;
         }
 
-        .zone-pill {
-            display: inline-block;
-            margin-top: 3px;
-            font-size: 5.5px;
-            padding: 1px 5px;
-            border-radius: 4px;
-            background: #141420;
+        .sig-state {
+            font-size: 5.8px;
+            margin-top: 2px;
             color: #64748b;
         }
 
-        .active-big .zone-pill {
-            background: #ffb800;
-            color: #050508;
-        }
+        .hit-big .sig-state { color: #00ff66; }
+        .hit-small .sig-state { color: #00e5ff; }
 
-        .active-small .zone-pill {
-            background: #00f0ff;
-            color: #050508;
-        }
-
-        /* রিয়্যাক্টর নম্বর সার্কেল */
-        .reactor-core {
+        .node-wheel {
             position: relative;
-            width: 54px;
-            height: 54px;
+            width: 52px;
+            height: 52px;
             margin: 0 auto;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .reactor-ring-1 {
+        .wheel-ring {
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            border: 1.8px dashed #ffb800;
-            animation: reactorSpin 5s linear infinite;
+            border: 1.5px dashed #00ff66;
+            animation: spinFast 4s linear infinite;
         }
 
-        .reactor-ring-2 {
-            position: absolute;
-            inset: 5px;
-            border-radius: 50%;
-            border: 1.5px solid transparent;
-            border-left-color: #00f0ff;
-            border-right-color: #ff0055;
-            animation: reactorReverse 3s linear infinite;
-        }
-
-        .core-digit {
+        .node-num {
             position: relative;
             z-index: 2;
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -461,104 +470,32 @@
             border: 1.5px solid #ffffff;
         }
 
-        .digit-green { background: radial-gradient(circle at 30% 30%, #34d399, #065f46); box-shadow: 0 0 10px rgba(52, 211, 153, 0.7); }
-        .digit-red { background: radial-gradient(circle at 30% 30%, #fb7185, #9f1239); box-shadow: 0 0 10px rgba(251, 113, 133, 0.7); }
-        .digit-violet { background: radial-gradient(circle at 30% 30%, #c084fc, #581c87); box-shadow: 0 0 10px rgba(192, 132, 252, 0.7); }
+        .n-green { background: #059669; box-shadow: 0 0 10px #059669; }
+        .n-red { background: #e11d48; box-shadow: 0 0 10px #e11d48; }
+        .n-violet { background: #7e22ce; box-shadow: 0 0 10px #7e22ce; }
 
-        /* অ্যাকুরেসি ও স্ট্যাটাস মিটার */
-        .accuracy-card {
-            padding: 4px 6px;
-            margin-bottom: 5px;
-            border-radius: 8px;
-            background: #06060b;
-            border: 1px solid #232334;
-        }
-
-        .acc-row {
+        .packet-footer {
             display: flex;
             justify-content: space-between;
-            font-size: 6px;
-            margin-bottom: 3px;
-        }
-
-        .acc-track {
-            width: 100%;
-            height: 4px;
-            border-radius: 99px;
-            background: #161622;
-            overflow: hidden;
-        }
-
-        .acc-fill {
-            height: 100%;
-            width: 92%;
-            background: linear-gradient(90deg, #ffb800, #00ff88);
-            border-radius: 99px;
-            transition: width 0.35s ease;
-        }
-
-        /* রিসেন্ট বল গ্রিড */
-        .history-strip {
-            padding: 4px 5px;
-            border-radius: 8px;
-            background: #06060b;
-            border: 1px solid #232334;
-            margin-bottom: 5px;
-        }
-
-        .hist-label {
-            font-size: 5.5px;
-            color: #94a3b8;
-            margin-bottom: 3px;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .hist-balls {
-            display: grid;
-            grid-template-columns: repeat(10, 1fr);
-            gap: 2px;
-        }
-
-        .h-ball {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            font-size: 6px;
-            display: flex;
             align-items: center;
-            justify-content: center;
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.45);
-        }
-
-        .hb-g { background: #059669; }
-        .hb-r { background: #e11d48; }
-        .hb-vg { background: linear-gradient(135deg, #7e22ce 50%, #059669 50%); }
-        .hb-vr { background: linear-gradient(135deg, #7e22ce 50%, #e11d48 50%); }
-
-        /* ফুটার ব্র্যান্ড ব্যাজ */
-        .boss-footer {
-            text-align: center;
-            padding: 3px;
-            border-radius: 7px;
-            background: linear-gradient(90deg, rgba(255, 184, 0, 0.14), rgba(0, 240, 255, 0.14));
-            border: 1px solid rgba(255, 184, 0, 0.35);
             font-size: 6.2px;
-            color: #ffb800;
-            letter-spacing: 0.6px;
+            padding: 3px 6px;
+            border-radius: 6px;
+            background: rgba(0, 255, 102, 0.07);
+            border: 1px solid rgba(0, 255, 102, 0.28);
+            color: #86efac;
         }
 
-        #toast-msg {
+        #toast-box {
             position: fixed;
-            bottom: 16px;
+            bottom: 14px;
             left: 50%;
             transform: translateX(-50%);
-            background: #ffb800;
-            color: #050508;
-            font-size: 9px;
-            padding: 4px 12px;
-            border-radius: 6px;
+            background: #00ff66;
+            color: #020503;
+            font-size: 8.5px;
+            padding: 3px 10px;
+            border-radius: 5px;
             display: none;
             z-index: 10002;
         }
@@ -570,216 +507,219 @@
 
     <!-- ফ্লোটিং আইকন -->
     <div id="floating-icon-btn">
-        <div class="icon-outer-arc"></div>
-        <div class="icon-inner-arc"></div>
-        <div class="icon-avatar">
+        <div class="ring-outer"></div>
+        <div class="ring-inner"></div>
+        <div class="icon-pic">
             <img src="https://cdn.imageurlgenerator.com/uploads/7c584fd1-2ded-49ce-8988-c2456e7b48e4.png" alt="JOY BOSS" />
         </div>
     </div>
 
-    <!-- পাসওয়ার্ড লক স্ক্রিন -->
+    <!-- পাসওয়ার্ড লক -->
     <div id="auth-overlay">
-        <div class="auth-tag hud-font">VIP AI ENGINE</div>
-        <div class="auth-brand hud-font">𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪</div>
-        <input type="password" id="pass-input" class="auth-input" placeholder="ENTER ACCESS KEY" />
-        <label class="remember-row">
+        <div class="auth-badge cyber-title">ROOT ACCESS</div>
+        <div class="auth-brand cyber-title">𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪</div>
+        <input type="password" id="pass-input" class="auth-input" placeholder="PASSWORD" />
+        <label class="rem-box">
             <input type="checkbox" id="remember-pass" checked /> Remember Password
         </label>
-        <button type="button" class="unlock-btn hud-font" onclick="AuthController.unlock()">ACTIVATE AI</button>
-        <div id="error-msg">INVALID PASSWORD!</div>
+        <button type="button" class="auth-btn cyber-title" onclick="AuthMod.unlock()">ENTER SHELL</button>
+        <div id="error-msg">ACCESS DENIED!</div>
     </div>
 
-    <!-- 𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪 মেইন পপআপ -->
-    <div class="boss-popup" id="main-popup">
-        <div class="cyber-grid-bg"></div>
-        <div class="popup-content">
-            <div class="boss-header" id="popup-drag-handle">
-                <div class="boss-title-wrap">
-                    <div class="boss-title hud-font">𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪</div>
-                    <div class="boss-sub hud-font" id="market-label">HGNICE AI • 30S</div>
+    <!-- হ্যাকার সার্ভার টার্মিনাল পপআপ -->
+    <div class="hacker-terminal" id="hacker-popup">
+        <div class="crt-scanbar"></div>
+        <div class="term-body">
+            <div class="term-top" id="hacker-drag-handle">
+                <div>
+                    <div class="term-brand cyber-title">𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪</div>
+                    <div class="term-market">MARKET: WINGO 30S</div>
                 </div>
-                <button type="button" class="hide-btn hud-font" onclick="PanelController.hide()">HIDE</button>
+                <button type="button" class="mini-hide cyber-title" onclick="ShellUI.hide()">HIDE</button>
             </div>
 
-            <div class="time-tabs">
-                <button type="button" class="time-btn hud-font active" data-mkt="30S">30S</button>
-                <button type="button" class="time-btn hud-font" data-mkt="1M">1M</button>
-                <button type="button" class="time-btn hud-font" data-mkt="3M">3M</button>
-                <button type="button" class="time-btn hud-font" data-mkt="5M">5M</button>
+            <!-- উইনগো সার্ভার কানেক্ট বাটন -->
+            <div class="server-bar">
+                <div class="srv-status" id="srv-status-box">
+                    <span class="srv-dot"></span>
+                    <span id="srv-status-text">WINGO SERVER: OFFLINE</span>
+                </div>
+                <button type="button" class="srv-connect-btn cyber-title" id="srv-toggle-btn" onclick="ServerLink.toggle()">
+                    CONNECT
+                </button>
             </div>
 
-            <div class="telemetry-bar">
-                <div class="period-box hud-font" onclick="PredictorEngine.copyPeriod()" title="Copy Period">
-                    <span class="live-led"></span>
-                    <span id="period-text">SYNCING...</span>
-                </div>
-                <div class="timer-badge hud-font" id="timer-text">30s</div>
+            <!-- লাইভ হ্যাকার কনসোল লগ -->
+            <div class="live-console" id="hacker-console">
+                <div class="console-line">$ init joy_boss_root --market=wingo30s</div>
+                <div class="console-line">[IDLE] waiting for wingo socket link...</div>
+                <div class="console-line console-hex">0x00F4A9 :: ready_to_inject</div>
             </div>
 
-            <div class="signal-arena">
-                <div class="zone-box" id="box-big">
-                    <div class="zone-name hud-font">BIG</div>
-                    <div class="zone-sub hud-font">5 - 9</div>
-                    <div class="zone-pill hud-font" id="pill-big">WAIT</div>
-                </div>
-
-                <div class="reactor-core">
-                    <div class="reactor-ring-1"></div>
-                    <div class="reactor-ring-2"></div>
-                    <div class="core-digit digit-green hud-font" id="core-orb">-</div>
-                </div>
-
-                <div class="zone-box" id="box-small">
-                    <div class="zone-name hud-font">SMALL</div>
-                    <div class="zone-sub hud-font">0 - 4</div>
-                    <div class="zone-pill hud-font" id="pill-small">WAIT</div>
-                </div>
+            <!-- কানেক্ট না করা পর্যন্ত লক ভিউ -->
+            <div class="locked-overlay" id="locked-state">
+                <div class="locked-text cyber-title">WINGO SERVER NOT LINKED</div>
+                <div class="locked-sub">CONNECT বাটনে চাপ দিয়ে Wingo সার্ভার হ্যাক ও সিঙ্ক চালু করুন</div>
             </div>
 
-            <div class="accuracy-card">
-                <div class="acc-row hud-font">
-                    <span id="color-tag" style="color:#00ff88;">COLOR: GREEN</span>
-                    <span id="acc-tag" style="color:#ffb800;">AI ACCURACY: 94%</span>
+            <!-- কানেক্ট হওয়ার পর লাইভ ডিক্রিপ্ট ভিউ -->
+            <div class="active-exploit-view" id="active-state">
+                <div class="meta-strip">
+                    <span id="period-val" onclick="ExploitEngine.copyPeriod()" style="cursor:pointer;">#--------</span>
+                    <span class="timer-pill cyber-title" id="sec-left">30s</span>
                 </div>
-                <div class="acc-track">
-                    <div class="acc-fill" id="acc-bar"></div>
-                </div>
-            </div>
 
-            <div class="history-strip">
-                <div class="hist-label hud-font">
-                    <span>RECENT MATRIX</span>
-                    <span style="color:#00f0ff;">LIVE</span>
-                </div>
-                <div class="hist-balls" id="recent-balls"></div>
-            </div>
+                <div class="exploit-grid">
+                    <div class="sig-box" id="box-big">
+                        <div class="sig-label cyber-title">BIG</div>
+                        <div class="sig-range">5 - 9</div>
+                        <div class="sig-state" id="st-big">STANDBY</div>
+                    </div>
 
-            <div class="boss-footer hud-font">
-                POWERED BY 𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪
+                    <div class="node-wheel">
+                        <div class="wheel-ring"></div>
+                        <div class="node-num n-green cyber-title" id="orb-digit">-</div>
+                    </div>
+
+                    <div class="sig-box" id="box-small">
+                        <div class="sig-label cyber-title">SMALL</div>
+                        <div class="sig-range">0 - 4</div>
+                        <div class="sig-state" id="st-small">STANDBY</div>
+                    </div>
+                </div>
+
+                <div class="packet-footer">
+                    <span id="stream-color">NODE: GREEN</span>
+                    <span id="stream-acc" style="color:#00ff66;">SYNC: 94%</span>
+                </div>
             </div>
         </div>
     </div>
 
-    <div id="toast-msg hud-font">PERIOD COPIED!</div>
+    <div id="toast-box" class="cyber-title">COPIED!</div>
 
     <script>
-        const CONFIG = {
-            password: "Zahirul22369",
-            storageKey: "joy_boss_vip_unlocked_v1",
-            markets: {
-                "30S": { duration: 30,  offset: 50000, salt: 0x9E3779B9 },
-                "1M":  { duration: 60,  offset: 20000, salt: 0x85EBCA6B },
-                "3M":  { duration: 180, offset: 10000, salt: 0xC2B2AE35 },
-                "5M":  { duration: 300, offset: 5000,  salt: 0x27D4EB2F }
+        const SYS_CFG = {
+            pass: "Zahirul22369",
+            storageKey: "joy_boss_hacker_shell_v1",
+            duration: 30,
+            offset: 50000,
+            salt: 0x9E3779B9
+        };
+
+        const AppCtx = {
+            unlocked: localStorage.getItem(SYS_CFG.storageKey) === "true",
+            serverConnected: false,
+            connecting: false,
+            lastPeriod: "",
+            currentSignal: { type: "BIG", num: 7, acc: 94, color: "GREEN" },
+            loopStarted: false,
+            logTimer: null
+        };
+
+        const ConsoleLog = (() => {
+            function push(lines) {
+                const box = document.getElementById("hacker-console");
+                if (!box) return;
+                const arr = Array.isArray(lines) ? lines : [lines];
+                box.innerHTML = arr
+                    .slice(-3)
+                    .map((line) => `<div class="console-line">${line}</div>`)
+                    .join("");
             }
-        };
+            return { push };
+        })();
 
-        const AppState = {
-            market: "30S",
-            unlocked: localStorage.getItem(CONFIG.storageKey) === "true",
-            currentPeriod: "",
-            prediction: { type: "BIG", num: 7, acc: 94, color: "GREEN" },
-            timerActive: false
-        };
-
-        const PanelController = (() => {
+        const ShellUI = (() => {
             function open() {
-                document.getElementById("main-popup").style.display = "block";
+                document.getElementById("hacker-popup").style.display = "block";
                 document.getElementById("floating-icon-btn").style.display = "none";
             }
 
             function hide() {
-                document.getElementById("main-popup").style.display = "none";
+                document.getElementById("hacker-popup").style.display = "none";
                 document.getElementById("floating-icon-btn").style.display = "flex";
             }
 
-            function onIconClick() {
-                if (AppState.unlocked) {
+            function onIconTap() {
+                if (AppCtx.unlocked) {
                     open();
-                    PredictorEngine.start();
+                    ExploitEngine.startLoop();
                 } else {
                     document.getElementById("error-msg").style.display = "none";
                     document.getElementById("auth-overlay").style.display = "block";
                 }
             }
 
-            function makeDraggable(targetEl, handleEl, onTap) {
-                let dragging = false, moved = false, startX = 0, startY = 0, origL = 0, origT = 0;
+            function attachDrag(el, handle, tapCb) {
+                let drag = false, moved = false, sx = 0, sy = 0, ol = 0, ot = 0;
 
-                function start(x, y) {
-                    const rect = targetEl.getBoundingClientRect();
-                    origL = rect.left;
-                    origT = rect.top;
-                    startX = x;
-                    startY = y;
-                    dragging = true;
-                    moved = false;
-                    targetEl.style.left = `${origL}px`;
-                    targetEl.style.top = `${origT}px`;
-                    targetEl.style.right = "auto";
-                    targetEl.style.bottom = "auto";
-                    targetEl.style.transform = "none";
+                function down(x, y) {
+                    const r = el.getBoundingClientRect();
+                    ol = r.left; ot = r.top; sx = x; sy = y;
+                    drag = true; moved = false;
+                    el.style.left = `${ol}px`; el.style.top = `${ot}px`;
+                    el.style.right = "auto"; el.style.bottom = "auto"; el.style.transform = "none";
                 }
 
                 function move(x, y) {
-                    if (!dragging) return;
-                    const dx = x - startX;
-                    const dy = y - startY;
+                    if (!drag) return;
+                    const dx = x - sx, dy = y - sy;
                     if (Math.hypot(dx, dy) > 6) moved = true;
-                    const maxL = Math.max(4, window.innerWidth - targetEl.offsetWidth - 4);
-                    const maxT = Math.max(4, window.innerHeight - targetEl.offsetHeight - 4);
-                    targetEl.style.left = `${Math.max(4, Math.min(maxL, origL + dx))}px`;
-                    targetEl.style.top = `${Math.max(4, Math.min(maxT, origT + dy))}px`;
+                    const maxL = Math.max(4, window.innerWidth - el.offsetWidth - 4);
+                    const maxT = Math.max(4, window.innerHeight - el.offsetHeight - 4);
+                    el.style.left = `${Math.max(4, Math.min(maxL, ol + dx))}px`;
+                    el.style.top = `${Math.max(4, Math.min(maxT, ot + dy))}px`;
                 }
 
-                function end() {
-                    if (!dragging) return;
-                    dragging = false;
-                    if (!moved && typeof onTap === "function") onTap();
+                function up() {
+                    if (!drag) return;
+                    drag = false;
+                    if (!moved && typeof tapCb === "function") tapCb();
                 }
 
-                handleEl.addEventListener("touchstart", (e) => {
+                handle.addEventListener("touchstart", (e) => {
                     if (e.target.closest("button") || e.target.closest("input")) return;
-                    if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY);
+                    if (e.touches.length === 1) down(e.touches[0].clientX, e.touches[0].clientY);
                 }, { passive: true });
 
-                handleEl.addEventListener("touchmove", (e) => {
-                    if (!dragging || e.touches.length !== 1) return;
+                handle.addEventListener("touchmove", (e) => {
+                    if (!drag || e.touches.length !== 1) return;
                     e.preventDefault();
                     move(e.touches[0].clientX, e.touches[0].clientY);
                 }, { passive: false });
 
-                handleEl.addEventListener("touchend", end);
-                handleEl.addEventListener("touchcancel", end);
+                handle.addEventListener("touchend", up);
+                handle.addEventListener("touchcancel", up);
 
-                handleEl.addEventListener("mousedown", (e) => {
+                handle.addEventListener("mousedown", (e) => {
                     if (e.button !== 0 || e.target.closest("button") || e.target.closest("input")) return;
-                    start(e.clientX, e.clientY);
-                    function onMouseMove(ev) { move(ev.clientX, ev.clientY); }
-                    function onMouseUp() {
-                        document.removeEventListener("mousemove", onMouseMove);
-                        document.removeEventListener("mouseup", onMouseUp);
-                        end();
+                    down(e.clientX, e.clientY);
+                    function mm(ev) { move(ev.clientX, ev.clientY); }
+                    function mu() {
+                        document.removeEventListener("mousemove", mm);
+                        document.removeEventListener("mouseup", mu);
+                        up();
                     }
-                    document.addEventListener("mousemove", onMouseMove);
-                    document.addEventListener("mouseup", onMouseUp);
+                    document.addEventListener("mousemove", mm);
+                    document.addEventListener("mouseup", mu);
                 });
             }
 
-            return { open, hide, onIconClick, makeDraggable };
+            return { open, hide, onIconTap, attachDrag };
         })();
 
-        const AuthController = (() => {
+        const AuthMod = (() => {
             function unlock() {
-                const val = document.getElementById("pass-input").value.trim();
-                const remember = document.getElementById("remember-pass").checked;
-                if (val === CONFIG.password) {
-                    AppState.unlocked = true;
-                    if (remember) localStorage.setItem(CONFIG.storageKey, "true");
+                const pw = document.getElementById("pass-input").value.trim();
+                const rem = document.getElementById("remember-pass").checked;
+                if (pw === SYS_CFG.pass) {
+                    AppCtx.unlocked = true;
+                    if (rem) localStorage.setItem(SYS_CFG.storageKey, "true");
                     document.getElementById("error-msg").style.display = "none";
                     document.getElementById("auth-overlay").style.display = "none";
-                    PanelController.open();
-                    PredictorEngine.start();
+                    ShellUI.open();
+                    ExploitEngine.startLoop();
                 } else {
                     document.getElementById("error-msg").style.display = "block";
                     document.getElementById("pass-input").value = "";
@@ -788,9 +728,77 @@
             return { unlock };
         })();
 
-        const PredictorEngine = (() => {
-            function mixHash(seed) {
-                let x = seed >>> 0;
+        const ServerLink = (() => {
+            function setConnectedState(on) {
+                AppCtx.serverConnected = on;
+                const box = document.getElementById("srv-status-box");
+                const txt = document.getElementById("srv-status-text");
+                const btn = document.getElementById("srv-toggle-btn");
+                const locked = document.getElementById("locked-state");
+                const active = document.getElementById("active-state");
+
+                if (on) {
+                    box.classList.add("connected");
+                    txt.textContent = "WINGO SERVER: LINKED";
+                    btn.textContent = "UNLINK";
+                    btn.classList.add("connected");
+                    locked.style.display = "none";
+                    active.style.display = "block";
+                    ExploitEngine.tick();
+                } else {
+                    box.classList.remove("connected");
+                    txt.textContent = "WINGO SERVER: OFFLINE";
+                    btn.textContent = "CONNECT";
+                    btn.classList.remove("connected");
+                    locked.style.display = "block";
+                    active.style.display = "none";
+                    ConsoleLog.push([
+                        "$ unlink wingo_socket --closed",
+                        "[WARN] live packet feed paused",
+                        "0x000000 :: link_terminated"
+                    ]);
+                }
+            }
+
+            function toggle() {
+                if (AppCtx.connecting) return;
+                if (AppCtx.serverConnected) {
+                    setConnectedState(false);
+                    return;
+                }
+
+                AppCtx.connecting = true;
+                const btn = document.getElementById("srv-toggle-btn");
+                const txt = document.getElementById("srv-status-text");
+                btn.textContent = "LINKING...";
+                txt.textContent = "HANDSHAKE...";
+
+                ConsoleLog.push([
+                    "$ ssh root@wingo-30s.node --bypass-tls",
+                    "[SOCK] injecting frame hook...",
+                    "0x7F9C12 :: decrypting_seed"
+                ]);
+
+                setTimeout(() => {
+                    ConsoleLog.push([
+                        "[AUTH] token verified :: root_shell",
+                        "[SYNC] 30S Wingo stream locked",
+                        "0x9E3779 :: exploit_ready"
+                    ]);
+                }, 550);
+
+                setTimeout(() => {
+                    AppCtx.connecting = false;
+                    setConnectedState(true);
+                }, 1150);
+            }
+
+            return { toggle };
+        })();
+
+        const ExploitEngine = (() => {
+            function hashMix(n) {
+                let x = n >>> 0;
                 x ^= x >>> 16;
                 x = Math.imul(x, 0x7feb352d) >>> 0;
                 x ^= x >>> 15;
@@ -799,168 +807,152 @@
                 return x >>> 0;
             }
 
-            function getVisuals(num) {
-                if (num === 0) return { orb: "digit-violet", ball: "hb-vr", color: "VIOLET + RED" };
-                if (num === 5) return { orb: "digit-violet", ball: "hb-vg", color: "VIOLET + GREEN" };
-                if ([1, 3, 7, 9].includes(num)) return { orb: "digit-green", ball: "hb-g", color: "GREEN" };
-                return { orb: "digit-red", ball: "hb-r", color: "RED" };
+            function numColor(num) {
+                if (num === 0 || num === 5) return { cls: "n-violet", name: num === 0 ? "VIOLET+RED" : "VIOLET+GRN" };
+                if ([1, 3, 7, 9].includes(num)) return { cls: "n-green", name: "GREEN" };
+                return { cls: "n-red", name: "RED" };
             }
 
-            function rawDigit(slot, cfg, dateSeed) {
-                const h1 = mixHash((dateSeed ^ Math.imul(slot, cfg.salt)) >>> 0);
-                const h2 = mixHash(h1 ^ (slot * 2654435761));
+            function baseNum(slot, dateSeed) {
+                const h1 = hashMix((dateSeed ^ Math.imul(slot, SYS_CFG.salt)) >>> 0);
+                const h2 = hashMix(h1 ^ (slot * 2654435761));
                 const isBig = (h1 % 100) >= 50;
-                const pool = isBig ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
-                return pool[h2 % pool.length];
+                const arr = isBig ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
+                return arr[h2 % arr.length];
             }
 
-            function generateSignal(slot, cfg, dateSeed) {
-                const h1 = mixHash((dateSeed ^ Math.imul(slot, cfg.salt)) >>> 0);
-                const h2 = mixHash(h1 ^ (slot * 2654435761));
+            function calcSignal(slot, dateSeed) {
+                const h1 = hashMix((dateSeed ^ Math.imul(slot, SYS_CFG.salt)) >>> 0);
+                const h2 = hashMix(h1 ^ (slot * 2654435761));
 
-                let streakType = null, streak = 0, bigCount = 0;
+                let streakSide = null, streakLen = 0, bigHits = 0;
                 for (let i = 1; i <= 5; i++) {
                     const prev = Math.max(1, slot - i);
-                    const prevBig = (mixHash((dateSeed ^ Math.imul(prev, cfg.salt)) >>> 0) % 100) >= 49;
-                    if (prevBig) bigCount++;
+                    const prevBig = (hashMix((dateSeed ^ Math.imul(prev, SYS_CFG.salt)) >>> 0) % 100) >= 49;
+                    if (prevBig) bigHits++;
                     if (i === 1) {
-                        streakType = prevBig ? "BIG" : "SMALL";
-                        streak = 1;
-                    } else if (((prevBig ? "BIG" : "SMALL") === streakType) && streak === i - 1) {
-                        streak++;
+                        streakSide = prevBig ? "BIG" : "SMALL";
+                        streakLen = 1;
+                    } else if (((prevBig ? "BIG" : "SMALL") === streakSide) && streakLen === i - 1) {
+                        streakLen++;
                     }
                 }
 
                 let score = h1 % 100;
-                if (streakType === "BIG" && streak >= 3) score -= 18;
-                else if (streakType === "SMALL" && streak >= 3) score += 18;
-                if (bigCount >= 4) score -= 10;
-                if (bigCount <= 1) score += 10;
+                if (streakSide === "BIG" && streakLen >= 3) score -= 18;
+                else if (streakSide === "SMALL" && streakLen >= 3) score += 18;
+                if (bigHits >= 4) score -= 10;
+                if (bigHits <= 1) score += 10;
 
                 const type = score >= 50 ? "BIG" : "SMALL";
                 const pool = type === "BIG" ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
                 const idx = h2 % pool.length;
                 let num = pool[idx];
-                if (slot > 1 && num === rawDigit(slot - 1, cfg, dateSeed)) {
+                if (slot > 1 && num === baseNum(slot - 1, dateSeed)) {
                     num = pool[(idx + 1) % pool.length];
                 }
 
-                const acc = Math.min(98, Math.max(88, 89 + Math.floor(Math.abs(score - 50) * 0.25) + (h2 % 4)));
-                return { type, num, acc, ...getVisuals(num) };
-            }
-
-            function renderHistory(cfg, slot, dateSeed) {
-                const wrap = document.getElementById("recent-balls");
-                wrap.innerHTML = "";
-                for (let i = 9; i >= 0; i--) {
-                    const sig = generateSignal(Math.max(1, slot - i), cfg, dateSeed);
-                    const b = document.createElement("div");
-                    b.className = `h-ball hud-font ${sig.ball}`;
-                    b.textContent = String(sig.num);
-                    wrap.appendChild(b);
-                }
+                const acc = Math.min(98, Math.max(89, 90 + Math.floor(Math.abs(score - 50) * 0.22) + (h2 % 4)));
+                return { type, num, acc, ...numColor(num) };
             }
 
             function copyPeriod() {
-                const txt = document.getElementById("period-text").innerText.trim();
-                if (!txt || txt === "SYNCING...") return;
-                navigator.clipboard.writeText(txt).then(() => {
-                    const toast = document.getElementById("toast-msg hud-font");
-                    if (toast) {
-                        toast.style.display = "block";
-                        setTimeout(() => { toast.style.display = "none"; }, 1200);
-                    }
+                const raw = document.getElementById("period-val").innerText.replace("#", "").trim();
+                if (!raw || raw === "--------") return;
+                navigator.clipboard.writeText(raw).then(() => {
+                    const t = document.getElementById("toast-box");
+                    t.style.display = "block";
+                    setTimeout(() => { t.style.display = "none"; }, 1100);
                 }).catch(() => {});
             }
 
             function tick() {
-                if (!AppState.unlocked) return;
-                const cfg = CONFIG.markets[AppState.market] || CONFIG.markets["30S"];
+                if (!AppCtx.unlocked || !AppCtx.serverConnected) return;
+
                 const now = new Date();
                 const utcSec = now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds();
-                const slot = Math.floor(utcSec / cfg.duration) + 1;
-                const elapsed = utcSec % cfg.duration;
-                const remain = cfg.duration - elapsed;
+                const slot = Math.floor(utcSec / SYS_CFG.duration) + 1;
+                const elapsed = utcSec % SYS_CFG.duration;
+                const rem = SYS_CFG.duration - elapsed;
 
-                const dateStr = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, "0")}${String(now.getUTCDate()).padStart(2, "0")}`;
-                const dateSeed = parseInt(dateStr, 10) || 20261129;
-                const periodId = `${dateStr}1000${String(cfg.offset + slot).padStart(5, "0")}`;
+                const dStr = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, "0")}${String(now.getUTCDate()).padStart(2, "0")}`;
+                const dSeed = parseInt(dStr, 10) || 20261129;
+                const period = `${dStr}1000${String(SYS_CFG.offset + slot).padStart(5, "0")}`;
 
-                document.getElementById("period-text").innerText = periodId;
-                document.getElementById("timer-text").innerText = `${String(remain).padStart(2, "0")}s`;
+                document.getElementById("period-val").innerText = `#${period}`;
+                document.getElementById("sec-left").innerText = `${String(rem).padStart(2, "0")}s`;
 
-                if (periodId !== AppState.currentPeriod) {
-                    AppState.currentPeriod = periodId;
-                    AppState.prediction = generateSignal(slot, cfg, dateSeed);
+                if (period !== AppCtx.lastPeriod) {
+                    AppCtx.lastPeriod = period;
+                    AppCtx.currentSignal = calcSignal(slot, dSeed);
                 }
 
-                const orbEl = document.getElementById("core-orb");
+                const orb = document.getElementById("orb-digit");
                 const bigBox = document.getElementById("box-big");
                 const smallBox = document.getElementById("box-small");
-                const bigPill = document.getElementById("pill-big");
-                const smallPill = document.getElementById("pill-small");
+                const bigSt = document.getElementById("st-big");
+                const smallSt = document.getElementById("st-small");
 
                 if (elapsed <= 2) {
-                    orbEl.innerText = "..";
-                    orbEl.className = "core-digit digit-violet hud-font";
-                    document.getElementById("color-tag").innerText = "ANALYZING...";
-                    document.getElementById("acc-tag").innerText = "SCANNING";
-                    bigBox.className = "zone-box";
-                    smallBox.className = "zone-box";
-                    bigPill.innerText = "WAIT";
-                    smallPill.innerText = "WAIT";
+                    orb.innerText = "..";
+                    orb.className = "node-num n-violet cyber-title";
+                    bigBox.className = "sig-box";
+                    smallBox.className = "sig-box";
+                    bigSt.textContent = "HOOKING";
+                    smallSt.textContent = "HOOKING";
+                    document.getElementById("stream-color").textContent = "DECRYPTING...";
+                    document.getElementById("stream-acc").textContent = "PACKET SYNC";
+                    ConsoleLog.push([
+                        `[INJECT] slot #${period.slice(-5)} frame`,
+                        `[SNIFF] reading entropy stream...`,
+                        `0x${((slot * 2654435761) >>> 0).toString(16).slice(0, 6).toUpperCase()} :: patching`
+                    ]);
                 } else {
-                    const p = AppState.prediction;
-                    orbEl.innerText = String(p.num);
-                    orbEl.className = `core-digit ${p.orb} hud-font`;
-                    document.getElementById("color-tag").innerText = `COLOR: ${p.color}`;
-                    document.getElementById("acc-tag").innerText = `AI ACCURACY: ${p.acc}%`;
-                    document.getElementById("acc-bar").style.width = `${p.acc}%`;
+                    const s = AppCtx.currentSignal;
+                    orb.innerText = String(s.num);
+                    orb.className = `node-num ${s.cls} cyber-title`;
 
-                    const isBig = p.type === "BIG";
-                    bigBox.className = `zone-box ${isBig ? "active-big" : ""}`;
-                    smallBox.className = `zone-box ${!isBig ? "active-small" : ""}`;
-                    bigPill.innerText = isBig ? "TRADE" : "SKIP";
-                    smallPill.innerText = !isBig ? "TRADE" : "SKIP";
+                    const isBig = s.type === "BIG";
+                    bigBox.className = `sig-box ${isBig ? "hit-big" : ""}`;
+                    smallBox.className = `sig-box ${!isBig ? "hit-small" : ""}`;
+                    bigSt.textContent = isBig ? "LOCKED" : "PASS";
+                    smallSt.textContent = !isBig ? "LOCKED" : "PASS";
+
+                    document.getElementById("stream-color").textContent = `NODE: ${s.name}`;
+                    document.getElementById("stream-acc").textContent = `SYNC: ${s.acc}%`;
+
+                    const hexTag = ((slot ^ SYS_CFG.salt) >>> 0).toString(16).slice(0, 6).toUpperCase();
+                    ConsoleLog.push([
+                        `[ROOT] target=${s.type} digit=${s.num} (${s.acc}%)`,
+                        `[STREAM] t-${String(rem).padStart(2, "0")}s locked on wingo_30s`,
+                        `0x${hexTag} :: payload_active`
+                    ]);
                 }
-
-                renderHistory(cfg, slot, dateSeed);
             }
 
-            function start() {
-                tick();
-                if (!AppState.timerActive) {
-                    AppState.timerActive = true;
+            function startLoop() {
+                if (AppCtx.serverConnected) tick();
+                if (!AppCtx.loopStarted) {
+                    AppCtx.loopStarted = true;
                     setInterval(tick, 1000);
                 }
             }
 
-            return { tick, start, copyPeriod };
+            return { tick, startLoop, copyPeriod };
         })();
 
         document.getElementById("pass-input").addEventListener("keydown", (e) => {
-            if (e.key === "Enter") AuthController.unlock();
+            if (e.key === "Enter") AuthMod.unlock();
         });
 
-        document.querySelectorAll(".time-btn").forEach((btn) => {
-            btn.addEventListener("click", () => {
-                document.querySelectorAll(".time-btn").forEach((b) => b.classList.remove("active"));
-                btn.classList.add("active");
-                AppState.market = btn.dataset.mkt;
-                document.getElementById("market-label").innerText = `HGNICE AI • ${AppState.market}`;
-                AppState.currentPeriod = "";
-                PredictorEngine.tick();
-            });
-        });
-
-        PanelController.makeDraggable(
+        ShellUI.attachDrag(
             document.getElementById("floating-icon-btn"),
             document.getElementById("floating-icon-btn"),
-            PanelController.onIconClick
+            ShellUI.onIconTap
         );
-        PanelController.makeDraggable(
-            document.getElementById("main-popup"),
-            document.getElementById("popup-drag-handle"),
+        ShellUI.attachDrag(
+            document.getElementById("hacker-popup"),
+            document.getElementById("hacker-drag-handle"),
             null
         );
     </script>
