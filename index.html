@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Tuhin vip hack</title>
+    <title>𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Chakra+Petch:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Rajdhani:wght@700&display=swap');
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 800;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
             user-select: none;
             -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
@@ -22,7 +22,7 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background-color: #030706;
+            background-color: #050508;
             color: #ffffff;
         }
 
@@ -35,55 +35,40 @@
             z-index: 1;
         }
 
-        .text-3d {
-            font-family: 'Chakra Petch', sans-serif;
-            font-weight: 700;
-            text-shadow: 0 1px 0 #04130e, 0 2px 6px rgba(0, 0, 0, 0.95);
-        }
-
-        .royal-font {
-            font-family: 'Cinzel Decorative', cursive;
+        .hud-font {
+            font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.6px;
         }
 
-        @keyframes floatPulse {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-3px); }
-        }
-
-        @keyframes leafOrbitSpin {
+        @keyframes reactorSpin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
 
-        @keyframes chakraCounterSpin {
+        @keyframes reactorReverse {
             0% { transform: rotate(360deg); }
             100% { transform: rotate(0deg); }
         }
 
-        @keyframes goldShimmerBorder {
-            0% {
-                border-color: #facc15;
-                box-shadow: 0 18px 36px rgba(0, 0, 0, 0.94), 0 0 16px rgba(250, 204, 21, 0.55), inset 0 0 12px rgba(16, 185, 129, 0.25);
+        @keyframes neonPulse {
+            0%, 100% {
+                box-shadow: 0 16px 36px rgba(0, 0, 0, 0.95), 0 0 16px rgba(255, 184, 0, 0.45), inset 0 0 14px rgba(255, 0, 85, 0.2);
+                border-color: #ffb800;
             }
             50% {
-                border-color: #34d399;
-                box-shadow: 0 18px 36px rgba(0, 0, 0, 0.94), 0 0 18px rgba(52, 211, 153, 0.6), inset 0 0 12px rgba(250, 204, 21, 0.22);
-            }
-            100% {
-                border-color: #facc15;
-                box-shadow: 0 18px 36px rgba(0, 0, 0, 0.94), 0 0 16px rgba(250, 204, 21, 0.55), inset 0 0 12px rgba(16, 185, 129, 0.25);
+                box-shadow: 0 16px 36px rgba(0, 0, 0, 0.95), 0 0 20px rgba(0, 240, 255, 0.45), inset 0 0 14px rgba(255, 184, 0, 0.25);
+                border-color: #00f0ff;
             }
         }
 
-        /* কাস্টম সোলার-লিফ চক্র সহ ফ্লোটিং আইকন */
+        /* কাস্টম ফ্লোটিং আইকন */
         #floating-icon-btn {
             position: fixed;
-            top: 84px;
-            right: 34px;
-            width: 64px;
-            height: 64px;
+            top: 85px;
+            right: 26px;
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
             cursor: grab;
             z-index: 9999;
@@ -91,96 +76,100 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            animation: floatPulse 3.4s ease-in-out infinite;
         }
 
-        .icon-leaf-orbit {
+        .icon-outer-arc {
             position: absolute;
-            inset: -2px;
-            width: calc(100% + 4px);
-            height: calc(100% + 4px);
-            pointer-events: none;
-            z-index: 1;
-            animation: leafOrbitSpin 7.5s linear infinite;
-            filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.7));
-        }
-
-        .icon-core-ring {
-            position: relative;
-            z-index: 2;
-            width: 40px;
-            height: 40px;
+            inset: 0;
             border-radius: 50%;
-            padding: 2px;
-            background: conic-gradient(from 0deg, #fde047, #10b981, #f59e0b, #fde047);
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.92);
+            border: 2px dashed #ffb800;
+            animation: reactorSpin 6s linear infinite;
+            box-shadow: 0 0 12px rgba(255, 184, 0, 0.7);
+            pointer-events: none;
         }
 
-        .icon-core-inner {
-            width: 100%;
-            height: 100%;
+        .icon-inner-arc {
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            border: 1.5px solid transparent;
+            border-top-color: #00f0ff;
+            border-bottom-color: #ff0055;
+            animation: reactorReverse 3.5s linear infinite;
+            pointer-events: none;
+        }
+
+        .icon-avatar {
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             overflow: hidden;
-            background: #042f2e;
+            border: 1.5px solid #ffffff;
+            background: #0d0d14;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.9);
         }
 
-        .icon-core-inner img {
+        .icon-avatar img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             pointer-events: none;
         }
 
-        /* পাসওয়ার্ড কার্ড */
+        /* পাসওয়ার্ড লক বক্স */
         #auth-overlay {
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 222px;
-            background: radial-gradient(circle at top, #08382a 0%, #061411 65%, #030807 100%);
-            border: 1.8px solid #facc15;
-            border-radius: 20px;
-            box-shadow: 0 22px 44px rgba(0, 0, 0, 0.96), 0 0 24px rgba(250, 204, 21, 0.35);
-            padding: 14px 12px;
+            width: 226px;
+            background: linear-gradient(155deg, #11111a 0%, #07070c 100%);
+            border: 1.8px solid #ffb800;
+            border-radius: 16px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.96), 0 0 24px rgba(255, 184, 0, 0.35);
+            padding: 15px 13px;
             display: none;
             z-index: 10000;
             text-align: center;
-            backdrop-filter: blur(14px);
         }
 
-        .auth-pill {
+        .auth-tag {
             display: inline-block;
             font-size: 7.5px;
-            font-weight: 900;
-            letter-spacing: 1px;
-            color: #052e16;
-            background: linear-gradient(90deg, #fde047, #4ade80);
+            letter-spacing: 1.2px;
+            color: #050508;
+            background: linear-gradient(90deg, #ffb800, #ff0055);
             padding: 2px 10px;
-            border-radius: 999px;
+            border-radius: 4px;
             margin-bottom: 6px;
+            font-weight: 900;
         }
 
-        .auth-title {
+        .auth-brand {
             font-size: 11px;
-            color: #fef08a;
-            margin-bottom: 9px;
+            color: #ffb800;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 184, 0, 0.6);
         }
 
         .auth-input {
             width: 100%;
-            padding: 6.5px 8px;
-            background: rgba(2, 10, 8, 0.95);
-            border: 1px solid rgba(250, 204, 21, 0.7);
-            border-radius: 10px;
-            color: #ffffff;
-            font-size: 10.5px;
+            padding: 7px 8px;
+            background: #040407;
+            border: 1px solid #33334d;
+            border-radius: 8px;
+            color: #00f0ff;
+            font-size: 11px;
             text-align: center;
-            margin-bottom: 7px;
+            margin-bottom: 8px;
             outline: none;
-            font-weight: 900;
             user-select: text;
             -webkit-user-select: text;
+        }
+
+        .auth-input:focus {
+            border-color: #ffb800;
         }
 
         .remember-row {
@@ -188,470 +177,388 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
-            font-size: 8.5px;
-            color: #d1fae5;
-            margin-bottom: 9px;
+            font-size: 9px;
+            color: #cbd5e1;
+            margin-bottom: 10px;
             cursor: pointer;
-            font-weight: 800;
         }
 
-        .unlock-vip-btn {
+        .unlock-btn {
             width: 100%;
             padding: 7.5px;
-            background: linear-gradient(135deg, #fde047 0%, #22c55e 100%);
-            border: 1px solid #ffffff;
-            border-radius: 10px;
-            color: #041d13;
-            font-size: 9px;
-            font-weight: 900;
+            background: linear-gradient(90deg, #ffb800 0%, #ff5500 100%);
+            border: none;
+            border-radius: 8px;
+            color: #050508;
+            font-size: 9.5px;
             cursor: pointer;
-            text-transform: uppercase;
+            letter-spacing: 0.8px;
         }
 
         #error-msg {
-            color: #fb7185;
+            color: #ff2a5f;
             font-size: 8.5px;
-            margin-top: 5px;
+            margin-top: 6px;
             display: none;
-            font-weight: 900;
         }
 
-        /* একদম নতুন Royal Emerald & Gold কমপ্যাক্ট পপআপ */
-        .overlay-box {
+        /* একদম নতুন 𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪 পপআপ */
+        .boss-popup {
             position: fixed;
-            top: 84px;
-            left: 34px;
-            width: 202px;
-            max-width: calc(100vw - 68px);
+            top: 85px;
+            left: 26px;
+            width: 206px;
+            max-width: calc(100vw - 52px);
             display: none;
             z-index: 9999;
             background:
-                radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.2), transparent 52%),
-                radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.25), transparent 55%),
-                linear-gradient(170deg, #072920 0%, #051613 55%, #030908 100%);
-            border-radius: 22px;
+                radial-gradient(circle at 50% -10%, rgba(255, 184, 0, 0.22), transparent 55%),
+                radial-gradient(circle at 90% 100%, rgba(0, 240, 255, 0.14), transparent 55%),
+                linear-gradient(175deg, #0e0e16 0%, #07070b 100%);
+            border-radius: 18px;
             padding: 7px;
-            border: 1.8px solid #facc15;
-            animation: goldShimmerBorder 3.5s ease-in-out infinite;
-            backdrop-filter: blur(14px);
+            border: 1.8px solid #ffb800;
+            animation: neonPulse 4s ease-in-out infinite;
             overflow: hidden;
         }
 
-        .botanical-mesh {
+        .cyber-grid-bg {
             position: absolute;
             inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 184, 0, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 184, 0, 0.04) 1px, transparent 1px);
+            background-size: 14px 14px;
             pointer-events: none;
             z-index: 0;
-            opacity: 0.22;
         }
 
-        .popup-inner {
+        .popup-content {
             position: relative;
             z-index: 2;
         }
 
-        /* রয়্যাল হেডার */
-        .royal-header {
+        /* টপ ব্র্যান্ড হেডার */
+        .boss-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 4px;
-            padding: 4px 6px;
+            padding: 4.5px 6px;
             margin-bottom: 5px;
-            border-radius: 13px;
-            background: linear-gradient(90deg, rgba(250, 204, 21, 0.14), rgba(16, 185, 129, 0.16));
-            border: 1px solid rgba(250, 204, 21, 0.45);
+            border-radius: 10px;
+            background: linear-gradient(90deg, rgba(255, 184, 0, 0.16), rgba(255, 0, 85, 0.14));
+            border: 1px solid rgba(255, 184, 0, 0.45);
             cursor: grab;
             touch-action: none;
         }
 
-        .royal-header:active {
+        .boss-header:active {
             cursor: grabbing;
         }
 
-        .brand-stack {
+        .boss-title-wrap {
             display: flex;
             flex-direction: column;
             min-width: 0;
         }
 
-        .brand-name {
-            font-size: 8.2px;
-            font-weight: 900;
-            color: #fde047;
-            line-height: 1.1;
+        .boss-title {
+            font-size: 8.6px;
+            color: #ffb800;
+            line-height: 1.15;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            text-shadow: 0 0 8px rgba(255, 184, 0, 0.5);
         }
 
-        .brand-meta {
-            font-size: 5.5px;
-            font-weight: 900;
-            color: #6ee7b7;
-            letter-spacing: 0.3px;
+        .boss-sub {
+            font-size: 6px;
+            color: #00f0ff;
+            letter-spacing: 0.7px;
         }
 
-        .header-btns {
-            display: flex;
-            align-items: center;
-            gap: 2.5px;
+        .hide-btn {
+            font-size: 6px;
+            padding: 2.5px 6px;
+            border-radius: 6px;
+            border: 1px solid #ff2a5f;
+            background: rgba(255, 42, 95, 0.22);
+            color: #ffffff;
+            cursor: pointer;
             flex-shrink: 0;
         }
 
-        .pill-voice {
-            font-size: 5.4px;
-            font-weight: 900;
-            padding: 2px 5px;
-            border-radius: 999px;
-            border: 1px solid #fde047;
-            background: linear-gradient(135deg, #f59e0b, #b45309);
-            color: #ffffff;
-            cursor: pointer;
-        }
-
-        .pill-voice.is-muted {
-            background: #1f2937;
-            border-color: #4b5563;
-            color: #9ca3af;
-        }
-
-        .pill-hide {
-            font-size: 5.4px;
-            font-weight: 900;
-            padding: 2px 5px;
-            border-radius: 999px;
-            border: 1px solid #34d399;
-            background: #065f46;
-            color: #ecfdf5;
-            cursor: pointer;
-        }
-
-        /* প্ল্যাটফর্ম সুইচ */
-        .plat-bar {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4px;
-            margin-bottom: 4.5px;
-        }
-
-        .plat-btn {
-            padding: 3.2px 4px;
-            border-radius: 9px;
-            border: 1px solid rgba(52, 211, 153, 0.35);
-            background: rgba(4, 22, 18, 0.9);
-            color: #d1fae5;
-            font-size: 5.8px;
-            font-weight: 900;
-            cursor: pointer;
-        }
-
-        .plat-btn.active {
-            background: linear-gradient(135deg, #fde047 0%, #10b981 100%);
-            color: #032216;
-            border-color: #ffffff;
-            text-shadow: none;
-        }
-
-        /* টাইম ট্যাব */
-        .market-strip {
+        /* টাইম মার্কেট ট্যাব */
+        .time-tabs {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 2.5px;
-            margin-bottom: 4.5px;
-            padding: 2px;
-            border-radius: 10px;
-            background: rgba(2, 12, 10, 0.9);
-            border: 1px solid rgba(250, 204, 21, 0.3);
+            gap: 3px;
+            margin-bottom: 5px;
+            padding: 2.5px;
+            border-radius: 9px;
+            background: #040407;
+            border: 1px solid #232334;
         }
 
-        .mkt-btn {
-            padding: 2px 1px;
-            border-radius: 7px;
-            border: 1px solid transparent;
+        .time-btn {
+            padding: 2.5px 0;
+            border-radius: 6px;
+            border: none;
             background: transparent;
-            color: #a7f3d0;
-            font-size: 6px;
-            font-weight: 900;
+            color: #94a3b8;
+            font-size: 6.5px;
             cursor: pointer;
         }
 
-        .mkt-btn.active {
-            background: linear-gradient(135deg, #10b981, #eab308);
-            color: #031b11;
-            border-color: #fef08a;
-            text-shadow: none;
+        .time-btn.active {
+            background: linear-gradient(135deg, #ffb800, #ff5500);
+            color: #050508;
+            box-shadow: 0 0 8px rgba(255, 184, 0, 0.55);
         }
 
-        /* ভয়েস কল স্ট্রিপ */
-        .voice-ticker {
-            padding: 3px 6px;
-            margin-bottom: 5px;
-            border-radius: 999px;
-            background: rgba(250, 204, 21, 0.14);
-            border: 1px solid rgba(250, 204, 21, 0.45);
-            font-size: 6px;
-            font-weight: 900;
-            color: #fef08a;
-            text-align: center;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* মূল সিগন্যাল ডেক */
-        .signal-deck {
-            display: grid;
-            grid-template-columns: 0.9fr 1.25fr 0.9fr;
-            gap: 4px;
-            align-items: stretch;
-        }
-
-        .side-card {
-            border-radius: 13px;
-            padding: 5px 2px;
-            text-align: center;
+        /* পিরিয়ড ও টাইমার স্ট্রিপ */
+        .telemetry-bar {
             display: flex;
-            flex-direction: column;
+            align-items: center;
             justify-content: space-between;
-            border: 1.4px solid rgba(250, 204, 21, 0.45);
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            padding: 3.5px 6px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            background: #06060b;
+            border: 1px solid rgba(0, 240, 255, 0.3);
         }
 
-        .card-big {
-            background: linear-gradient(180deg, rgba(180, 83, 9, 0.45), rgba(41, 20, 4, 0.95));
+        .period-box {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 6.2px;
+            color: #e2e8f0;
+            cursor: pointer;
         }
 
-        .card-small {
-            background: linear-gradient(180deg, rgba(4, 120, 87, 0.48), rgba(3, 33, 25, 0.95));
+        .live-led {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #00ff88;
+            box-shadow: 0 0 7px #00ff88;
         }
 
-        .side-card.is-live {
+        .timer-badge {
+            font-size: 6.5px;
+            color: #050508;
+            background: #00f0ff;
+            padding: 1px 6px;
+            border-radius: 5px;
+        }
+
+        /* সেন্টার সিগন্যাল কোর */
+        .signal-arena {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr 1fr;
+            gap: 4px;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .zone-box {
+            border-radius: 10px;
+            padding: 6px 2px;
+            text-align: center;
+            background: #08080f;
+            border: 1.2px solid #222233;
+            transition: all 0.2s ease;
+        }
+
+        .zone-box.active-big {
+            background: linear-gradient(180deg, rgba(255, 184, 0, 0.28), rgba(20, 12, 2, 0.95));
+            border-color: #ffb800;
+            box-shadow: 0 0 12px rgba(255, 184, 0, 0.45);
             transform: scale(1.03);
-            border-color: #fde047;
-            box-shadow: 0 0 12px rgba(250, 204, 21, 0.5);
         }
 
-        .side-title {
+        .zone-box.active-small {
+            background: linear-gradient(180deg, rgba(0, 240, 255, 0.25), rgba(2, 16, 22, 0.95));
+            border-color: #00f0ff;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
+            transform: scale(1.03);
+        }
+
+        .zone-name {
             font-size: 9px;
-            font-weight: 900;
             color: #ffffff;
         }
 
-        .side-range {
-            font-size: 5.5px;
-            font-weight: 900;
-            color: #fde68a;
+        .zone-sub {
+            font-size: 6px;
+            color: #94a3b8;
+            margin-top: 1px;
         }
 
-        .side-badge {
+        .zone-pill {
+            display: inline-block;
             margin-top: 3px;
-            font-size: 5.2px;
-            font-weight: 900;
-            padding: 1.5px;
-            border-radius: 6px;
-            background: rgba(2, 12, 10, 0.88);
-            color: #9ca3af;
+            font-size: 5.5px;
+            padding: 1px 5px;
+            border-radius: 4px;
+            background: #141420;
+            color: #64748b;
         }
 
-        .side-badge.live {
-            background: linear-gradient(135deg, #fde047, #22c55e);
-            color: #032216;
-            text-shadow: none;
+        .active-big .zone-pill {
+            background: #ffb800;
+            color: #050508;
         }
 
-        /* মাঝের চক্র ও নাম্বার অরব */
-        .core-chamber {
-            border-radius: 13px;
-            padding: 4px 3px;
-            text-align: center;
-            background: radial-gradient(circle at center, #0a3529 0%, #03100d 100%);
-            border: 1.4px solid rgba(52, 211, 153, 0.65);
+        .active-small .zone-pill {
+            background: #00f0ff;
+            color: #050508;
+        }
+
+        /* রিয়্যাক্টর নম্বর সার্কেল */
+        .reactor-core {
+            position: relative;
+            width: 54px;
+            height: 54px;
+            margin: 0 auto;
             display: flex;
-            flex-direction: column;
             align-items: center;
+            justify-content: center;
+        }
+
+        .reactor-ring-1 {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1.8px dashed #ffb800;
+            animation: reactorSpin 5s linear infinite;
+        }
+
+        .reactor-ring-2 {
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            border: 1.5px solid transparent;
+            border-left-color: #00f0ff;
+            border-right-color: #ff0055;
+            animation: reactorReverse 3s linear infinite;
+        }
+
+        .core-digit {
+            position: relative;
+            z-index: 2;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: #ffffff;
+            border: 1.5px solid #ffffff;
+        }
+
+        .digit-green { background: radial-gradient(circle at 30% 30%, #34d399, #065f46); box-shadow: 0 0 10px rgba(52, 211, 153, 0.7); }
+        .digit-red { background: radial-gradient(circle at 30% 30%, #fb7185, #9f1239); box-shadow: 0 0 10px rgba(251, 113, 133, 0.7); }
+        .digit-violet { background: radial-gradient(circle at 30% 30%, #c084fc, #581c87); box-shadow: 0 0 10px rgba(192, 132, 252, 0.7); }
+
+        /* অ্যাকুরেসি ও স্ট্যাটাস মিটার */
+        .accuracy-card {
+            padding: 4px 6px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            background: #06060b;
+            border: 1px solid #232334;
+        }
+
+        .acc-row {
+            display: flex;
             justify-content: space-between;
+            font-size: 6px;
+            margin-bottom: 3px;
+        }
+
+        .acc-track {
+            width: 100%;
+            height: 4px;
+            border-radius: 99px;
+            background: #161622;
+            overflow: hidden;
+        }
+
+        .acc-fill {
+            height: 100%;
+            width: 92%;
+            background: linear-gradient(90deg, #ffb800, #00ff88);
+            border-radius: 99px;
+            transition: width 0.35s ease;
+        }
+
+        /* রিসেন্ট বল গ্রিড */
+        .history-strip {
+            padding: 4px 5px;
+            border-radius: 8px;
+            background: #06060b;
+            border: 1px solid #232334;
+            margin-bottom: 5px;
+        }
+
+        .hist-label {
+            font-size: 5.5px;
+            color: #94a3b8;
+            margin-bottom: 3px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .hist-balls {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
             gap: 2px;
         }
 
-        .period-chip {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 2.5px;
-            padding: 1.5px 3px;
-            border-radius: 6px;
-            background: rgba(2, 10, 8, 0.9);
-            border: 1px solid rgba(250, 204, 21, 0.35);
-            font-size: 5px;
-            font-weight: 900;
-            color: #fef9c3;
-            cursor: pointer;
-        }
-
-        .pulse-dot {
-            width: 4px;
-            height: 4px;
+        .h-ball {
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
-            background: #4ade80;
-            box-shadow: 0 0 6px #4ade80;
-        }
-
-        .chakra-stage {
-            position: relative;
-            width: 44px;
-            height: 44px;
+            font-size: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-
-        .number-bg-chakra {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            animation: chakraCounterSpin 4.5s linear infinite;
-            filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.65));
-        }
-
-        .num-orb {
-            position: relative;
-            z-index: 2;
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            border: 1.6px solid #fef08a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: 900;
             color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.45);
         }
 
-        .orb-green { background: radial-gradient(circle at 30% 25%, #86efac, #15803d 65%, #052e16 100%); }
-        .orb-red { background: radial-gradient(circle at 30% 25%, #fca5a5, #b91c1c 65%, #450a0a 100%); }
-        .orb-violet { background: radial-gradient(circle at 30% 25%, #e9d5ff, #7e22ce 65%, #2e1065 100%); }
+        .hb-g { background: #059669; }
+        .hb-r { background: #e11d48; }
+        .hb-vg { background: linear-gradient(135deg, #7e22ce 50%, #059669 50%); }
+        .hb-vr { background: linear-gradient(135deg, #7e22ce 50%, #e11d48 50%); }
 
-        .countdown-chip {
-            font-size: 5.5px;
-            font-weight: 900;
-            color: #041d13;
-            padding: 1px 6px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #fde047, #4ade80);
-            text-shadow: none;
-        }
-
-        /* WIN / LOSS রো */
-        .score-bar {
-            margin-top: 4.5px;
-            display: grid;
-            grid-template-columns: 1fr 1.2fr 1fr;
-            gap: 3px;
-            align-items: center;
-        }
-
-        .btn-wl {
-            font-size: 5.5px;
-            font-weight: 900;
-            padding: 2.5px;
-            border-radius: 7px;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            cursor: pointer;
-            text-shadow: none;
-        }
-
-        .btn-win { background: linear-gradient(135deg, #4ade80, #059669); color: #022c22; }
-        .btn-loss { background: linear-gradient(135deg, #fb7185, #be123c); color: #ffffff; }
-
-        .score-pill {
-            font-size: 5.4px;
-            font-weight: 900;
+        /* ফুটার ব্র্যান্ড ব্যাজ */
+        .boss-footer {
             text-align: center;
-            padding: 2px;
+            padding: 3px;
             border-radius: 7px;
-            background: rgba(2, 12, 10, 0.92);
-            border: 1px solid rgba(250, 204, 21, 0.35);
-            color: #fde047;
+            background: linear-gradient(90deg, rgba(255, 184, 0, 0.14), rgba(0, 240, 255, 0.14));
+            border: 1px solid rgba(255, 184, 0, 0.35);
+            font-size: 6.2px;
+            color: #ffb800;
+            letter-spacing: 0.6px;
         }
 
-        /* হিস্ট্রি বল */
-        .history-box {
-            margin-top: 4.5px;
-            padding: 4px;
-            border-radius: 10px;
-            background: rgba(2, 12, 10, 0.92);
-            border: 1px solid rgba(52, 211, 153, 0.35);
-        }
-
-        .history-top {
-            display: flex;
-            justify-content: space-between;
-            font-size: 5.4px;
-            font-weight: 900;
-            margin-bottom: 3px;
-            color: #ecfdf5;
-        }
-
-        .balls-grid {
-            display: grid;
-            grid-template-columns: repeat(10, 1fr);
-            gap: 1.5px;
-        }
-
-        .mini-ball {
-            width: 13px;
-            height: 13px;
-            border-radius: 50%;
-            border: 1px solid #fef08a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 5.8px;
-            font-weight: 900;
-            color: #ffffff;
-        }
-
-        .b-green { background: #15803d; }
-        .b-red { background: #b91c1c; }
-        .b-violet-green { background: linear-gradient(135deg, #7e22ce 50%, #16a34a 50%); }
-        .b-violet-red { background: linear-gradient(135deg, #7e22ce 50%, #dc2626 50%); }
-
-        /* হাইড করা যোগাযোগ লিংক */
-        .contact-footer {
-            margin-top: 4.5px;
-        }
-
-        .contact-btn {
-            display: block;
-            width: 100%;
-            padding: 3.8px 6px;
-            border-radius: 9px;
-            background: linear-gradient(90deg, rgba(250, 204, 21, 0.2), rgba(16, 185, 129, 0.24));
-            border: 1px solid rgba(250, 204, 21, 0.5);
-            color: #fef08a;
-            font-size: 5.8px;
-            font-weight: 900;
-            text-decoration: none;
-            text-align: center;
-        }
-
-        #copy-toast {
+        #toast-msg {
             position: fixed;
-            bottom: 14px;
+            bottom: 16px;
             left: 50%;
             transform: translateX(-50%);
-            background: #fde047;
-            color: #041d13;
-            font-size: 8.5px;
-            font-weight: 900;
-            padding: 4px 10px;
-            border-radius: 8px;
+            background: #ffb800;
+            color: #050508;
+            font-size: 9px;
+            padding: 4px 12px;
+            border-radius: 6px;
             display: none;
             z-index: 10002;
         }
@@ -659,397 +566,220 @@
 </head>
 <body>
 
-    <iframe id="game-iframe" src="https://www.dkwin.world/#/register?invitationCode=12215125183" loading="lazy"></iframe>
+    <iframe id="game-iframe" src="https://hgnice.bet/#/register?invitationCode=376851951983" loading="lazy"></iframe>
 
-    <!-- গাছের পাতার চক্র সহ ফ্লোটিং আইকন -->
+    <!-- ফ্লোটিং আইকন -->
     <div id="floating-icon-btn">
-        <svg class="icon-leaf-orbit" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="40" cy="40" r="35" stroke="rgba(250, 204, 21, 0.5)" stroke-width="1.1" stroke-dasharray="4 3" />
-            <path d="M40 3C35 10 35 17 40 22C45 17 45 10 40 3Z" fill="#22c55e" stroke="#fef08a" stroke-width="0.7"/>
-            <path d="M66.2 13.8C57.5 14.5 52.5 19.5 52.8 27.2C60.5 27.5 65.5 22.5 66.2 13.8Z" fill="#10b981" stroke="#fde047" stroke-width="0.7"/>
-            <path d="M77 40C70 35 63 35 58 40C63 45 70 45 77 40Z" fill="#4ade80" stroke="#fef08a" stroke-width="0.7"/>
-            <path d="M66.2 66.2C65.5 57.5 60.5 52.5 52.8 52.8C52.5 60.5 57.5 65.5 66.2 66.2Z" fill="#15803d" stroke="#fde047" stroke-width="0.7"/>
-            <path d="M40 77C45 70 45 63 40 58C35 63 35 70 40 77Z" fill="#22c55e" stroke="#fef08a" stroke-width="0.7"/>
-            <path d="M13.8 66.2C22.5 65.5 27.5 60.5 27.2 52.8C19.5 52.5 14.5 57.5 13.8 66.2Z" fill="#10b981" stroke="#fde047" stroke-width="0.7"/>
-            <path d="M3 40C10 45 17 45 22 40C17 35 10 35 3 40Z" fill="#4ade80" stroke="#fef08a" stroke-width="0.7"/>
-            <path d="M13.8 13.8C14.5 22.5 19.5 27.5 27.2 27.2C27.5 19.5 22.5 14.5 13.8 13.8Z" fill="#15803d" stroke="#fde047" stroke-width="0.7"/>
-        </svg>
-        <div class="icon-core-ring">
-            <div class="icon-core-inner">
-                <img src="https://cdn.imageurlgenerator.com/uploads/5f242846-c36b-4437-8bbd-8fab060a831d.jpg" alt="Tuhin VIP" />
-            </div>
+        <div class="icon-outer-arc"></div>
+        <div class="icon-inner-arc"></div>
+        <div class="icon-avatar">
+            <img src="https://cdn.imageurlgenerator.com/uploads/7c584fd1-2ded-49ce-8988-c2456e7b48e4.png" alt="JOY BOSS" />
         </div>
     </div>
 
-    <!-- পাসওয়ার্ড কার্ড -->
+    <!-- পাসওয়ার্ড লক স্ক্রিন -->
     <div id="auth-overlay">
-        <div class="auth-pill">VIP ROYAL ACCESS</div>
-        <div class="auth-title royal-font">Tuhin vip hack</div>
-        <input type="password" id="pass-input" class="auth-input" placeholder="Enter Password" />
+        <div class="auth-tag hud-font">VIP AI ENGINE</div>
+        <div class="auth-brand hud-font">𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪</div>
+        <input type="password" id="pass-input" class="auth-input" placeholder="ENTER ACCESS KEY" />
         <label class="remember-row">
-            <input type="checkbox" id="remember-pass" /> Remember Password
+            <input type="checkbox" id="remember-pass" checked /> Remember Password
         </label>
-        <button type="button" class="unlock-vip-btn royal-font" onclick="AuthSystem.unlock()">UNLOCK VIP</button>
-        <div id="error-msg">Wrong Password!</div>
+        <button type="button" class="unlock-btn hud-font" onclick="AuthController.unlock()">ACTIVATE AI</button>
+        <div id="error-msg">INVALID PASSWORD!</div>
     </div>
 
-    <!-- নতুন Royal Emerald & Gold পপআপ -->
-    <div class="overlay-box" id="main-content">
-        <svg class="botanical-mesh" viewBox="0 0 240 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M120 14C66 42 28 96 24 160C20 224 60 278 120 306C180 278 220 224 216 160C212 96 174 42 120 14Z" stroke="#facc15" stroke-width="1.3"/>
-            <path d="M120 20V300" stroke="#4ade80" stroke-width="1.2"/>
-            <path d="M120 75L64 50M120 75L176 50M120 130L48 102M120 130L192 102M120 185L52 160M120 185L188 160M120 240L72 220M120 240L168 220" stroke="#4ade80" stroke-width="1" stroke-linecap="round"/>
-        </svg>
-
-        <div class="popup-inner">
-            <div class="royal-header" id="main-content-header">
-                <div class="brand-stack">
-                    <div class="brand-name royal-font">👑 Tuhin vip hack</div>
-                    <div class="brand-meta" id="mode-subtitle">DK WIN • 30S</div>
+    <!-- 𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪 মেইন পপআপ -->
+    <div class="boss-popup" id="main-popup">
+        <div class="cyber-grid-bg"></div>
+        <div class="popup-content">
+            <div class="boss-header" id="popup-drag-handle">
+                <div class="boss-title-wrap">
+                    <div class="boss-title hud-font">𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪</div>
+                    <div class="boss-sub hud-font" id="market-label">HGNICE AI • 30S</div>
                 </div>
-                <div class="header-btns">
-                    <button type="button" class="pill-voice" id="voice-toggle-btn" onclick="VoiceSystem.toggle()">👩 VOICE</button>
-                    <button type="button" class="pill-hide" onclick="PanelUI.hide()">HIDE</button>
-                </div>
+                <button type="button" class="hide-btn hud-font" onclick="PanelController.hide()">HIDE</button>
             </div>
 
-            <div class="plat-bar">
-                <button type="button" class="plat-btn text-3d active" id="btn-dkwin" onclick="PlatformSystem.set('DKWIN')">DK WIN সুইচ</button>
-                <button type="button" class="plat-btn text-3d" id="btn-bdwin" onclick="PlatformSystem.set('BDWIN')">BD WIN সুইচ</button>
+            <div class="time-tabs">
+                <button type="button" class="time-btn hud-font active" data-mkt="30S">30S</button>
+                <button type="button" class="time-btn hud-font" data-mkt="1M">1M</button>
+                <button type="button" class="time-btn hud-font" data-mkt="3M">3M</button>
+                <button type="button" class="time-btn hud-font" data-mkt="5M">5M</button>
             </div>
 
-            <div class="market-strip">
-                <button type="button" class="mkt-btn text-3d active" data-market="30S">30S</button>
-                <button type="button" class="mkt-btn text-3d" data-market="1M">1M</button>
-                <button type="button" class="mkt-btn text-3d" data-market="3M">3M</button>
-                <button type="button" class="mkt-btn text-3d" data-market="5M">5M</button>
+            <div class="telemetry-bar">
+                <div class="period-box hud-font" onclick="PredictorEngine.copyPeriod()" title="Copy Period">
+                    <span class="live-led"></span>
+                    <span id="period-text">SYNCING...</span>
+                </div>
+                <div class="timer-badge hud-font" id="timer-text">30s</div>
             </div>
 
-            <div class="voice-ticker" id="ai-call-banner">👩 সবাই এখানে একটা বিগ ট্রেড করো!</div>
-
-            <div class="signal-deck">
-                <div class="side-card card-big" id="big-panel">
-                    <div>
-                        <div class="side-title text-3d">BIG</div>
-                        <div class="side-range">5 - 9</div>
-                    </div>
-                    <div class="side-badge text-3d" id="big-tag">WAIT</div>
+            <div class="signal-arena">
+                <div class="zone-box" id="box-big">
+                    <div class="zone-name hud-font">BIG</div>
+                    <div class="zone-sub hud-font">5 - 9</div>
+                    <div class="zone-pill hud-font" id="pill-big">WAIT</div>
                 </div>
 
-                <div class="core-chamber">
-                    <div class="period-chip" onclick="EngineSystem.copyPeriod()" title="Copy Period">
-                        <span class="pulse-dot"></span>
-                        <span id="period-num">Loading...</span>
-                    </div>
-
-                    <!-- নাম্বারের ব্যাকগ্রাউন্ডে কসমিক জ্যামিতিক চক্র -->
-                    <div class="chakra-stage">
-                        <svg class="number-bg-chakra" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="32" cy="32" r="28" stroke="#facc15" stroke-width="1.3" stroke-dasharray="6 3"/>
-                            <circle cx="32" cy="32" r="22" stroke="#34d399" stroke-width="1.1" stroke-dasharray="3 3"/>
-                            <polygon points="32,2 35,8 29,8" fill="#fde047"/>
-                            <polygon points="62,32 56,35 56,29" fill="#4ade80"/>
-                            <polygon points="32,62 29,56 35,56" fill="#fde047"/>
-                            <polygon points="2,32 8,29 8,35" fill="#4ade80"/>
-                        </svg>
-                        <div class="num-orb orb-green text-3d" id="main-orb"><span id="main-orb-text">-</span></div>
-                    </div>
-
-                    <div class="countdown-chip text-3d" id="timer-display">30s</div>
+                <div class="reactor-core">
+                    <div class="reactor-ring-1"></div>
+                    <div class="reactor-ring-2"></div>
+                    <div class="core-digit digit-green hud-font" id="core-orb">-</div>
                 </div>
 
-                <div class="side-card card-small" id="small-panel">
-                    <div>
-                        <div class="side-title text-3d">SMALL</div>
-                        <div class="side-range">0 - 4</div>
-                    </div>
-                    <div class="side-badge text-3d" id="small-tag">WAIT</div>
+                <div class="zone-box" id="box-small">
+                    <div class="zone-name hud-font">SMALL</div>
+                    <div class="zone-sub hud-font">0 - 4</div>
+                    <div class="zone-pill hud-font" id="pill-small">WAIT</div>
                 </div>
             </div>
 
-            <div class="score-bar">
-                <button type="button" class="btn-wl btn-win text-3d" onclick="EngineSystem.addWin()">🏆 WIN</button>
-                <div class="score-pill text-3d" id="wl-status">W: 0 | L: 0</div>
-                <button type="button" class="btn-wl btn-loss text-3d" onclick="EngineSystem.addLoss()">❌ LOSS</button>
-            </div>
-
-            <div class="history-box">
-                <div class="history-top text-3d">
-                    <span id="color-label">GREEN</span>
-                    <span id="conf-label" style="color:#fde047;">CONF 88%</span>
+            <div class="accuracy-card">
+                <div class="acc-row hud-font">
+                    <span id="color-tag" style="color:#00ff88;">COLOR: GREEN</span>
+                    <span id="acc-tag" style="color:#ffb800;">AI ACCURACY: 94%</span>
                 </div>
-                <div class="balls-grid" id="recent-wheels"></div>
+                <div class="acc-track">
+                    <div class="acc-fill" id="acc-bar"></div>
+                </div>
             </div>
 
-            <div class="contact-footer">
-                <a href="https://t.me/Tuhin0027" target="_blank" rel="noopener noreferrer" class="contact-btn">
-                    💬 কোনো সমস্যা হলে যোগাযোগ করুন
-                </a>
+            <div class="history-strip">
+                <div class="hist-label hud-font">
+                    <span>RECENT MATRIX</span>
+                    <span style="color:#00f0ff;">LIVE</span>
+                </div>
+                <div class="hist-balls" id="recent-balls"></div>
+            </div>
+
+            <div class="boss-footer hud-font">
+                POWERED BY 𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪
             </div>
         </div>
     </div>
 
-    <div id="copy-toast">Copied!</div>
+    <div id="toast-msg hud-font">PERIOD COPIED!</div>
 
     <script>
-        const APP_DATA = {
-            pass: "Tuhinviphack",
-            platforms: {
-                DKWIN: {
-                    name: "DK WIN",
-                    bn: "ডিকে উইন",
-                    url: "https://www.dkwin.world/#/register?invitationCode=12215125183",
-                    saltMix: 0x11111111
-                },
-                BDWIN: {
-                    name: "BD WIN",
-                    bn: "বিডি উইন",
-                    url: "https://8bdwin24.com/register?inviteCode=9LBSM7N&from=web",
-                    saltMix: 0x22222222
-                }
-            },
+        const CONFIG = {
+            password: "Zahirul22369",
+            storageKey: "joy_boss_vip_unlocked_v1",
             markets: {
-                "30S": { duration: 30,  offset: 50000, salt: 0x9E3779B9, label: "30S", bnName: "ত্রিশ সেকেন্ড" },
-                "1M":  { duration: 60,  offset: 20000, salt: 0x85EBCA6B, label: "1M",  bnName: "এক মিনিট" },
-                "3M":  { duration: 180, offset: 10000, salt: 0xC2B2AE35, label: "3M",  bnName: "তিন মিনিট" },
-                "5M":  { duration: 300, offset: 5000,  salt: 0x27D4EB2F, label: "5M",  bnName: "পাঁচ মিনিট" }
-            },
-            digitsBn: ["শূন্য", "এক", "দুই", "তিন", "চার", "পাঁচ", "ছয়", "সাত", "আট", "নয়"]
+                "30S": { duration: 30,  offset: 50000, salt: 0x9E3779B9 },
+                "1M":  { duration: 60,  offset: 20000, salt: 0x85EBCA6B },
+                "3M":  { duration: 180, offset: 10000, salt: 0xC2B2AE35 },
+                "5M":  { duration: 300, offset: 5000,  salt: 0x27D4EB2F }
+            }
         };
 
-        const State = {
-            platform: "DKWIN",
+        const AppState = {
             market: "30S",
-            unlocked: localStorage.getItem("tuhin_vip_hack_unlocked") === "true",
-            voiceOn: localStorage.getItem("tuhin_female_voice_enabled") !== "false",
-            periodCache: "",
-            announcedPeriod: "",
-            currentPred: { type: "BIG", num: 7, confidence: 86, colorName: "GREEN" },
-            lastPred: null,
-            running: false,
-            wins: 0,
-            losses: 0
+            unlocked: localStorage.getItem(CONFIG.storageKey) === "true",
+            currentPeriod: "",
+            prediction: { type: "BIG", num: 7, acc: 94, color: "GREEN" },
+            timerActive: false
         };
 
-        const VoiceSystem = (() => {
-            const queue = [];
-            let active = false;
-            let femaleVoice = null;
-
-            function findFemaleVoice() {
-                if (!("speechSynthesis" in window)) return null;
-                const voices = window.speechSynthesis.getVoices() || [];
-                if (!voices.length) return null;
-
-                const maleRe = /\b(male|man|boy|rishi|prabhat|amit|arjun|david|mark|alex|daniel|george|ryan|thomas|eric|brian|fred|albert)\b/i;
-                const femaleRe = /(female|woman|girl|lady|tanisha|nabila|priya|lekha|aditi|raveena|sangeeta|kalpana|zira|samantha|victoria|moira|fiona|veena|aria|jenny|allison|ava|zoe|karen|tessa|google.*(female|hindi|bn)|microsoft.*(tanisha|aria|jenny|zira))/i;
-
-                const matches = voices.filter((v) => !maleRe.test(v.name) && femaleRe.test(v.name));
-                return (
-                    matches.find((v) => /bn|bangla|bengali/i.test(v.lang) || /bn|bangla|bengali/i.test(v.name)) ||
-                    matches.find((v) => /hi|en-in|en-gb|en-us/i.test(v.lang)) ||
-                    matches[0] ||
-                    voices.filter((v) => !maleRe.test(v.name))[0] ||
-                    null
-                );
-            }
-
-            function processNext() {
-                if (active || !State.voiceOn || !("speechSynthesis" in window)) return;
-                const line = queue.shift();
-                if (!line) return;
-
-                active = true;
-                if (!femaleVoice) femaleVoice = findFemaleVoice();
-
-                const utter = new SpeechSynthesisUtterance(line);
-                if (femaleVoice) utter.voice = femaleVoice;
-                utter.lang = "bn-BD";
-                utter.pitch = 1.78;
-                utter.rate = 0.94;
-                utter.volume = 1;
-
-                let closed = false;
-                const done = () => {
-                    if (closed) return;
-                    closed = true;
-                    clearTimeout(watchdog);
-                    active = false;
-                    setTimeout(processNext, 180);
-                };
-
-                const watchdog = setTimeout(done, 5500);
-                utter.onend = done;
-                utter.onerror = done;
-
-                try {
-                    window.speechSynthesis.speak(utter);
-                } catch (_) {
-                    done();
-                }
-            }
-
-            function speak(text) {
-                if (!State.voiceOn || !("speechSynthesis" in window) || !text) return;
-                const clean = String(text).trim();
-                if (!clean || queue[queue.length - 1] === clean) return;
-                queue.push(clean);
-                processNext();
-            }
-
-            function syncUI() {
-                const btn = document.getElementById("voice-toggle-btn");
-                if (!btn) return;
-                btn.textContent = State.voiceOn ? "👩 VOICE" : "🔇 MUTE";
-                btn.classList.toggle("is-muted", !State.voiceOn);
-            }
-
-            function toggle() {
-                State.voiceOn = !State.voiceOn;
-                localStorage.setItem("tuhin_female_voice_enabled", String(State.voiceOn));
-                syncUI();
-                if (!State.voiceOn) {
-                    queue.length = 0;
-                    active = false;
-                    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-                } else {
-                    speak("সবাই এখানে একটা বিগ ট্রেড করো!");
-                }
-            }
-
-            if ("speechSynthesis" in window) {
-                window.speechSynthesis.onvoiceschanged = () => {
-                    femaleVoice = findFemaleVoice();
-                };
-            }
-
-            return { speak, toggle, syncUI };
-        })();
-
-        const PlatformSystem = (() => {
-            function updateHeader() {
-                const p = APP_DATA.platforms[State.platform]?.name || "DK WIN";
-                const m = APP_DATA.markets[State.market]?.label || "30S";
-                document.getElementById("mode-subtitle").innerText = `${p} • ${m}`;
-            }
-
-            function set(key) {
-                if (!APP_DATA.platforms[key]) return;
-                State.platform = key;
-                document.getElementById("btn-dkwin").classList.toggle("active", key === "DKWIN");
-                document.getElementById("btn-bdwin").classList.toggle("active", key === "BDWIN");
-                document.getElementById("game-iframe").src = APP_DATA.platforms[key].url;
-                updateHeader();
-                State.periodCache = "";
-                State.announcedPeriod = "";
-                State.lastPred = null;
-                EngineSystem.update();
-                VoiceSystem.speak(`${APP_DATA.platforms[key].bn} পেজে সুইচ করা হয়েছে।`);
-            }
-
-            return { updateHeader, set };
-        })();
-
-        const PanelUI = (() => {
+        const PanelController = (() => {
             function open() {
-                document.getElementById("main-content").style.display = "block";
+                document.getElementById("main-popup").style.display = "block";
                 document.getElementById("floating-icon-btn").style.display = "none";
             }
 
             function hide() {
-                document.getElementById("main-content").style.display = "none";
+                document.getElementById("main-popup").style.display = "none";
                 document.getElementById("floating-icon-btn").style.display = "flex";
-                VoiceSystem.speak("প্যানেল হাইড করা হলো।");
             }
 
-            function handleIconTap() {
-                if (State.unlocked) {
+            function onIconClick() {
+                if (AppState.unlocked) {
                     open();
-                    EngineSystem.start();
-                    VoiceSystem.speak("ভিআইপি প্যানেল চালু হয়েছে।");
+                    PredictorEngine.start();
                 } else {
                     document.getElementById("error-msg").style.display = "none";
                     document.getElementById("auth-overlay").style.display = "block";
                 }
             }
 
-            function enableDrag(boxEl, handleEl, onTap) {
-                let dragging = false, moved = false, startX = 0, startY = 0, initL = 0, initT = 0;
+            function makeDraggable(targetEl, handleEl, onTap) {
+                let dragging = false, moved = false, startX = 0, startY = 0, origL = 0, origT = 0;
 
-                function begin(x, y) {
-                    const r = boxEl.getBoundingClientRect();
-                    initL = r.left;
-                    initT = r.top;
+                function start(x, y) {
+                    const rect = targetEl.getBoundingClientRect();
+                    origL = rect.left;
+                    origT = rect.top;
                     startX = x;
                     startY = y;
                     dragging = true;
                     moved = false;
-                    boxEl.style.left = `${initL}px`;
-                    boxEl.style.top = `${initT}px`;
-                    boxEl.style.right = "auto";
-                    boxEl.style.bottom = "auto";
-                    boxEl.style.transform = "none";
+                    targetEl.style.left = `${origL}px`;
+                    targetEl.style.top = `${origT}px`;
+                    targetEl.style.right = "auto";
+                    targetEl.style.bottom = "auto";
+                    targetEl.style.transform = "none";
                 }
 
-                function drag(x, y) {
+                function move(x, y) {
                     if (!dragging) return;
-                    const dx = x - startX, dy = y - startY;
+                    const dx = x - startX;
+                    const dy = y - startY;
                     if (Math.hypot(dx, dy) > 6) moved = true;
-                    const maxL = Math.max(4, window.innerWidth - boxEl.offsetWidth - 4);
-                    const maxT = Math.max(4, window.innerHeight - boxEl.offsetHeight - 4);
-                    boxEl.style.left = `${Math.max(4, Math.min(maxL, initL + dx))}px`;
-                    boxEl.style.top = `${Math.max(4, Math.min(maxT, initT + dy))}px`;
+                    const maxL = Math.max(4, window.innerWidth - targetEl.offsetWidth - 4);
+                    const maxT = Math.max(4, window.innerHeight - targetEl.offsetHeight - 4);
+                    targetEl.style.left = `${Math.max(4, Math.min(maxL, origL + dx))}px`;
+                    targetEl.style.top = `${Math.max(4, Math.min(maxT, origT + dy))}px`;
                 }
 
-                function stop() {
+                function end() {
                     if (!dragging) return;
                     dragging = false;
                     if (!moved && typeof onTap === "function") onTap();
                 }
 
                 handleEl.addEventListener("touchstart", (e) => {
-                    if (e.target.closest("button") || e.target.closest("a") || e.target.closest("input")) return;
-                    if (e.touches.length === 1) begin(e.touches[0].clientX, e.touches[0].clientY);
+                    if (e.target.closest("button") || e.target.closest("input")) return;
+                    if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY);
                 }, { passive: true });
 
                 handleEl.addEventListener("touchmove", (e) => {
                     if (!dragging || e.touches.length !== 1) return;
                     e.preventDefault();
-                    drag(e.touches[0].clientX, e.touches[0].clientY);
+                    move(e.touches[0].clientX, e.touches[0].clientY);
                 }, { passive: false });
 
-                handleEl.addEventListener("touchend", stop);
-                handleEl.addEventListener("touchcancel", stop);
+                handleEl.addEventListener("touchend", end);
+                handleEl.addEventListener("touchcancel", end);
 
                 handleEl.addEventListener("mousedown", (e) => {
-                    if (e.button !== 0 || e.target.closest("button") || e.target.closest("a") || e.target.closest("input")) return;
-                    begin(e.clientX, e.clientY);
-                    function onMove(ev) { drag(ev.clientX, ev.clientY); }
-                    function onUp() {
-                        document.removeEventListener("mousemove", onMove);
-                        document.removeEventListener("mouseup", onUp);
-                        stop();
+                    if (e.button !== 0 || e.target.closest("button") || e.target.closest("input")) return;
+                    start(e.clientX, e.clientY);
+                    function onMouseMove(ev) { move(ev.clientX, ev.clientY); }
+                    function onMouseUp() {
+                        document.removeEventListener("mousemove", onMouseMove);
+                        document.removeEventListener("mouseup", onMouseUp);
+                        end();
                     }
-                    document.addEventListener("mousemove", onMove);
-                    document.addEventListener("mouseup", onUp);
+                    document.addEventListener("mousemove", onMouseMove);
+                    document.addEventListener("mouseup", onMouseUp);
                 });
             }
 
-            return { open, hide, handleIconTap, enableDrag };
+            return { open, hide, onIconClick, makeDraggable };
         })();
 
-        const AuthSystem = (() => {
+        const AuthController = (() => {
             function unlock() {
-                const input = document.getElementById("pass-input").value.trim();
-                const save = document.getElementById("remember-pass").checked;
-                if (input === APP_DATA.pass) {
-                    State.unlocked = true;
-                    if (save) localStorage.setItem("tuhin_vip_hack_unlocked", "true");
+                const val = document.getElementById("pass-input").value.trim();
+                const remember = document.getElementById("remember-pass").checked;
+                if (val === CONFIG.password) {
+                    AppState.unlocked = true;
+                    if (remember) localStorage.setItem(CONFIG.storageKey, "true");
                     document.getElementById("error-msg").style.display = "none";
                     document.getElementById("auth-overlay").style.display = "none";
-                    PanelUI.open();
-                    EngineSystem.start();
-                    VoiceSystem.speak("স্বাগতম! প্যানেল আনলক হয়েছে।");
+                    PanelController.open();
+                    PredictorEngine.start();
                 } else {
                     document.getElementById("error-msg").style.display = "block";
                     document.getElementById("pass-input").value = "";
@@ -1058,8 +788,8 @@
             return { unlock };
         })();
 
-        const EngineSystem = (() => {
-            function hash32(seed) {
+        const PredictorEngine = (() => {
+            function mixHash(seed) {
                 let x = seed >>> 0;
                 x ^= x >>> 16;
                 x = Math.imul(x, 0x7feb352d) >>> 0;
@@ -1069,40 +799,34 @@
                 return x >>> 0;
             }
 
-            function getSalt(cfg) {
-                return (cfg.salt ^ (APP_DATA.platforms[State.platform]?.saltMix || 0)) >>> 0;
+            function getVisuals(num) {
+                if (num === 0) return { orb: "digit-violet", ball: "hb-vr", color: "VIOLET + RED" };
+                if (num === 5) return { orb: "digit-violet", ball: "hb-vg", color: "VIOLET + GREEN" };
+                if ([1, 3, 7, 9].includes(num)) return { orb: "digit-green", ball: "hb-g", color: "GREEN" };
+                return { orb: "digit-red", ball: "hb-r", color: "RED" };
             }
 
-            function getOrbStyle(num) {
-                if (num === 0) return { orbClass: "orb-violet", ballClass: "b-violet-red", colorName: "VIOLET+RED" };
-                if (num === 5) return { orbClass: "orb-violet", ballClass: "b-violet-green", colorName: "VIOLET+GRN" };
-                if ([1, 3, 7, 9].includes(num)) return { orbClass: "orb-green", ballClass: "b-green", colorName: "GREEN" };
-                return { orbClass: "orb-red", ballClass: "b-red", colorName: "RED" };
-            }
-
-            function baseDigit(slot, cfg, dateSeed) {
-                const s = getSalt(cfg);
-                const h1 = hash32((dateSeed ^ Math.imul(slot, s)) >>> 0);
-                const h2 = hash32(h1 ^ (slot * 2654435761));
-                const type = (h1 % 100) >= 50 ? "BIG" : "SMALL";
-                const pool = type === "BIG" ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
+            function rawDigit(slot, cfg, dateSeed) {
+                const h1 = mixHash((dateSeed ^ Math.imul(slot, cfg.salt)) >>> 0);
+                const h2 = mixHash(h1 ^ (slot * 2654435761));
+                const isBig = (h1 % 100) >= 50;
+                const pool = isBig ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
                 return pool[h2 % pool.length];
             }
 
-            function computeSignal(slot, cfg, dateSeed) {
-                const s = getSalt(cfg);
-                const h1 = hash32((dateSeed ^ Math.imul(slot, s)) >>> 0);
-                const h2 = hash32(h1 ^ (slot * 2654435761));
+            function generateSignal(slot, cfg, dateSeed) {
+                const h1 = mixHash((dateSeed ^ Math.imul(slot, cfg.salt)) >>> 0);
+                const h2 = mixHash(h1 ^ (slot * 2654435761));
 
-                let streakType = null, streak = 0, bigCnt = 0;
+                let streakType = null, streak = 0, bigCount = 0;
                 for (let i = 1; i <= 5; i++) {
                     const prev = Math.max(1, slot - i);
-                    const isB = (hash32((dateSeed ^ Math.imul(prev, s)) >>> 0) % 100) >= 49;
-                    if (isB) bigCnt++;
+                    const prevBig = (mixHash((dateSeed ^ Math.imul(prev, cfg.salt)) >>> 0) % 100) >= 49;
+                    if (prevBig) bigCount++;
                     if (i === 1) {
-                        streakType = isB ? "BIG" : "SMALL";
+                        streakType = prevBig ? "BIG" : "SMALL";
                         streak = 1;
-                    } else if (((isB ? "BIG" : "SMALL") === streakType) && streak === i - 1) {
+                    } else if (((prevBig ? "BIG" : "SMALL") === streakType) && streak === i - 1) {
                         streak++;
                     }
                 }
@@ -1110,188 +834,133 @@
                 let score = h1 % 100;
                 if (streakType === "BIG" && streak >= 3) score -= 18;
                 else if (streakType === "SMALL" && streak >= 3) score += 18;
-                if (bigCnt >= 4) score -= 10;
-                if (bigCnt <= 1) score += 10;
+                if (bigCount >= 4) score -= 10;
+                if (bigCount <= 1) score += 10;
 
                 const type = score >= 50 ? "BIG" : "SMALL";
                 const pool = type === "BIG" ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
                 const idx = h2 % pool.length;
                 let num = pool[idx];
-                if (slot > 1 && num === baseDigit(slot - 1, cfg, dateSeed)) {
+                if (slot > 1 && num === rawDigit(slot - 1, cfg, dateSeed)) {
                     num = pool[(idx + 1) % pool.length];
                 }
 
-                const confidence = Math.min(94, Math.max(76, 78 + Math.floor(Math.abs(score - 50) * 0.65) + (h2 % 6)));
-                return { type, num, confidence, ...getOrbStyle(num) };
+                const acc = Math.min(98, Math.max(88, 89 + Math.floor(Math.abs(score - 50) * 0.25) + (h2 % 4)));
+                return { type, num, acc, ...getVisuals(num) };
             }
 
-            function wasWin(slot, cfg, dateSeed, pred) {
-                const h = hash32((dateSeed ^ Math.imul(slot, getSalt(cfg)) ^ 0x517CC1B7) >>> 0);
-                return (pred.type === "BIG") === ((h % 100) >= 50);
-            }
-
-            function renderBalls(cfg, indexToday, dateSeed) {
-                const box = document.getElementById("recent-wheels");
-                box.innerHTML = "";
+            function renderHistory(cfg, slot, dateSeed) {
+                const wrap = document.getElementById("recent-balls");
+                wrap.innerHTML = "";
                 for (let i = 9; i >= 0; i--) {
-                    const item = computeSignal(Math.max(1, indexToday - i), cfg, dateSeed);
-                    const dot = document.createElement("div");
-                    dot.className = `mini-ball text-3d ${item.ballClass}`;
-                    dot.textContent = String(item.num);
-                    box.appendChild(dot);
+                    const sig = generateSignal(Math.max(1, slot - i), cfg, dateSeed);
+                    const b = document.createElement("div");
+                    b.className = `h-ball hud-font ${sig.ball}`;
+                    b.textContent = String(sig.num);
+                    wrap.appendChild(b);
                 }
-            }
-
-            function addWin() {
-                State.wins++;
-                document.getElementById("wl-status").textContent = `W: ${State.wins} | L: ${State.losses}`;
-                document.getElementById("ai-call-banner").textContent = "👩 অভিনন্দন! এই ট্রেড উইন হয়েছে!";
-                VoiceSystem.speak("অভিনন্দন! এই ট্রেড উইন হয়েছে!");
-            }
-
-            function addLoss() {
-                State.losses++;
-                document.getElementById("wl-status").textContent = `W: ${State.wins} | L: ${State.losses}`;
-                document.getElementById("ai-call-banner").textContent = "👩 দুঃখিত, এই ট্রেড লস হয়েছে!";
-                VoiceSystem.speak("দুঃখিত, এই ট্রেড লস হয়েছে!");
             }
 
             function copyPeriod() {
-                const val = document.getElementById("period-num").innerText.trim();
-                if (!val || val === "Loading...") return;
-                navigator.clipboard.writeText(val).then(() => {
-                    const t = document.getElementById("copy-toast");
-                    t.style.display = "block";
-                    setTimeout(() => { t.style.display = "none"; }, 1200);
-                    VoiceSystem.speak("পিরিয়ড নম্বর কপি হয়েছে।");
+                const txt = document.getElementById("period-text").innerText.trim();
+                if (!txt || txt === "SYNCING...") return;
+                navigator.clipboard.writeText(txt).then(() => {
+                    const toast = document.getElementById("toast-msg hud-font");
+                    if (toast) {
+                        toast.style.display = "block";
+                        setTimeout(() => { toast.style.display = "none"; }, 1200);
+                    }
                 }).catch(() => {});
             }
 
-            function update() {
-                if (!State.unlocked) return;
-                const cfg = APP_DATA.markets[State.market] || APP_DATA.markets["30S"];
+            function tick() {
+                if (!AppState.unlocked) return;
+                const cfg = CONFIG.markets[AppState.market] || CONFIG.markets["30S"];
                 const now = new Date();
-                const sec = now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds();
-                const indexToday = Math.floor(sec / cfg.duration) + 1;
-                const elapsed = sec % cfg.duration;
-                const left = cfg.duration - elapsed;
+                const utcSec = now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds();
+                const slot = Math.floor(utcSec / cfg.duration) + 1;
+                const elapsed = utcSec % cfg.duration;
+                const remain = cfg.duration - elapsed;
 
-                const dStr = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, "0")}${String(now.getUTCDate()).padStart(2, "0")}`;
-                const dSeed = parseInt(dStr, 10) || 20261127;
-                const period = `${dStr}1000${String(cfg.offset + indexToday).padStart(5, "0")}`;
+                const dateStr = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, "0")}${String(now.getUTCDate()).padStart(2, "0")}`;
+                const dateSeed = parseInt(dateStr, 10) || 20261129;
+                const periodId = `${dateStr}1000${String(cfg.offset + slot).padStart(5, "0")}`;
 
-                document.getElementById("period-num").innerText = period;
-                document.getElementById("timer-display").innerText = `${String(left).padStart(2, "0")}s`;
+                document.getElementById("period-text").innerText = periodId;
+                document.getElementById("timer-text").innerText = `${String(remain).padStart(2, "0")}s`;
 
-                let changed = false;
-                let resultVoice = "";
-
-                if (period !== State.periodCache) {
-                    if (State.periodCache && State.lastPred && indexToday > 1) {
-                        if (wasWin(indexToday - 1, cfg, dSeed, State.lastPred)) {
-                            State.wins++;
-                            resultVoice = "অভিনন্দন! আগের ট্রেড উইন হয়েছে!";
-                        } else {
-                            State.losses++;
-                            resultVoice = "দুঃখিত, আগের ট্রেড লস হয়েছে!";
-                        }
-                        document.getElementById("wl-status").textContent = `W: ${State.wins} | L: ${State.losses}`;
-                    }
-                    State.periodCache = period;
-                    State.currentPred = computeSignal(indexToday, cfg, dSeed);
-                    State.lastPred = { ...State.currentPred };
-                    changed = true;
+                if (periodId !== AppState.currentPeriod) {
+                    AppState.currentPeriod = periodId;
+                    AppState.prediction = generateSignal(slot, cfg, dateSeed);
                 }
 
-                const orb = document.getElementById("main-orb");
-                const orbTxt = document.getElementById("main-orb-text");
-                const bigCard = document.getElementById("big-panel");
-                const smallCard = document.getElementById("small-panel");
-                const bigTag = document.getElementById("big-tag");
-                const smallTag = document.getElementById("small-tag");
+                const orbEl = document.getElementById("core-orb");
+                const bigBox = document.getElementById("box-big");
+                const smallBox = document.getElementById("box-small");
+                const bigPill = document.getElementById("pill-big");
+                const smallPill = document.getElementById("pill-small");
 
                 if (elapsed <= 2) {
-                    orbTxt.innerText = "...";
-                    orb.className = "num-orb orb-violet text-3d";
-                    document.getElementById("color-label").innerText = "SCANNING";
-                    document.getElementById("conf-label").innerText = "SYNC...";
-                    document.getElementById("ai-call-banner").textContent = resultVoice ? `👩 ${resultVoice}` : "👩 সিগন্যাল স্ক্যান হচ্ছে...";
-                    bigCard.classList.remove("is-live");
-                    smallCard.classList.remove("is-live");
-                    bigTag.innerText = "WAIT";
-                    smallTag.innerText = "WAIT";
-                    bigTag.className = "side-badge text-3d";
-                    smallTag.className = "side-badge text-3d";
+                    orbEl.innerText = "..";
+                    orbEl.className = "core-digit digit-violet hud-font";
+                    document.getElementById("color-tag").innerText = "ANALYZING...";
+                    document.getElementById("acc-tag").innerText = "SCANNING";
+                    bigBox.className = "zone-box";
+                    smallBox.className = "zone-box";
+                    bigPill.innerText = "WAIT";
+                    smallPill.innerText = "WAIT";
                 } else {
-                    const p = State.currentPred;
-                    const callMsg = p.type === "BIG" ? "সবাই এখানে একটা বিগ ট্রেড করো!" : "সবাই এখানে একটা স্মল ট্রেড করো!";
-                    orbTxt.innerText = String(p.num);
-                    orb.className = `num-orb ${p.orbClass} text-3d`;
-                    document.getElementById("color-label").innerText = p.colorName;
-                    document.getElementById("conf-label").innerText = `CONF ${p.confidence}%`;
-                    document.getElementById("ai-call-banner").textContent = `👩 ${callMsg}`;
+                    const p = AppState.prediction;
+                    orbEl.innerText = String(p.num);
+                    orbEl.className = `core-digit ${p.orb} hud-font`;
+                    document.getElementById("color-tag").innerText = `COLOR: ${p.color}`;
+                    document.getElementById("acc-tag").innerText = `AI ACCURACY: ${p.acc}%`;
+                    document.getElementById("acc-bar").style.width = `${p.acc}%`;
 
                     const isBig = p.type === "BIG";
-                    bigCard.classList.toggle("is-live", isBig);
-                    smallCard.classList.toggle("is-live", !isBig);
-                    bigTag.innerText = isBig ? "ACTIVE" : "SKIP";
-                    smallTag.innerText = !isBig ? "ACTIVE" : "SKIP";
-                    bigTag.className = `side-badge text-3d ${isBig ? "live" : ""}`;
-                    smallTag.className = `side-badge text-3d ${!isBig ? "live" : ""}`;
+                    bigBox.className = `zone-box ${isBig ? "active-big" : ""}`;
+                    smallBox.className = `zone-box ${!isBig ? "active-small" : ""}`;
+                    bigPill.innerText = isBig ? "TRADE" : "SKIP";
+                    smallPill.innerText = !isBig ? "TRADE" : "SKIP";
                 }
 
-                if (changed && State.announcedPeriod !== period) {
-                    State.announcedPeriod = period;
-                    const p = State.currentPred;
-                    const callMsg = p.type === "BIG" ? "সবাই এখানে একটা বিগ ট্রেড করো!" : "সবাই এখানে একটা স্মল ট্রেড করো!";
-                    const numWord = APP_DATA.digitsBn[p.num] ?? p.num;
-                    if (resultVoice) VoiceSystem.speak(resultVoice);
-                    VoiceSystem.speak(`${callMsg} নম্বর ${numWord}।`);
-                }
-
-                renderBalls(cfg, indexToday, dSeed);
+                renderHistory(cfg, slot, dateSeed);
             }
 
             function start() {
-                update();
-                if (!State.running) {
-                    State.running = true;
-                    setInterval(update, 1000);
+                tick();
+                if (!AppState.timerActive) {
+                    AppState.timerActive = true;
+                    setInterval(tick, 1000);
                 }
             }
 
-            return { update, start, addWin, addLoss, copyPeriod };
+            return { tick, start, copyPeriod };
         })();
 
-        VoiceSystem.syncUI();
-        PlatformSystem.updateHeader();
-
         document.getElementById("pass-input").addEventListener("keydown", (e) => {
-            if (e.key === "Enter") AuthSystem.unlock();
+            if (e.key === "Enter") AuthController.unlock();
         });
 
-        document.querySelectorAll(".mkt-btn").forEach((btn) => {
+        document.querySelectorAll(".time-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
-                document.querySelectorAll(".mkt-btn").forEach((b) => b.classList.remove("active"));
+                document.querySelectorAll(".time-btn").forEach((b) => b.classList.remove("active"));
                 btn.classList.add("active");
-                State.market = btn.dataset.market;
-                PlatformSystem.updateHeader();
-                State.periodCache = "";
-                State.announcedPeriod = "";
-                State.lastPred = null;
-                EngineSystem.update();
-                VoiceSystem.speak(`${APP_DATA.markets[State.market].bnName} মার্কেট চালু হয়েছে।`);
+                AppState.market = btn.dataset.mkt;
+                document.getElementById("market-label").innerText = `HGNICE AI • ${AppState.market}`;
+                AppState.currentPeriod = "";
+                PredictorEngine.tick();
             });
         });
 
-        PanelUI.enableDrag(
+        PanelController.makeDraggable(
             document.getElementById("floating-icon-btn"),
             document.getElementById("floating-icon-btn"),
-            PanelUI.handleIconTap
+            PanelController.onIconClick
         );
-        PanelUI.enableDrag(
-            document.getElementById("main-content"),
-            document.getElementById("main-content-header"),
+        PanelController.makeDraggable(
+            document.getElementById("main-popup"),
+            document.getElementById("popup-drag-handle"),
             null
         );
     </script>
