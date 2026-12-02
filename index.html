@@ -35,10 +35,45 @@
             z-index: 1;
         }
 
+        /* ফুল মোবাইল স্ক্রিন স্ক্যানার (উপর থেকে নিচ ও নিচ থেকে উপর, সর্বোচ্চ ২ সেকেন্ড) */
+        #full-mobile-scanner {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9998;
+            display: none;
+            overflow: hidden;
+            background: radial-gradient(circle at center, rgba(0, 243, 255, 0.06), rgba(255, 0, 127, 0.05) 75%, transparent);
+        }
+
+        .mobile-scan-beam {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, transparent, #00f3ff, #ff007f, #00ff88, transparent);
+            box-shadow: 0 0 18px #00f3ff, 0 0 32px rgba(255, 0, 127, 0.75);
+            animation: fullScreenSweep 1s ease-in-out infinite alternate;
+        }
+
+        .mobile-scan-trail {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 48px;
+            background: linear-gradient(180deg, rgba(0, 243, 255, 0.18), rgba(255, 0, 127, 0.08), transparent);
+            animation: fullScreenSweep 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes fullScreenSweep {
+            0% { top: 0%; }
+            100% { top: calc(100% - 8px); }
+        }
+
         .cyber-title {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.6px;
         }
 
         @keyframes spinFast {
@@ -53,33 +88,27 @@
 
         @keyframes scanLine {
             0% { transform: translateY(-100%); }
-            100% { transform: translateY(550%); }
-        }
-
-        @keyframes laserSweep {
-            0% { top: 0%; opacity: 0.25; }
-            50% { opacity: 1; }
-            100% { top: 96%; opacity: 0.25; }
+            100% { transform: translateY(450%); }
         }
 
         @keyframes neonBorderPulse {
             0%, 100% {
                 border-color: #00f3ff;
-                box-shadow: 0 0 24px rgba(0, 243, 255, 0.5), inset 0 0 16px rgba(0, 243, 255, 0.16), 0 20px 45px rgba(0, 0, 0, 0.96);
+                box-shadow: 0 0 16px rgba(0, 243, 255, 0.45), 0 12px 28px rgba(0, 0, 0, 0.95);
             }
             50% {
                 border-color: #ff007f;
-                box-shadow: 0 0 28px rgba(255, 0, 127, 0.55), inset 0 0 18px rgba(255, 0, 127, 0.2), 0 20px 45px rgba(0, 0, 0, 0.96);
+                box-shadow: 0 0 20px rgba(255, 0, 127, 0.5), 0 12px 28px rgba(0, 0, 0, 0.95);
             }
         }
 
-        /* ফ্লোটিং নিয়ন আইকন */
+        /* ছোট ফ্লোটিং আইকন */
         #floating-icon-btn {
             position: fixed;
             top: 85px;
-            right: 18px;
-            width: 66px;
-            height: 66px;
+            right: 22px;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
             cursor: grab;
             z-index: 9999;
@@ -87,21 +116,21 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 22px rgba(0, 243, 255, 0.6);
+            box-shadow: 0 0 16px rgba(0, 243, 255, 0.45);
         }
 
         .ring-outer {
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            border: 2.5px dashed #00f3ff;
+            border: 2px dashed #00f3ff;
             animation: spinFast 4.5s linear infinite;
             pointer-events: none;
         }
 
         .ring-inner {
             position: absolute;
-            inset: 6px;
+            inset: 5px;
             border-radius: 50%;
             border: 2px solid transparent;
             border-top-color: #ff007f;
@@ -111,11 +140,11 @@
         }
 
         .icon-pic {
-            width: 48px;
-            height: 48px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             overflow: hidden;
-            border: 2px solid #00f3ff;
+            border: 1.5px solid #00f3ff;
             background: #060b14;
             z-index: 2;
         }
@@ -127,19 +156,19 @@
             pointer-events: none;
         }
 
-        /* বড় লগইন ও ডিপোজিট গেটওয়ে স্ক্রিন */
+        /* লগইন / ডিপোজিট গেটওয়ে */
         #auth-overlay {
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 340px;
+            width: 248px;
             max-width: calc(100vw - 24px);
-            background: linear-gradient(160deg, #070d19 0%, #10061a 100%);
-            border: 2px solid #00f3ff;
-            border-radius: 18px;
-            box-shadow: 0 0 35px rgba(0, 243, 255, 0.5), 0 25px 60px rgba(0, 0, 0, 0.98);
-            padding: 20px 16px;
+            background: linear-gradient(160deg, #070d19 0%, #0d0514 100%);
+            border: 1.5px solid #00f3ff;
+            border-radius: 13px;
+            box-shadow: 0 0 26px rgba(0, 243, 255, 0.4), 0 20px 44px rgba(0, 0, 0, 0.96);
+            padding: 13px 11px;
             display: none;
             z-index: 10000;
             text-align: center;
@@ -147,50 +176,50 @@
 
         .auth-top-close {
             position: absolute;
-            top: 12px;
-            right: 12px;
-            background: rgba(255, 0, 127, 0.25);
+            top: 7px;
+            right: 8px;
+            background: rgba(255, 0, 127, 0.22);
             border: 1px solid #ff007f;
             color: #fff;
-            font-size: 11px;
-            padding: 4px 9px;
-            border-radius: 6px;
+            font-size: 8px;
+            padding: 2px 6px;
+            border-radius: 4px;
             cursor: pointer;
         }
 
         .auth-badge {
-            font-size: 10px;
+            font-size: 7.5px;
             color: #03050a;
             background: linear-gradient(90deg, #00f3ff, #00ff88);
             display: inline-block;
-            padding: 3px 12px;
-            border-radius: 5px;
-            margin-bottom: 8px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 5px;
         }
 
         .auth-brand {
-            font-size: 15px;
+            font-size: 10.5px;
             color: #ffffff;
-            text-shadow: 0 0 10px #00f3ff;
-            margin-bottom: 14px;
+            text-shadow: 0 0 8px #00f3ff;
+            margin-bottom: 8px;
         }
 
         .role-switch {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            margin-bottom: 14px;
-            background: rgba(2, 6, 14, 0.92);
-            padding: 4px;
-            border-radius: 9px;
-            border: 1px solid rgba(0, 243, 255, 0.35);
+            gap: 4px;
+            margin-bottom: 8px;
+            background: rgba(2, 6, 14, 0.9);
+            padding: 3px;
+            border-radius: 7px;
+            border: 1px solid rgba(0, 243, 255, 0.3);
         }
 
         .role-btn {
-            padding: 7px;
-            font-size: 11px;
+            padding: 4px;
+            font-size: 7.2px;
             border: none;
-            border-radius: 6px;
+            border-radius: 5px;
             background: transparent;
             color: #94a3b8;
             cursor: pointer;
@@ -203,14 +232,14 @@
 
         .auth-input {
             width: 100%;
-            padding: 10px 12px;
-            background: rgba(2, 6, 14, 0.95);
-            border: 1.5px solid rgba(0, 243, 255, 0.6);
-            border-radius: 8px;
+            padding: 6.5px 8px;
+            background: rgba(2, 6, 14, 0.92);
+            border: 1px solid rgba(0, 243, 255, 0.55);
+            border-radius: 6px;
             color: #00ff88;
-            font-size: 13px;
+            font-size: 10px;
             text-align: center;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
             outline: none;
             user-select: text;
             -webkit-user-select: text;
@@ -218,117 +247,66 @@
 
         .auth-btn {
             width: 100%;
-            padding: 11px;
+            padding: 7px;
             background: linear-gradient(90deg, #00f3ff, #ff007f);
             border: none;
-            border-radius: 8px;
+            border-radius: 6px;
             color: #ffffff;
-            font-size: 12px;
+            font-size: 8.5px;
             cursor: pointer;
-            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
-            margin-bottom: 8px;
+            margin-bottom: 5px;
         }
 
         .auth-btn-secondary {
             width: 100%;
-            padding: 10px;
-            background: rgba(0, 243, 255, 0.14);
-            border: 1.5px solid #00f3ff;
-            border-radius: 8px;
+            padding: 6px;
+            background: rgba(0, 243, 255, 0.12);
+            border: 1px solid #00f3ff;
+            border-radius: 6px;
             color: #00f3ff;
-            font-size: 11px;
+            font-size: 7.8px;
             cursor: pointer;
         }
 
         .status-note {
-            font-size: 11px;
-            margin-top: 10px;
-            line-height: 1.45;
+            font-size: 8px;
+            margin-top: 6px;
+            line-height: 1.35;
             display: none;
         }
 
-        /* ডেডিকেটেড বড় অ্যাডমিন প্যানেল মডাল (#admin দিলে এটাই সরাসরি আসবে) */
-        #dedicated-admin-modal {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 360px;
-            max-width: calc(100vw - 20px);
-            max-height: 86vh;
-            background: linear-gradient(165deg, #070e1c 0%, #12061c 100%);
-            border: 2px solid #00ff88;
-            border-radius: 18px;
-            box-shadow: 0 0 35px rgba(0, 255, 136, 0.45), 0 25px 60px rgba(0, 0, 0, 0.98);
-            padding: 16px;
+        /* অ্যাডমিন প্যানেল ড্রয়ার */
+        #admin-panel-box {
             display: none;
-            z-index: 10001;
-            overflow-y: auto;
+            background: rgba(3, 8, 18, 0.96);
+            border: 1px solid #00ff88;
+            border-radius: 8px;
+            padding: 6px;
+            margin-bottom: 5px;
         }
 
-        .adm-modal-header {
+        .admin-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-bottom: 10px;
-            margin-bottom: 12px;
-            border-bottom: 1px solid rgba(0, 255, 136, 0.3);
-        }
-
-        .adm-modal-title {
-            font-size: 13px;
+            font-size: 6.8px;
             color: #00ff88;
-            text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
-        }
-
-        .adm-close-btn {
-            padding: 5px 10px;
-            font-size: 10px;
-            background: rgba(255, 0, 127, 0.25);
-            border: 1px solid #ff007f;
-            color: #fff;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .adm-stats-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .adm-stat-card {
-            background: rgba(2, 6, 14, 0.9);
-            border: 1px solid rgba(0, 243, 255, 0.35);
-            border-radius: 10px;
-            padding: 8px;
-            text-align: center;
-        }
-
-        .adm-stat-num {
-            font-size: 16px;
-            color: #00f3ff;
-        }
-
-        .adm-stat-lbl {
-            font-size: 9px;
-            color: #94a3b8;
+            margin-bottom: 5px;
         }
 
         .admin-add-row {
             display: flex;
-            gap: 6px;
-            margin-bottom: 12px;
+            gap: 4px;
+            margin-bottom: 5px;
         }
 
         .admin-mini-input {
             flex: 1;
-            padding: 9px 10px;
-            font-size: 12px;
+            padding: 4px 5px;
+            font-size: 7.5px;
             background: #01040a;
-            border: 1.5px solid rgba(0, 243, 255, 0.5);
-            border-radius: 8px;
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            border-radius: 4px;
             color: #00ff88;
             outline: none;
             user-select: text;
@@ -336,99 +314,82 @@
         }
 
         .admin-add-btn {
-            padding: 9px 14px;
-            font-size: 11px;
-            background: linear-gradient(90deg, #00f3ff, #00ff88);
+            padding: 4px 6px;
+            font-size: 6.2px;
+            background: #00ff88;
             color: #03050a;
             border: none;
-            border-radius: 8px;
+            border-radius: 4px;
             cursor: pointer;
         }
 
         .req-list {
-            max-height: 260px;
+            max-height: 95px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            margin-bottom: 12px;
+            gap: 4px;
         }
 
         .req-card {
-            background: rgba(10, 18, 34, 0.95);
-            border: 1px solid rgba(0, 243, 255, 0.3);
-            border-radius: 10px;
-            padding: 9px 10px;
-            font-size: 11px;
+            background: rgba(10, 18, 34, 0.92);
+            border: 1px solid rgba(0, 243, 255, 0.22);
+            border-radius: 6px;
+            padding: 4.5px 6px;
+            font-size: 6.4px;
             color: #e2e8f0;
         }
 
         .req-meta {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 6px;
-            gap: 6px;
+            margin-bottom: 3px;
         }
 
-        .badge-pending {
-            color: #ffbe0b;
-            background: rgba(255, 190, 11, 0.15);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 9.5px;
-        }
-
-        .badge-approved {
-            color: #00ff88;
-            background: rgba(0, 255, 136, 0.15);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 9.5px;
-        }
+        .badge-pending { color: #ffbe0b; }
+        .badge-approved { color: #00ff88; }
 
         .req-btns {
             display: flex;
-            gap: 6px;
+            gap: 4px;
         }
 
         .btn-approve {
             flex: 1;
-            padding: 6px;
-            font-size: 10px;
+            padding: 2.5px;
+            font-size: 6px;
             background: #00ff88;
             color: #03050a;
             border: none;
-            border-radius: 6px;
+            border-radius: 3px;
             cursor: pointer;
         }
 
         .btn-del {
-            padding: 6px 12px;
-            font-size: 10px;
-            background: rgba(255, 0, 127, 0.25);
+            padding: 2.5px 5px;
+            font-size: 6px;
+            background: rgba(255, 0, 127, 0.22);
             color: #ff4d94;
             border: 1px solid #ff007f;
-            border-radius: 6px;
+            border-radius: 3px;
             cursor: pointer;
         }
 
-        /* বড় নিয়ন টার্মিনাল পপআপ */
+        /* ছোট ও সুন্দর নিয়ন পপআপ (আগের সাইজে ফিরিয়ে দেওয়া হয়েছে) */
         .hacker-terminal {
             position: fixed;
-            top: 70px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 326px;
-            max-width: calc(100vw - 20px);
+            top: 85px;
+            left: 20px;
+            width: 218px;
+            max-width: calc(100vw - 40px);
             display: none;
             z-index: 9999;
-            background: linear-gradient(165deg, rgba(6, 13, 26, 0.97) 0%, rgba(16, 6, 26, 0.98) 100%);
-            border: 2px solid #00f3ff;
-            border-radius: 18px;
-            padding: 12px;
+            background: linear-gradient(165deg, rgba(6, 13, 26, 0.96) 0%, rgba(14, 5, 22, 0.97) 100%);
+            border: 1.5px solid #00f3ff;
+            border-radius: 13px;
+            padding: 7px;
             overflow: hidden;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(8px);
             animation: neonBorderPulse 4s infinite;
         }
 
@@ -436,8 +397,8 @@
             position: absolute;
             left: 0;
             right: 0;
-            height: 28px;
-            background: linear-gradient(180deg, transparent, rgba(0, 243, 255, 0.14), transparent);
+            height: 22px;
+            background: linear-gradient(180deg, transparent, rgba(0, 243, 255, 0.12), transparent);
             animation: scanLine 3.8s linear infinite;
             pointer-events: none;
             z-index: 1;
@@ -452,54 +413,53 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
-            padding: 8px 10px;
-            margin-bottom: 9px;
-            background: linear-gradient(90deg, rgba(0, 243, 255, 0.18), rgba(255, 0, 127, 0.18));
-            border: 1px solid rgba(0, 243, 255, 0.45);
-            border-radius: 10px;
+            gap: 4px;
+            padding: 4.5px 6px;
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, rgba(0, 243, 255, 0.15), rgba(255, 0, 127, 0.15));
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            border-radius: 8px;
             cursor: grab;
             touch-action: none;
         }
 
-        .term-top:active {
-            cursor: grabbing;
-        }
+        .term-top:active { cursor: grabbing; }
 
         .term-brand {
-            font-size: 12px;
+            font-size: 8px;
             color: #ffffff;
-            text-shadow: 0 0 10px #00f3ff;
+            text-shadow: 0 0 8px #00f3ff;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .term-market {
-            font-size: 9.5px;
+            font-size: 6.2px;
             color: #00ff88;
-            margin-top: 2px;
         }
 
         .top-actions {
             display: flex;
-            gap: 5px;
+            gap: 3px;
         }
 
         .mini-admin-btn {
-            font-size: 9px;
-            padding: 5px 8px;
-            border-radius: 6px;
+            font-size: 5.8px;
+            padding: 2px 5px;
+            border-radius: 4px;
             border: 1px solid #00ff88;
-            background: rgba(0, 255, 136, 0.22);
+            background: rgba(0, 255, 136, 0.18);
             color: #00ff88;
             cursor: pointer;
         }
 
         .mini-hide {
-            font-size: 9px;
-            padding: 5px 8px;
-            border-radius: 6px;
+            font-size: 6px;
+            padding: 2px 5px;
+            border-radius: 4px;
             border: 1px solid #ff007f;
-            background: rgba(255, 0, 127, 0.25);
+            background: rgba(255, 0, 127, 0.22);
             color: #ffffff;
             cursor: pointer;
         }
@@ -507,19 +467,19 @@
         .time-tabs {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            margin-bottom: 9px;
-            background: rgba(2, 6, 14, 0.9);
-            padding: 4px;
-            border-radius: 10px;
-            border: 1px solid rgba(0, 243, 255, 0.3);
+            gap: 3.5px;
+            margin-bottom: 5px;
+            background: rgba(2, 6, 14, 0.85);
+            padding: 3px;
+            border-radius: 7px;
+            border: 1px solid rgba(0, 243, 255, 0.25);
         }
 
         .t-tab {
-            padding: 6px 4px;
-            font-size: 10px;
+            padding: 3px 2px;
+            font-size: 6.5px;
             border: none;
-            border-radius: 7px;
+            border-radius: 5px;
             background: transparent;
             color: #94a3b8;
             cursor: pointer;
@@ -528,50 +488,47 @@
         .t-tab.active {
             background: linear-gradient(90deg, #00f3ff, #00ff88);
             color: #03050a;
-            box-shadow: 0 0 10px rgba(0, 243, 255, 0.55);
         }
 
         .server-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            padding: 8px 10px;
-            margin-bottom: 9px;
-            border-radius: 10px;
-            background: rgba(2, 6, 14, 0.92);
-            border: 1px solid rgba(0, 243, 255, 0.35);
+            gap: 5px;
+            padding: 4.5px 6px;
+            margin-bottom: 5px;
+            border-radius: 7px;
+            background: rgba(2, 6, 14, 0.9);
+            border: 1px solid rgba(0, 243, 255, 0.3);
         }
 
         .srv-status {
             display: flex;
             align-items: center;
-            gap: 7px;
-            font-size: 10px;
+            gap: 5px;
+            font-size: 6.5px;
             color: #ffbe0b;
         }
 
-        .srv-status.connected {
-            color: #00ff88;
-        }
+        .srv-status.connected { color: #00ff88; }
 
         .srv-dot {
-            width: 8px;
-            height: 8px;
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
             background: #ffbe0b;
-            box-shadow: 0 0 8px #ffbe0b;
+            box-shadow: 0 0 6px #ffbe0b;
         }
 
         .srv-status.connected .srv-dot {
             background: #00ff88;
-            box-shadow: 0 0 10px #00ff88;
+            box-shadow: 0 0 8px #00ff88;
         }
 
         .srv-connect-btn {
-            font-size: 9.5px;
-            padding: 6px 11px;
-            border-radius: 7px;
+            font-size: 6.2px;
+            padding: 3px 7px;
+            border-radius: 5px;
             border: none;
             background: linear-gradient(90deg, #00f3ff, #00ff88);
             color: #03050a;
@@ -580,21 +537,21 @@
         }
 
         .srv-connect-btn.connected {
-            background: rgba(255, 0, 127, 0.22);
+            background: rgba(255, 0, 127, 0.2);
             color: #ff4d94;
             border: 1px solid #ff007f;
         }
 
         .live-console {
-            background: rgba(1, 4, 10, 0.94);
-            border: 1px solid rgba(0, 243, 255, 0.3);
-            border-radius: 10px;
-            padding: 8px 10px;
-            margin-bottom: 9px;
-            font-size: 9.5px;
-            line-height: 1.45;
+            background: rgba(1, 4, 10, 0.92);
+            border: 1px solid rgba(0, 243, 255, 0.25);
+            border-radius: 7px;
+            padding: 4.5px 6px;
+            margin-bottom: 5px;
+            font-size: 6.1px;
+            line-height: 1.35;
             color: #7dd3fc;
-            height: 62px;
+            height: 42px;
             overflow: hidden;
         }
 
@@ -605,156 +562,89 @@
         }
 
         .locked-overlay {
-            border: 1.5px dashed rgba(0, 243, 255, 0.5);
-            border-radius: 12px;
-            padding: 20px 12px;
+            border: 1px dashed rgba(0, 243, 255, 0.45);
+            border-radius: 8px;
+            padding: 12px 7px;
             text-align: center;
-            background: rgba(5, 10, 20, 0.88);
-            margin-bottom: 4px;
+            background: rgba(5, 10, 20, 0.85);
         }
 
         .locked-text {
-            font-size: 11px;
+            font-size: 7.2px;
             color: #00f3ff;
-            margin-bottom: 6px;
+            margin-bottom: 3px;
         }
 
         .locked-sub {
-            font-size: 9.5px;
+            font-size: 5.9px;
             color: #94a3b8;
         }
 
-        .active-exploit-view {
-            display: none;
-        }
+        .active-exploit-view { display: none; }
 
         .meta-strip {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 10.5px;
-            padding: 7px 10px;
-            margin-bottom: 9px;
-            border-radius: 9px;
-            background: rgba(2, 6, 14, 0.92);
-            border: 1px solid rgba(0, 243, 255, 0.35);
+            font-size: 6.5px;
+            padding: 3.5px 6px;
+            margin-bottom: 5px;
+            border-radius: 6px;
+            background: rgba(2, 6, 14, 0.9);
+            border: 1px solid rgba(0, 243, 255, 0.3);
             color: #e2e8f0;
         }
 
         .timer-pill {
             color: #03050a;
             background: linear-gradient(90deg, #00f3ff, #00ff88);
-            padding: 3px 9px;
-            border-radius: 6px;
-            font-size: 10.5px;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 6.5px;
         }
 
         .single-target-stage {
-            position: relative;
-            border-radius: 14px;
-            padding: 15px 10px;
-            margin-bottom: 9px;
+            border-radius: 10px;
+            padding: 8px 6px;
+            margin-bottom: 5px;
             text-align: center;
-            background: rgba(2, 6, 14, 0.94);
-            border: 2px solid #00f3ff;
-            overflow: hidden;
-        }
-
-        .single-target-stage.mode-scanning {
-            border-color: #00f3ff;
-            background:
-                repeating-linear-gradient(0deg, rgba(0, 243, 255, 0.07) 0px, rgba(0, 243, 255, 0.07) 2px, transparent 2px, transparent 6px),
-                radial-gradient(circle at center, rgba(0, 243, 255, 0.18), rgba(2, 6, 14, 0.96) 80%);
-        }
-
-        .laser-beam {
-            display: none;
-            position: absolute;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, #00f3ff, #ff007f, #00ff88, transparent);
-            box-shadow: 0 0 12px #00f3ff;
-            animation: laserSweep 1.1s linear infinite;
-            pointer-events: none;
-            z-index: 4;
-        }
-
-        .mode-scanning .laser-beam {
-            display: block;
-        }
-
-        .scan-progress-wrap {
-            display: none;
-            width: 85%;
-            height: 6px;
-            margin: 10px auto 0;
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 999px;
-            overflow: hidden;
-            position: relative;
-            z-index: 3;
-        }
-
-        .mode-scanning .scan-progress-wrap {
-            display: block;
-        }
-
-        .scan-progress-bar {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #00f3ff, #ff007f, #00ff88);
-            transition: width 0.2s linear;
+            background: rgba(2, 6, 14, 0.92);
+            border: 1.4px solid #00f3ff;
         }
 
         .single-target-stage.mode-big {
             border-color: #00ff88;
-            background: radial-gradient(circle at top, rgba(0, 255, 136, 0.22), rgba(2, 6, 14, 0.96) 75%);
+            background: radial-gradient(circle at top, rgba(0, 255, 136, 0.18), rgba(2, 6, 14, 0.95) 75%);
         }
 
         .single-target-stage.mode-small {
             border-color: #ff007f;
-            background: radial-gradient(circle at top, rgba(255, 0, 127, 0.24), rgba(2, 6, 14, 0.96) 75%);
+            background: radial-gradient(circle at top, rgba(255, 0, 127, 0.2), rgba(2, 6, 14, 0.95) 75%);
         }
 
         .target-badge {
-            position: relative;
-            z-index: 3;
             display: inline-block;
-            font-size: 18px;
-            padding: 4px 18px;
-            border-radius: 8px;
-            margin-bottom: 4px;
-            background: rgba(255, 255, 255, 0.07);
+            font-size: 12px;
+            padding: 2px 12px;
+            border-radius: 6px;
+            margin-bottom: 2px;
+            background: rgba(255, 255, 255, 0.06);
             color: #ffffff;
         }
 
-        .mode-scanning .target-badge {
-            color: #00f3ff;
-            font-size: 14px;
-        }
-
-        .mode-big .target-badge {
-            color: #00ff88;
-        }
-
-        .mode-small .target-badge {
-            color: #ff4d94;
-        }
+        .mode-big .target-badge { color: #00ff88; text-shadow: 0 0 10px rgba(0, 255, 136, 0.75); }
+        .mode-small .target-badge { color: #ff4d94; text-shadow: 0 0 10px rgba(255, 0, 127, 0.75); }
 
         .target-sub {
-            position: relative;
-            z-index: 3;
-            font-size: 9.5px;
+            font-size: 6.2px;
             color: #cbd5e1;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
         }
 
         .node-wheel {
             position: relative;
-            z-index: 3;
-            width: 72px;
-            height: 72px;
+            width: 54px;
+            height: 54px;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -765,61 +655,90 @@
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            border: 2.2px dashed #00ff88;
+            border: 1.6px dashed #00ff88;
             animation: spinFast 3.5s linear infinite;
         }
 
-        .mode-scanning .wheel-ring {
-            border-color: #00f3ff;
-            border-style: dotted;
-            animation: spinFast 0.9s linear infinite;
-        }
+        .mode-small .wheel-ring { border-color: #ff007f; }
 
-        .mode-small .wheel-ring {
-            border-color: #ff007f;
-        }
-
+        /* মার্বেল / বল ডিজাইন (স্ক্রিনশটের নিচের নাম্বার বলগুলোর মতো গ্লস ও কালার) */
         .node-num {
             position: relative;
             z-index: 2;
-            width: 46px;
-            height: 46px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            font-size: 15px;
             color: #ffffff;
-            border: 2px solid #ffffff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+            box-shadow: inset 0 3px 6px rgba(255, 255, 255, 0.45), inset 0 -4px 7px rgba(0, 0, 0, 0.45), 0 0 12px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
         }
 
-        .n-scan { background: #082f49; border-color: #00f3ff; color: #00f3ff; font-size: 13px; }
-        .n-green { background: #00c853; box-shadow: 0 0 18px #00ff88; }
-        .n-red { background: #ff0055; box-shadow: 0 0 18px #ff007f; }
-        .n-violet { background: #9d00ff; box-shadow: 0 0 18px #bf5af2; }
+        .node-num::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 6px;
+            width: 14px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.38);
+            transform: rotate(-18deg);
+            pointer-events: none;
+        }
+
+        .ball-green {
+            background: radial-gradient(circle at 35% 30%, #4ade80, #16a34a 70%, #14532d);
+            box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.5), 0 0 12px rgba(34, 197, 94, 0.75);
+        }
+
+        .ball-red {
+            background: radial-gradient(circle at 35% 30%, #ff6b6b, #ef4444 70%, #7f1d1d);
+            box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.5), 0 0 12px rgba(239, 68, 68, 0.75);
+        }
+
+        .ball-violet-red {
+            background: linear-gradient(115deg, #c084fc 0%, #9333ea 52%, #ef4444 54%, #dc2626 100%);
+            box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.45), 0 0 12px rgba(168, 85, 247, 0.75);
+        }
+
+        .ball-violet-green {
+            background: linear-gradient(115deg, #c084fc 0%, #9333ea 52%, #22c55e 54%, #16a34a 100%);
+            box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.45), 0 0 12px rgba(168, 85, 247, 0.75);
+        }
+
+        .ball-scan {
+            background: radial-gradient(circle at 35% 30%, #38bdf8, #0284c7 75%);
+            box-shadow: 0 0 12px #00f3ff;
+            font-size: 9.5px;
+        }
 
         .packet-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 9.5px;
-            padding: 7px 10px;
-            border-radius: 9px;
-            background: linear-gradient(90deg, rgba(0, 243, 255, 0.12), rgba(255, 0, 127, 0.12));
-            border: 1px solid rgba(0, 243, 255, 0.4);
+            font-size: 6.2px;
+            padding: 3.5px 6px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, rgba(0, 243, 255, 0.1), rgba(255, 0, 127, 0.1));
+            border: 1px solid rgba(0, 243, 255, 0.32);
             color: #e2e8f0;
         }
 
         #toast-box {
             position: fixed;
-            bottom: 20px;
+            bottom: 14px;
             left: 50%;
             transform: translateX(-50%);
             background: linear-gradient(90deg, #00f3ff, #00ff88);
             color: #03050a;
-            font-size: 11px;
-            padding: 6px 16px;
-            border-radius: 8px;
+            font-size: 8.5px;
+            padding: 3px 10px;
+            border-radius: 5px;
             display: none;
             z-index: 10002;
         }
@@ -829,7 +748,13 @@
 
     <iframe id="game-iframe" src="https://hgnice.bet/#/register?invitationCode=376851951983" loading="lazy"></iframe>
 
-    <!-- ফ্লোটিং নিয়ন আইকন -->
+    <!-- ফুল মোবাইল স্ক্যানার (উপর-নিচ / নিচ-উপর, সর্বোচ্চ ২ সেকেন্ড) -->
+    <div id="full-mobile-scanner">
+        <div class="mobile-scan-trail"></div>
+        <div class="mobile-scan-beam"></div>
+    </div>
+
+    <!-- ফ্লোটিং আইকন -->
     <div id="floating-icon-btn">
         <div class="ring-outer"></div>
         <div class="ring-inner"></div>
@@ -838,7 +763,7 @@
         </div>
     </div>
 
-    <!-- বড় অথেনটিকেশন / ডিপোজিট গেটওয়ে -->
+    <!-- অথেনটিকেশন / ডিপোজিট গেটওয়ে -->
     <div id="auth-overlay">
         <button type="button" class="auth-top-close cyber-title" onclick="AuthMod.closeOverlay()">✕</button>
         <div class="auth-badge cyber-title">VIP ACCESS GATE</div>
@@ -849,53 +774,23 @@
             <button type="button" class="role-btn cyber-title" id="tab-member-login" onclick="AuthMod.switchTab('member')">MEMBER</button>
         </div>
 
-        <!-- ১. অ্যাডমিন লগইন (কোনো TrxID ছাড়াই সরাসরি ঢুকবে) -->
         <div id="admin-login-form">
-            <input type="password" id="admin-pass-input" class="auth-input" placeholder="ENTER ADMIN PASSWORD" />
+            <input type="password" id="admin-pass-input" class="auth-input" placeholder="ADMIN PASSWORD" />
             <button type="button" class="auth-btn cyber-title" onclick="AuthMod.loginAdmin()">DIRECT ADMIN ENTRY</button>
         </div>
 
-        <!-- ২. মেম্বার ডিপোজিট / TrxID সাবমিট ও চেক -->
         <div id="member-login-form" style="display:none;">
-            <input type="text" id="mem-uid-input" class="auth-input" placeholder="YOUR GAME USER ID" />
-            <input type="text" id="mem-trx-input" class="auth-input" placeholder="DEPOSIT TRX ID (IF PAID)" />
-            <input type="text" id="mem-amt-input" class="auth-input" placeholder="DEPOSIT AMOUNT (E.G. 500)" />
-            <button type="button" class="auth-btn cyber-title" onclick="AuthMod.submitOrCheckMember()">CHECK / UNLOCK ACCESS</button>
-            <button type="button" class="auth-btn-secondary cyber-title" onclick="AuthMod.submitDepositPending()">SEND PENDING REQUEST</button>
+            <input type="text" id="mem-uid-input" class="auth-input" placeholder="GAME USER ID" />
+            <input type="text" id="mem-trx-input" class="auth-input" placeholder="DEPOSIT TRX ID" />
+            <input type="text" id="mem-amt-input" class="auth-input" placeholder="AMOUNT" />
+            <button type="button" class="auth-btn cyber-title" onclick="AuthMod.submitOrCheckMember()">CHECK / UNLOCK</button>
+            <button type="button" class="auth-btn-secondary cyber-title" onclick="AuthMod.submitDepositPending()">SEND PENDING</button>
         </div>
 
         <div id="auth-status-msg" class="status-note"></div>
     </div>
 
-    <!-- ডেডিকেটেড বড় অ্যাডমিন প্যানেল (#admin দিলে সরাসরি খুলবে) -->
-    <div id="dedicated-admin-modal">
-        <div class="adm-modal-header">
-            <span class="adm-modal-title cyber-title">👑 JOY BOSS ADMIN PANEL</span>
-            <button type="button" class="adm-close-btn cyber-title" onclick="AdminMod.closeModal()">CLOSE</button>
-        </div>
-
-        <div class="adm-stats-row">
-            <div class="adm-stat-card">
-                <div class="adm-stat-num cyber-title" id="adm-pending-count">0</div>
-                <div class="adm-stat-lbl">PENDING REQUESTS</div>
-            </div>
-            <div class="adm-stat-card">
-                <div class="adm-stat-num cyber-title" id="adm-approved-count" style="color:#00ff88;">0</div>
-                <div class="adm-stat-lbl">APPROVED MEMBERS</div>
-            </div>
-        </div>
-
-        <div class="admin-add-row">
-            <input type="text" id="manual-uid-input" class="admin-mini-input" placeholder="Direct Approve User ID..." />
-            <button type="button" class="admin-add-btn cyber-title" onclick="AdminMod.manualApprove()">APPROVE</button>
-        </div>
-
-        <div class="req-list" id="admin-req-list"></div>
-
-        <button type="button" class="auth-btn cyber-title" onclick="AdminMod.openHackerFromAdmin()">OPEN HACKER SIGNAL POPUP</button>
-    </div>
-
-    <!-- বড় নিয়ন টার্মিনাল পপআপ -->
+    <!-- ছোট নিয়ন টার্মিনাল পপআপ -->
     <div class="hacker-terminal" id="hacker-popup">
         <div class="crt-scanbar"></div>
         <div class="term-body">
@@ -905,9 +800,22 @@
                     <div class="term-market" id="market-label">MARKET: WINGO 30S</div>
                 </div>
                 <div class="top-actions">
-                    <button type="button" class="mini-admin-btn cyber-title" id="admin-panel-toggle" style="display:none;" onclick="AdminMod.openModal()">ADMIN</button>
+                    <button type="button" class="mini-admin-btn cyber-title" id="admin-panel-toggle" style="display:none;" onclick="AdminMod.togglePanel()">ADMIN</button>
                     <button type="button" class="mini-hide cyber-title" onclick="ShellUI.hide()">HIDE</button>
                 </div>
+            </div>
+
+            <!-- অ্যাডমিন প্যানেল -->
+            <div id="admin-panel-box">
+                <div class="admin-head">
+                    <span class="cyber-title">PENDING / APPROVED</span>
+                    <span id="admin-counts">P:0 | A:0</span>
+                </div>
+                <div class="admin-add-row">
+                    <input type="text" id="manual-uid-input" class="admin-mini-input" placeholder="Approve User ID" />
+                    <button type="button" class="admin-add-btn cyber-title" onclick="AdminMod.manualApprove()">ADD</button>
+                </div>
+                <div class="req-list" id="admin-req-list"></div>
             </div>
 
             <!-- টাইম পিরিয়ড সিলেক্টর (30S / 1M / 3M / 5M) -->
@@ -931,15 +839,15 @@
 
             <!-- লাইভ লগ কনসোল -->
             <div class="live-console" id="hacker-console">
-                <div class="console-line">$ init joy_boss_neon --route=/#admin</div>
+                <div class="console-line">$ init joy_boss_neon --scan=2000ms</div>
                 <div class="console-line">[IDLE] waiting for server link...</div>
-                <div class="console-line" style="color:#ff4d94;">0x00F4A9 :: full_scale_ui_ready</div>
+                <div class="console-line" style="color:#ff4d94;">0x00F4A9 :: full_screen_scanner_ready</div>
             </div>
 
             <!-- ডিসকানেক্টেড লক ভিউ -->
             <div class="locked-overlay" id="locked-state">
                 <div class="locked-text cyber-title">SERVER NOT LINKED</div>
-                <div class="locked-sub">CONNECT বাটনে চাপ দিয়ে ফুল মার্কেট স্ক্যান চালু করুন</div>
+                <div class="locked-sub">CONNECT বাটনে চাপ দিয়ে স্ক্যান চালু করুন</div>
             </div>
 
             <!-- অ্যাক্টিভ টার্গেট ডিসপ্লে -->
@@ -950,22 +858,17 @@
                 </div>
 
                 <div class="single-target-stage mode-big" id="target-stage">
-                    <div class="laser-beam"></div>
                     <div class="target-badge cyber-title" id="target-mode-title">BIG</div>
                     <div class="target-sub cyber-title" id="target-mode-range">RANGE: 5 - 9</div>
 
                     <div class="node-wheel">
                         <div class="wheel-ring"></div>
-                        <div class="node-num n-green cyber-title" id="orb-digit">-</div>
-                    </div>
-
-                    <div class="scan-progress-wrap">
-                        <div class="scan-progress-bar" id="scan-bar"></div>
+                        <div class="node-num ball-green cyber-title" id="orb-digit">7</div>
                     </div>
                 </div>
 
                 <div class="packet-footer">
-                    <span id="stream-color">NODE: GREEN</span>
+                    <span id="stream-color">BALL: GREEN</span>
                     <span id="stream-acc" style="color:#00ff88;">MAX-STEP: 2</span>
                 </div>
             </div>
@@ -977,11 +880,11 @@
     <script>
         const SYS_CFG = {
             adminPass: "Zahirul22369",
-            sessionKey: "joy_boss_session_v7",
-            recordsKey: "joy_boss_member_deposits_v7",
+            sessionKey: "joy_boss_session_v8",
+            recordsKey: "joy_boss_member_deposits_v8",
             offset: 50000,
             salt: 0x9E3779B9,
-            scanMs: 2500
+            scanMs: 2000 // সর্বোচ্চ ২ সেকেন্ড ফুল মোবাইল স্ক্যান
         };
 
         function loadRecords() {
@@ -1014,8 +917,7 @@
             lastPeriod: "",
             scanning: false,
             scanTimer: null,
-            scanAnimTimer: null,
-            currentSignal: { type: "BIG", num: 7, acc: 96, color: "GREEN" },
+            currentSignal: { type: "BIG", num: 7, acc: 96, color: "GREEN", cls: "ball-green" },
             loopStarted: false
         };
 
@@ -1033,42 +935,38 @@
         })();
 
         const AdminMod = (() => {
-            function syncVisibility() {
+            function syncVisibility(forceOpen = false) {
                 const btn = document.getElementById("admin-panel-toggle");
-                btn.style.display = AppCtx.role === "admin" ? "inline-block" : "none";
+                const box = document.getElementById("admin-panel-box");
+                if (AppCtx.role === "admin") {
+                    btn.style.display = "inline-block";
+                    if (forceOpen) {
+                        box.style.display = "block";
+                        renderList();
+                    }
+                } else {
+                    btn.style.display = "none";
+                    box.style.display = "none";
+                }
             }
 
-            function openModal() {
+            function togglePanel() {
                 if (AppCtx.role !== "admin") return;
-                document.getElementById("auth-overlay").style.display = "none";
-                document.getElementById("hacker-popup").style.display = "none";
-                document.getElementById("floating-icon-btn").style.display = "none";
-                document.getElementById("dedicated-admin-modal").style.display = "block";
-                renderList();
-            }
-
-            function closeModal() {
-                document.getElementById("dedicated-admin-modal").style.display = "none";
-                document.getElementById("floating-icon-btn").style.display = "flex";
-            }
-
-            function openHackerFromAdmin() {
-                document.getElementById("dedicated-admin-modal").style.display = "none";
-                syncVisibility();
-                ShellUI.open();
-                ExploitEngine.startLoop();
+                const box = document.getElementById("admin-panel-box");
+                const next = box.style.display !== "block";
+                box.style.display = next ? "block" : "none";
+                if (next) renderList();
             }
 
             function renderList() {
                 const list = loadRecords();
-                const pendingCount = list.filter((x) => x.status === "pending").length;
-                const approvedCount = list.filter((x) => x.status === "approved").length;
-                document.getElementById("adm-pending-count").textContent = String(pendingCount);
-                document.getElementById("adm-approved-count").textContent = String(approvedCount);
+                const p = list.filter((x) => x.status === "pending").length;
+                const a = list.filter((x) => x.status === "approved").length;
+                document.getElementById("admin-counts").textContent = `P:${p} | A:${a}`;
 
                 const container = document.getElementById("admin-req-list");
                 if (!list.length) {
-                    container.innerHTML = `<div class="req-card" style="text-align:center;color:#94a3b8;">এখনো কোনো মেম্বার ডিপোজিট রিকোয়েস্ট বা আইডি নেই।</div>`;
+                    container.innerHTML = `<div class="req-card">কোনো মেম্বার রিকোয়েস্ট নেই।</div>`;
                     return;
                 }
 
@@ -1078,12 +976,12 @@
                         return `
                             <div class="req-card">
                                 <div class="req-meta">
-                                    <span>ID: <b style="color:#00f3ff;">${item.uid}</b> • TRX: ${item.trx || "DIRECT"} ${item.amount ? "(" + item.amount + "৳)" : ""}</span>
+                                    <span>ID: <b>${item.uid}</b> • TRX: ${item.trx || "DIRECT"} ${item.amount ? "(" + item.amount + ")" : ""}</span>
                                     <span class="${isApp ? "badge-approved" : "badge-pending"}">${isApp ? "APPROVED" : "PENDING"}</span>
                                 </div>
                                 <div class="req-btns">
                                     ${!isApp ? `<button type="button" class="btn-approve cyber-title" onclick="AdminMod.approve('${item.id}')">APPROVE</button>` : ""}
-                                    <button type="button" class="btn-del cyber-title" onclick="AdminMod.remove('${item.id}')">DELETE</button>
+                                    <button type="button" class="btn-del cyber-title" onclick="AdminMod.remove('${item.id}')">DEL</button>
                                 </div>
                             </div>
                         `;
@@ -1092,16 +990,12 @@
             }
 
             function approve(id) {
-                const list = loadRecords().map((item) =>
-                    item.id === id ? { ...item, status: "approved" } : item
-                );
-                saveRecords(list);
+                saveRecords(loadRecords().map((x) => (x.id === id ? { ...x, status: "approved" } : x)));
                 renderList();
             }
 
             function remove(id) {
-                const list = loadRecords().filter((item) => item.id !== id);
-                saveRecords(list);
+                saveRecords(loadRecords().filter((x) => x.id !== id));
                 renderList();
             }
 
@@ -1109,24 +1003,15 @@
                 const uid = document.getElementById("manual-uid-input").value.trim();
                 if (!uid) return;
                 const list = loadRecords();
-                const existing = list.find((x) => x.uid.toLowerCase() === uid.toLowerCase());
-                if (existing) {
-                    existing.status = "approved";
-                } else {
-                    list.unshift({
-                        id: "m_" + Date.now(),
-                        uid,
-                        trx: "ADMIN-ADDED",
-                        amount: "",
-                        status: "approved"
-                    });
-                }
+                const found = list.find((x) => x.uid.toLowerCase() === uid.toLowerCase());
+                if (found) found.status = "approved";
+                else list.unshift({ id: "m_" + Date.now(), uid, trx: "ADMIN-ADDED", amount: "", status: "approved" });
                 saveRecords(list);
                 document.getElementById("manual-uid-input").value = "";
                 renderList();
             }
 
-            return { syncVisibility, openModal, closeModal, openHackerFromAdmin, renderList, approve, remove, manualApprove };
+            return { syncVisibility, togglePanel, renderList, approve, remove, manualApprove };
         })();
 
         const AuthMod = (() => {
@@ -1148,40 +1033,30 @@
 
             function closeOverlay() {
                 document.getElementById("auth-overlay").style.display = "none";
-                if (!AppCtx.role) {
-                    document.getElementById("floating-icon-btn").style.display = "flex";
-                }
+                if (!AppCtx.role) document.getElementById("floating-icon-btn").style.display = "flex";
             }
 
-            function grantSession(role, uid = "", openDedicatedAdmin = false) {
+            function grantSession(role, uid = "", openAdminDrawer = false) {
                 AppCtx.role = role;
                 AppCtx.memberUid = uid;
                 sessionStorage.setItem(SYS_CFG.sessionKey, JSON.stringify({ role, uid }));
                 document.getElementById("auth-overlay").style.display = "none";
-                AdminMod.syncVisibility();
-
-                if (openDedicatedAdmin && role === "admin") {
-                    AdminMod.openModal();
-                } else {
-                    ShellUI.open();
-                    ExploitEngine.startLoop();
-                }
+                AdminMod.syncVisibility(openAdminDrawer && role === "admin");
+                ShellUI.open();
+                ExploitEngine.startLoop();
             }
 
-            function isAdminRoute() {
-                const fullUrl = decodeURIComponent(
-                    window.location.pathname + window.location.search + window.location.hash
-                ).toLowerCase();
-                return fullUrl.includes("admin");
+            function isAdminHash() {
+                return decodeURIComponent(window.location.hash || "").toLowerCase().includes("admin");
             }
 
             function loginAdmin() {
                 const pw = document.getElementById("admin-pass-input").value.trim();
                 if (pw === SYS_CFG.adminPass) {
                     document.getElementById("admin-pass-input").value = "";
-                    grantSession("admin", "ADMIN", isAdminRoute());
+                    grantSession("admin", "ADMIN", isAdminHash());
                 } else {
-                    showNote("ভুল অ্যাডমিন পাসওয়ার্ড!", false);
+                    showNote("ভুল পাসওয়ার্ড!", false);
                 }
             }
 
@@ -1189,12 +1064,10 @@
                 const uid = document.getElementById("mem-uid-input").value.trim();
                 const trx = document.getElementById("mem-trx-input").value.trim();
                 const amt = document.getElementById("mem-amt-input").value.trim();
-
                 if (!uid || !trx) {
-                    showNote("User ID এবং Transaction ID (TrxID) লিখুন।", false);
+                    showNote("User ID এবং TrxID দিন।", false);
                     return;
                 }
-
                 const list = loadRecords();
                 const found = list.find((x) => x.uid.toLowerCase() === uid.toLowerCase());
                 if (found) {
@@ -1202,64 +1075,50 @@
                     if (amt) found.amount = amt;
                     if (found.status !== "approved") found.status = "pending";
                 } else {
-                    list.unshift({
-                        id: "d_" + Date.now(),
-                        uid,
-                        trx,
-                        amount: amt,
-                        status: "pending"
-                    });
+                    list.unshift({ id: "d_" + Date.now(), uid, trx, amount: amt, status: "pending" });
                 }
                 saveRecords(list);
-                showNote("ডিপোজিট রিকোয়েস্ট PENDING লিস্টে পাঠানো হয়েছে। অ্যাডমিন Approve করলে ঢুকতে পারবেন।", true);
+                showNote("PENDING রিকোয়েস্ট পাঠানো হয়েছে।", true);
             }
 
             function submitOrCheckMember() {
                 const uid = document.getElementById("mem-uid-input").value.trim();
                 const trx = document.getElementById("mem-trx-input").value.trim();
                 const amt = document.getElementById("mem-amt-input").value.trim();
-
                 if (!uid) {
-                    showNote("আপনার Game User ID লিখুন।", false);
+                    showNote("User ID দিন।", false);
                     return;
                 }
-
                 const list = loadRecords();
                 const found = list.find((x) => x.uid.toLowerCase() === uid.toLowerCase());
-
                 if (found && found.status === "approved") {
                     grantSession("member", found.uid, false);
                     return;
                 }
-
                 if (trx) {
                     if (found) {
                         found.trx = trx;
                         if (amt) found.amount = amt;
                     } else {
-                        list.unshift({
-                            id: "d_" + Date.now(),
-                            uid,
-                            trx,
-                            amount: amt,
-                            status: "pending"
-                        });
+                        list.unshift({ id: "d_" + Date.now(), uid, trx, amount: amt, status: "pending" });
                     }
                     saveRecords(list);
-                    showNote("রিকোয়েস্ট PENDING অবস্থায় আছে। অ্যাডমিন Approve করার পর আবার CHECK করুন।", false);
+                    showNote("এখনো PENDING আছে। অ্যাডমিন Approve করলে ঢুকতে পারবেন।", false);
                 } else {
-                    showNote(found ? "আপনার আইডি এখনো PENDING আছে।" : "আইডি পাওয়া যায়নি। ডিপোজিট করে TrxID পাঠান।", false);
+                    showNote("PENDING / Approved পাওয়া যায়নি। TrxID দিন।", false);
                 }
             }
 
-            return { switchTab, closeOverlay, loginAdmin, submitDepositPending, submitOrCheckMember, isAdminRoute };
+            return { switchTab, closeOverlay, loginAdmin, submitDepositPending, submitOrCheckMember, isAdminHash };
         })();
 
         const RouteGuard = (() => {
-            function checkAdminTrigger() {
-                if (AuthMod.isAdminRoute()) {
+            function checkHash() {
+                if (AuthMod.isAdminHash()) {
                     if (AppCtx.role === "admin") {
-                        AdminMod.openModal();
+                        AdminMod.syncVisibility(true);
+                        ShellUI.open();
+                        ExploitEngine.startLoop();
                     } else {
                         AuthMod.switchTab("admin");
                         document.getElementById("auth-overlay").style.display = "block";
@@ -1269,9 +1128,8 @@
             }
 
             function init() {
-                window.addEventListener("hashchange", checkAdminTrigger);
-                window.addEventListener("popstate", checkAdminTrigger);
-                checkAdminTrigger();
+                window.addEventListener("hashchange", checkHash);
+                checkHash();
             }
 
             return { init };
@@ -1290,7 +1148,7 @@
 
             function onIconTap() {
                 if (AppCtx.role === "admin" || AppCtx.role === "member") {
-                    AdminMod.syncVisibility();
+                    AdminMod.syncVisibility(false);
                     open();
                     ExploitEngine.startLoop();
                 } else {
@@ -1376,8 +1234,7 @@
                     AppCtx.lastPeriod = "";
                     ExploitEngine.tick();
                 } else {
-                    ExploitEngine.clearScanTimers();
-                    AppCtx.scanning = false;
+                    ExploitEngine.stopScanner();
                     box.classList.remove("connected");
                     txt.textContent = "SERVER: OFFLINE";
                     btn.textContent = "CONNECT";
@@ -1398,45 +1255,30 @@
                     setConnectedState(false);
                     return;
                 }
-
                 AppCtx.connecting = true;
-                const btn = document.getElementById("srv-toggle-btn");
-                const txt = document.getElementById("srv-status-text");
-                btn.textContent = "LINKING...";
-                txt.textContent = "HANDSHAKE...";
-
-                ConsoleLog.push([
-                    `$ ssh root@wingo-${AppCtx.marketLabel.toLowerCase()}.node`,
-                    "[SOCK] booting 2.5s market scanner...",
-                    "0x7F9C12 :: syncing_period"
-                ]);
-
+                document.getElementById("srv-toggle-btn").textContent = "LINKING...";
+                document.getElementById("srv-status-text").textContent = "HANDSHAKE...";
                 setTimeout(() => {
                     AppCtx.connecting = false;
                     setConnectedState(true);
-                }, 900);
+                }, 700);
             }
 
             return { toggle };
         })();
 
         const ExploitEngine = (() => {
-            const scanGlyphs = ["0xA4", "SCAN", "9F2#", "ROOT", "E71*", "LOCK"];
-
-            function clearScanTimers() {
+            function stopScanner() {
+                AppCtx.scanning = false;
                 if (AppCtx.scanTimer) {
                     clearTimeout(AppCtx.scanTimer);
                     AppCtx.scanTimer = null;
                 }
-                if (AppCtx.scanAnimTimer) {
-                    clearInterval(AppCtx.scanAnimTimer);
-                    AppCtx.scanAnimTimer = null;
-                }
+                document.getElementById("full-mobile-scanner").style.display = "none";
             }
 
             function setTimeframe(sec, label, btnEl) {
-                clearScanTimers();
-                AppCtx.scanning = false;
+                stopScanner();
                 AppCtx.duration = sec;
                 AppCtx.marketLabel = label;
                 AppCtx.lastPeriod = "";
@@ -1448,12 +1290,6 @@
                 if (AppCtx.serverConnected) {
                     document.getElementById("srv-status-text").textContent = `SERVER: LINKED (${label})`;
                     tick();
-                } else {
-                    ConsoleLog.push([
-                        `$ switch_market --period=${label}`,
-                        `[READY] wingo_${label.toLowerCase()} selected`,
-                        "0x00F4A9 :: press_connect"
-                    ]);
                 }
             }
 
@@ -1467,10 +1303,12 @@
                 return x >>> 0;
             }
 
-            function numColor(num) {
-                if (num === 0 || num === 5) return { cls: "n-violet", name: num === 0 ? "VIOLET+RED" : "VIOLET+GRN" };
-                if ([1, 3, 7, 9].includes(num)) return { cls: "n-green", name: "GREEN" };
-                return { cls: "n-red", name: "RED" };
+            // স্ক্রিনশটের নিচের মার্বেল বলগুলোর কালার অনুযায়ী ডিজিট স্টাইল
+            function ballStyle(num) {
+                if (num === 0) return { cls: "ball-violet-red", name: "VIOLET+RED" };
+                if (num === 5) return { cls: "ball-violet-green", name: "VIOLET+GREEN" };
+                if ([1, 3, 7, 9].includes(num)) return { cls: "ball-green", name: "GREEN" };
+                return { cls: "ball-red", name: "RED" };
             }
 
             function getSideForSlot(slot, dateSeed, tfSalt, memo = {}) {
@@ -1486,6 +1324,7 @@
                 const h = hashMix((dateSeed ^ tfSalt ^ Math.imul(slot, SYS_CFG.salt)) >>> 0);
                 let side = (h % 100) >= 50 ? "BIG" : "SMALL";
 
+                // কম স্টেপ: টানা ২ স্টেপ হয়ে গেলে ৩ নম্বর স্টেপে বিপরীত দিকে যাবে
                 if (prev2 && prev1 === prev2 && side === prev1) {
                     side = prev1 === "BIG" ? "SMALL" : "BIG";
                 }
@@ -1507,7 +1346,7 @@
                 const num = pool[h2 % pool.length];
                 const acc = 94 + (h2 % 5);
 
-                return { type, num, acc, ...numColor(num) };
+                return { type, num, acc, ...ballStyle(num) };
             }
 
             function copyPeriod() {
@@ -1541,57 +1380,42 @@
                 orb.innerText = String(s.num);
                 orb.className = `node-num ${s.cls} cyber-title`;
 
-                document.getElementById("stream-color").textContent = `NODE: ${s.name}`;
+                document.getElementById("stream-color").textContent = `BALL: ${s.name}`;
                 document.getElementById("stream-acc").textContent = `ACC: ${s.acc}%`;
 
-                const hexTag = ((parseInt(period.slice(-5), 10) ^ SYS_CFG.salt) >>> 0).toString(16).slice(0, 6).toUpperCase();
                 ConsoleLog.push([
-                    `[LOCKED] ${s.type} -> DIGIT ${s.num} (${s.acc}%)`,
+                    `[LOCKED] ${s.type} -> BALL ${s.num} (${s.color})`,
                     `[TIME] ${formatTimer(rem)} left on wingo_${AppCtx.marketLabel.toLowerCase()}`,
-                    `0x${hexTag} :: low_step_verified`
+                    `0x${((slot = parseInt(period.slice(-5), 10) || 1) ^ SYS_CFG.salt).toString(16).slice(0, 6).toUpperCase()} :: step_capped`
                 ]);
             }
 
-            function runMarketScan(period, rem) {
-                clearScanTimers();
+            // ফুল মোবাইল স্ক্রিন স্ক্যানার (সর্বোচ্চ ২ সেকেন্ড, উপর-নিচ ও নিচ-উপর)
+            function runFullScreenScan(period, rem) {
+                stopScanner();
                 AppCtx.scanning = true;
+
+                document.getElementById("full-mobile-scanner").style.display = "block";
 
                 const stage = document.getElementById("target-stage");
                 const modeTitle = document.getElementById("target-mode-title");
                 const modeRange = document.getElementById("target-mode-range");
                 const orb = document.getElementById("orb-digit");
-                const bar = document.getElementById("scan-bar");
 
-                stage.className = "single-target-stage mode-scanning";
-                modeTitle.textContent = "SCANNING MARKET";
-                modeRange.textContent = `DEEP MATRIX SCAN • ${AppCtx.marketLabel}`;
-                orb.className = "node-num n-scan cyber-title";
+                stage.className = "single-target-stage";
+                modeTitle.textContent = "SCANNING";
+                modeRange.textContent = "FULL SCREEN SWEEP (<=2S)";
+                orb.className = "node-num ball-scan cyber-title";
+                orb.innerText = "SCAN";
 
-                let stepIdx = 0;
-                const startedAt = Date.now();
-                bar.style.width = "8%";
-                orb.innerText = scanGlyphs[0];
-
-                AppCtx.scanAnimTimer = setInterval(() => {
-                    if (!AppCtx.serverConnected || !AppCtx.scanning) return;
-                    stepIdx++;
-                    const elapsedScan = Date.now() - startedAt;
-                    const pct = Math.min(100, Math.round((elapsedScan / SYS_CFG.scanMs) * 100));
-                    bar.style.width = `${pct}%`;
-                    orb.innerText = scanGlyphs[stepIdx % scanGlyphs.length];
-                    modeRange.textContent = `SCANNING MARKET... ${pct}%`;
-
-                    ConsoleLog.push([
-                        `[SCAN] sweeping market... ${pct}%`,
-                        `[FILTER] capping streak steps (<=2)`,
-                        `0x${((elapsedScan * 2654435761) >>> 0).toString(16).slice(0, 6).toUpperCase()} :: probing`
-                    ]);
-                }, 250);
+                ConsoleLog.push([
+                    `[SCAN] full screen sweep #${period.slice(-5)}`,
+                    `[UP-DOWN] probing ${AppCtx.marketLabel} market...`,
+                    `0xSCAN02 :: max_2s_lock`
+                ]);
 
                 AppCtx.scanTimer = setTimeout(() => {
-                    clearScanTimers();
-                    AppCtx.scanning = false;
-                    bar.style.width = "100%";
+                    stopScanner();
                     if ((AppCtx.role === "admin" || AppCtx.role === "member") && AppCtx.serverConnected) {
                         const nowSec = new Date().getUTCHours() * 3600 + new Date().getUTCMinutes() * 60 + new Date().getUTCSeconds();
                         const liveRem = AppCtx.duration - (nowSec % AppCtx.duration);
@@ -1622,7 +1446,7 @@
                 if (period !== AppCtx.lastPeriod) {
                     AppCtx.lastPeriod = period;
                     AppCtx.currentSignal = calcLowStepSignal(slot, dSeed, dur * 7919);
-                    runMarketScan(period, rem);
+                    runFullScreenScan(period, rem);
                     return;
                 }
 
@@ -1639,7 +1463,7 @@
                 }
             }
 
-            return { tick, startLoop, copyPeriod, setTimeframe, clearScanTimers };
+            return { tick, startLoop, copyPeriod, setTimeframe, stopScanner };
         })();
 
         document.getElementById("admin-pass-input").addEventListener("keydown", (e) => {
@@ -1657,7 +1481,7 @@
             null
         );
 
-        AdminMod.syncVisibility();
+        AdminMod.syncVisibility(false);
         RouteGuard.init();
     </script>
 </body>
