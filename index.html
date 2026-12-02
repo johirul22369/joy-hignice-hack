@@ -38,7 +38,7 @@
         .cyber-title {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.8px;
         }
 
         @keyframes spinFast {
@@ -53,23 +53,23 @@
 
         @keyframes scanLine {
             0% { transform: translateY(-100%); }
-            100% { transform: translateY(450%); }
+            100% { transform: translateY(550%); }
         }
 
         @keyframes laserSweep {
-            0% { top: 0%; opacity: 0.2; }
+            0% { top: 0%; opacity: 0.25; }
             50% { opacity: 1; }
-            100% { top: 96%; opacity: 0.2; }
+            100% { top: 96%; opacity: 0.25; }
         }
 
         @keyframes neonBorderPulse {
             0%, 100% {
                 border-color: #00f3ff;
-                box-shadow: 0 0 18px rgba(0, 243, 255, 0.45), inset 0 0 12px rgba(0, 243, 255, 0.15), 0 16px 35px rgba(0, 0, 0, 0.95);
+                box-shadow: 0 0 24px rgba(0, 243, 255, 0.5), inset 0 0 16px rgba(0, 243, 255, 0.16), 0 20px 45px rgba(0, 0, 0, 0.96);
             }
             50% {
                 border-color: #ff007f;
-                box-shadow: 0 0 22px rgba(255, 0, 127, 0.5), inset 0 0 14px rgba(255, 0, 127, 0.18), 0 16px 35px rgba(0, 0, 0, 0.95);
+                box-shadow: 0 0 28px rgba(255, 0, 127, 0.55), inset 0 0 18px rgba(255, 0, 127, 0.2), 0 20px 45px rgba(0, 0, 0, 0.96);
             }
         }
 
@@ -77,9 +77,9 @@
         #floating-icon-btn {
             position: fixed;
             top: 85px;
-            right: 22px;
-            width: 60px;
-            height: 60px;
+            right: 18px;
+            width: 66px;
+            height: 66px;
             border-radius: 50%;
             cursor: grab;
             z-index: 9999;
@@ -87,21 +87,21 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 18px rgba(0, 243, 255, 0.5);
+            box-shadow: 0 0 22px rgba(0, 243, 255, 0.6);
         }
 
         .ring-outer {
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            border: 2px dashed #00f3ff;
+            border: 2.5px dashed #00f3ff;
             animation: spinFast 4.5s linear infinite;
             pointer-events: none;
         }
 
         .ring-inner {
             position: absolute;
-            inset: 5px;
+            inset: 6px;
             border-radius: 50%;
             border: 2px solid transparent;
             border-top-color: #ff007f;
@@ -111,11 +111,11 @@
         }
 
         .icon-pic {
-            width: 42px;
-            height: 42px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             overflow: hidden;
-            border: 1.5px solid #00f3ff;
+            border: 2px solid #00f3ff;
             background: #060b14;
             z-index: 2;
         }
@@ -127,19 +127,19 @@
             pointer-events: none;
         }
 
-        /* লগইন ও ডিপোজিট গেটওয়ে স্ক্রিন */
+        /* বড় লগইন ও ডিপোজিট গেটওয়ে স্ক্রিন */
         #auth-overlay {
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 274px;
+            width: 340px;
             max-width: calc(100vw - 24px);
-            background: linear-gradient(160deg, #070d19 0%, #0d0514 100%);
-            border: 1.5px solid #00f3ff;
-            border-radius: 14px;
-            box-shadow: 0 0 28px rgba(0, 243, 255, 0.45), 0 22px 48px rgba(0, 0, 0, 0.96);
-            padding: 13px 12px;
+            background: linear-gradient(160deg, #070d19 0%, #10061a 100%);
+            border: 2px solid #00f3ff;
+            border-radius: 18px;
+            box-shadow: 0 0 35px rgba(0, 243, 255, 0.5), 0 25px 60px rgba(0, 0, 0, 0.98);
+            padding: 20px 16px;
             display: none;
             z-index: 10000;
             text-align: center;
@@ -147,50 +147,50 @@
 
         .auth-top-close {
             position: absolute;
-            top: 8px;
-            right: 9px;
-            background: rgba(255, 0, 127, 0.2);
+            top: 12px;
+            right: 12px;
+            background: rgba(255, 0, 127, 0.25);
             border: 1px solid #ff007f;
             color: #fff;
-            font-size: 8px;
-            padding: 2px 6px;
-            border-radius: 4px;
+            font-size: 11px;
+            padding: 4px 9px;
+            border-radius: 6px;
             cursor: pointer;
         }
 
         .auth-badge {
-            font-size: 7.5px;
+            font-size: 10px;
             color: #03050a;
             background: linear-gradient(90deg, #00f3ff, #00ff88);
             display: inline-block;
-            padding: 2px 9px;
-            border-radius: 4px;
-            margin-bottom: 5px;
+            padding: 3px 12px;
+            border-radius: 5px;
+            margin-bottom: 8px;
         }
 
         .auth-brand {
-            font-size: 10.5px;
+            font-size: 15px;
             color: #ffffff;
-            text-shadow: 0 0 8px #00f3ff;
-            margin-bottom: 8px;
+            text-shadow: 0 0 10px #00f3ff;
+            margin-bottom: 14px;
         }
 
         .role-switch {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 5px;
-            margin-bottom: 9px;
-            background: rgba(2, 6, 14, 0.9);
-            padding: 3px;
-            border-radius: 7px;
-            border: 1px solid rgba(0, 243, 255, 0.3);
+            gap: 6px;
+            margin-bottom: 14px;
+            background: rgba(2, 6, 14, 0.92);
+            padding: 4px;
+            border-radius: 9px;
+            border: 1px solid rgba(0, 243, 255, 0.35);
         }
 
         .role-btn {
-            padding: 4px;
-            font-size: 7.5px;
+            padding: 7px;
+            font-size: 11px;
             border: none;
-            border-radius: 5px;
+            border-radius: 6px;
             background: transparent;
             color: #94a3b8;
             cursor: pointer;
@@ -203,14 +203,14 @@
 
         .auth-input {
             width: 100%;
-            padding: 6.5px 8px;
-            background: rgba(2, 6, 14, 0.92);
-            border: 1px solid rgba(0, 243, 255, 0.55);
-            border-radius: 6px;
+            padding: 10px 12px;
+            background: rgba(2, 6, 14, 0.95);
+            border: 1.5px solid rgba(0, 243, 255, 0.6);
+            border-radius: 8px;
             color: #00ff88;
-            font-size: 10px;
+            font-size: 13px;
             text-align: center;
-            margin-bottom: 6px;
+            margin-bottom: 10px;
             outline: none;
             user-select: text;
             -webkit-user-select: text;
@@ -218,50 +218,217 @@
 
         .auth-btn {
             width: 100%;
-            padding: 7px;
+            padding: 11px;
             background: linear-gradient(90deg, #00f3ff, #ff007f);
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             color: #ffffff;
-            font-size: 8.8px;
+            font-size: 12px;
             cursor: pointer;
-            box-shadow: 0 0 12px rgba(0, 243, 255, 0.35);
-            margin-bottom: 5px;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+            margin-bottom: 8px;
         }
 
         .auth-btn-secondary {
             width: 100%;
-            padding: 6.5px;
-            background: rgba(0, 243, 255, 0.12);
-            border: 1px solid #00f3ff;
-            border-radius: 6px;
+            padding: 10px;
+            background: rgba(0, 243, 255, 0.14);
+            border: 1.5px solid #00f3ff;
+            border-radius: 8px;
             color: #00f3ff;
-            font-size: 8.2px;
+            font-size: 11px;
             cursor: pointer;
         }
 
         .status-note {
-            font-size: 8px;
-            margin-top: 6px;
-            line-height: 1.35;
+            font-size: 11px;
+            margin-top: 10px;
+            line-height: 1.45;
             display: none;
         }
 
-        /* নিয়ন টার্মিনাল পপআপ */
+        /* ডেডিকেটেড বড় অ্যাডমিন প্যানেল মডাল (#admin দিলে এটাই সরাসরি আসবে) */
+        #dedicated-admin-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 360px;
+            max-width: calc(100vw - 20px);
+            max-height: 86vh;
+            background: linear-gradient(165deg, #070e1c 0%, #12061c 100%);
+            border: 2px solid #00ff88;
+            border-radius: 18px;
+            box-shadow: 0 0 35px rgba(0, 255, 136, 0.45), 0 25px 60px rgba(0, 0, 0, 0.98);
+            padding: 16px;
+            display: none;
+            z-index: 10001;
+            overflow-y: auto;
+        }
+
+        .adm-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .adm-modal-title {
+            font-size: 13px;
+            color: #00ff88;
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+        }
+
+        .adm-close-btn {
+            padding: 5px 10px;
+            font-size: 10px;
+            background: rgba(255, 0, 127, 0.25);
+            border: 1px solid #ff007f;
+            color: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .adm-stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .adm-stat-card {
+            background: rgba(2, 6, 14, 0.9);
+            border: 1px solid rgba(0, 243, 255, 0.35);
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .adm-stat-num {
+            font-size: 16px;
+            color: #00f3ff;
+        }
+
+        .adm-stat-lbl {
+            font-size: 9px;
+            color: #94a3b8;
+        }
+
+        .admin-add-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .admin-mini-input {
+            flex: 1;
+            padding: 9px 10px;
+            font-size: 12px;
+            background: #01040a;
+            border: 1.5px solid rgba(0, 243, 255, 0.5);
+            border-radius: 8px;
+            color: #00ff88;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .admin-add-btn {
+            padding: 9px 14px;
+            font-size: 11px;
+            background: linear-gradient(90deg, #00f3ff, #00ff88);
+            color: #03050a;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .req-list {
+            max-height: 260px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .req-card {
+            background: rgba(10, 18, 34, 0.95);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 10px;
+            padding: 9px 10px;
+            font-size: 11px;
+            color: #e2e8f0;
+        }
+
+        .req-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            gap: 6px;
+        }
+
+        .badge-pending {
+            color: #ffbe0b;
+            background: rgba(255, 190, 11, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 9.5px;
+        }
+
+        .badge-approved {
+            color: #00ff88;
+            background: rgba(0, 255, 136, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 9.5px;
+        }
+
+        .req-btns {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-approve {
+            flex: 1;
+            padding: 6px;
+            font-size: 10px;
+            background: #00ff88;
+            color: #03050a;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-del {
+            padding: 6px 12px;
+            font-size: 10px;
+            background: rgba(255, 0, 127, 0.25);
+            color: #ff4d94;
+            border: 1px solid #ff007f;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* বড় নিয়ন টার্মিনাল পপআপ */
         .hacker-terminal {
             position: fixed;
-            top: 75px;
-            left: 16px;
-            width: 238px;
-            max-width: calc(100vw - 32px);
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 326px;
+            max-width: calc(100vw - 20px);
             display: none;
             z-index: 9999;
-            background: linear-gradient(165deg, rgba(6, 13, 26, 0.97) 0%, rgba(14, 5, 22, 0.98) 100%);
-            border: 1.5px solid #00f3ff;
-            border-radius: 14px;
-            padding: 8px;
+            background: linear-gradient(165deg, rgba(6, 13, 26, 0.97) 0%, rgba(16, 6, 26, 0.98) 100%);
+            border: 2px solid #00f3ff;
+            border-radius: 18px;
+            padding: 12px;
             overflow: hidden;
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
             animation: neonBorderPulse 4s infinite;
         }
 
@@ -269,8 +436,8 @@
             position: absolute;
             left: 0;
             right: 0;
-            height: 24px;
-            background: linear-gradient(180deg, transparent, rgba(0, 243, 255, 0.12), transparent);
+            height: 28px;
+            background: linear-gradient(180deg, transparent, rgba(0, 243, 255, 0.14), transparent);
             animation: scanLine 3.8s linear infinite;
             pointer-events: none;
             z-index: 1;
@@ -285,12 +452,12 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 4px;
-            padding: 5px 7px;
-            margin-bottom: 5px;
-            background: linear-gradient(90deg, rgba(0, 243, 255, 0.15), rgba(255, 0, 127, 0.15));
-            border: 1px solid rgba(0, 243, 255, 0.4);
-            border-radius: 8px;
+            gap: 6px;
+            padding: 8px 10px;
+            margin-bottom: 9px;
+            background: linear-gradient(90deg, rgba(0, 243, 255, 0.18), rgba(255, 0, 127, 0.18));
+            border: 1px solid rgba(0, 243, 255, 0.45);
+            border-radius: 10px;
             cursor: grab;
             touch-action: none;
         }
@@ -300,165 +467,59 @@
         }
 
         .term-brand {
-            font-size: 8.2px;
+            font-size: 12px;
             color: #ffffff;
-            text-shadow: 0 0 8px #00f3ff;
+            text-shadow: 0 0 10px #00f3ff;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
 
         .term-market {
-            font-size: 6.2px;
+            font-size: 9.5px;
             color: #00ff88;
+            margin-top: 2px;
         }
 
         .top-actions {
             display: flex;
-            gap: 3px;
+            gap: 5px;
         }
 
         .mini-admin-btn {
-            font-size: 6px;
-            padding: 2.5px 5px;
-            border-radius: 4px;
+            font-size: 9px;
+            padding: 5px 8px;
+            border-radius: 6px;
             border: 1px solid #00ff88;
-            background: rgba(0, 255, 136, 0.18);
+            background: rgba(0, 255, 136, 0.22);
             color: #00ff88;
             cursor: pointer;
         }
 
         .mini-hide {
-            font-size: 6px;
-            padding: 2.5px 5px;
-            border-radius: 4px;
-            border: 1px solid #ff007f;
-            background: rgba(255, 0, 127, 0.22);
-            color: #ffffff;
-            cursor: pointer;
-        }
-
-        /* অ্যাডমিন প্যানেল ড্রয়ার */
-        #admin-panel-box {
-            display: none;
-            background: rgba(3, 8, 18, 0.96);
-            border: 1px solid #00ff88;
-            border-radius: 9px;
-            padding: 6px;
-            margin-bottom: 6px;
-        }
-
-        .admin-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 7px;
-            color: #00ff88;
-            margin-bottom: 5px;
-        }
-
-        .admin-add-row {
-            display: flex;
-            gap: 4px;
-            margin-bottom: 5px;
-        }
-
-        .admin-mini-input {
-            flex: 1;
-            padding: 4px 5px;
-            font-size: 7.5px;
-            background: #01040a;
-            border: 1px solid rgba(0, 243, 255, 0.4);
-            border-radius: 4px;
-            color: #00ff88;
-            outline: none;
-            user-select: text;
-            -webkit-user-select: text;
-        }
-
-        .admin-add-btn {
-            padding: 4px 6px;
-            font-size: 6.2px;
-            background: #00ff88;
-            color: #03050a;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-        .req-list {
-            max-height: 110px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .req-card {
-            background: rgba(10, 18, 34, 0.92);
-            border: 1px solid rgba(0, 243, 255, 0.22);
+            font-size: 9px;
+            padding: 5px 8px;
             border-radius: 6px;
-            padding: 4.5px 6px;
-            font-size: 6.4px;
-            color: #e2e8f0;
-        }
-
-        .req-meta {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 3px;
-        }
-
-        .badge-pending {
-            color: #ffbe0b;
-        }
-
-        .badge-approved {
-            color: #00ff88;
-        }
-
-        .req-btns {
-            display: flex;
-            gap: 4px;
-        }
-
-        .btn-approve {
-            flex: 1;
-            padding: 2.5px;
-            font-size: 6px;
-            background: #00ff88;
-            color: #03050a;
-            border: none;
-            border-radius: 3px;
-            cursor: pointer;
-        }
-
-        .btn-del {
-            padding: 2.5px 5px;
-            font-size: 6px;
-            background: rgba(255, 0, 127, 0.22);
-            color: #ff4d94;
             border: 1px solid #ff007f;
-            border-radius: 3px;
+            background: rgba(255, 0, 127, 0.25);
+            color: #ffffff;
             cursor: pointer;
         }
 
         .time-tabs {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 4px;
-            margin-bottom: 5px;
-            background: rgba(2, 6, 14, 0.85);
-            padding: 3px;
-            border-radius: 7px;
-            border: 1px solid rgba(0, 243, 255, 0.25);
+            gap: 6px;
+            margin-bottom: 9px;
+            background: rgba(2, 6, 14, 0.9);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 243, 255, 0.3);
         }
 
         .t-tab {
-            padding: 3.5px 2px;
-            font-size: 6.8px;
+            padding: 6px 4px;
+            font-size: 10px;
             border: none;
-            border-radius: 5px;
+            border-radius: 7px;
             background: transparent;
             color: #94a3b8;
             cursor: pointer;
@@ -467,26 +528,26 @@
         .t-tab.active {
             background: linear-gradient(90deg, #00f3ff, #00ff88);
             color: #03050a;
-            box-shadow: 0 0 8px rgba(0, 243, 255, 0.5);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.55);
         }
 
         .server-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 5px;
-            padding: 5px 7px;
-            margin-bottom: 5px;
-            border-radius: 8px;
-            background: rgba(2, 6, 14, 0.9);
-            border: 1px solid rgba(0, 243, 255, 0.3);
+            gap: 8px;
+            padding: 8px 10px;
+            margin-bottom: 9px;
+            border-radius: 10px;
+            background: rgba(2, 6, 14, 0.92);
+            border: 1px solid rgba(0, 243, 255, 0.35);
         }
 
         .srv-status {
             display: flex;
             align-items: center;
-            gap: 5px;
-            font-size: 6.6px;
+            gap: 7px;
+            font-size: 10px;
             color: #ffbe0b;
         }
 
@@ -495,22 +556,22 @@
         }
 
         .srv-dot {
-            width: 6px;
-            height: 6px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             background: #ffbe0b;
-            box-shadow: 0 0 6px #ffbe0b;
+            box-shadow: 0 0 8px #ffbe0b;
         }
 
         .srv-status.connected .srv-dot {
             background: #00ff88;
-            box-shadow: 0 0 8px #00ff88;
+            box-shadow: 0 0 10px #00ff88;
         }
 
         .srv-connect-btn {
-            font-size: 6.3px;
-            padding: 3.5px 7px;
-            border-radius: 5px;
+            font-size: 9.5px;
+            padding: 6px 11px;
+            border-radius: 7px;
             border: none;
             background: linear-gradient(90deg, #00f3ff, #00ff88);
             color: #03050a;
@@ -519,21 +580,21 @@
         }
 
         .srv-connect-btn.connected {
-            background: rgba(255, 0, 127, 0.2);
+            background: rgba(255, 0, 127, 0.22);
             color: #ff4d94;
             border: 1px solid #ff007f;
         }
 
         .live-console {
-            background: rgba(1, 4, 10, 0.92);
-            border: 1px solid rgba(0, 243, 255, 0.25);
-            border-radius: 8px;
-            padding: 5px 6px;
-            margin-bottom: 5px;
-            font-size: 6.2px;
-            line-height: 1.38;
+            background: rgba(1, 4, 10, 0.94);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 10px;
+            padding: 8px 10px;
+            margin-bottom: 9px;
+            font-size: 9.5px;
+            line-height: 1.45;
             color: #7dd3fc;
-            height: 44px;
+            height: 62px;
             overflow: hidden;
         }
 
@@ -544,22 +605,22 @@
         }
 
         .locked-overlay {
-            border: 1px dashed rgba(0, 243, 255, 0.45);
-            border-radius: 9px;
-            padding: 12px 8px;
+            border: 1.5px dashed rgba(0, 243, 255, 0.5);
+            border-radius: 12px;
+            padding: 20px 12px;
             text-align: center;
-            background: rgba(5, 10, 20, 0.85);
-            margin-bottom: 2px;
-        }
-
-        .locked-text {
-            font-size: 7.2px;
-            color: #00f3ff;
+            background: rgba(5, 10, 20, 0.88);
             margin-bottom: 4px;
         }
 
+        .locked-text {
+            font-size: 11px;
+            color: #00f3ff;
+            margin-bottom: 6px;
+        }
+
         .locked-sub {
-            font-size: 6px;
+            font-size: 9.5px;
             color: #94a3b8;
         }
 
@@ -571,39 +632,39 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 6.6px;
-            padding: 4px 7px;
-            margin-bottom: 5px;
-            border-radius: 7px;
-            background: rgba(2, 6, 14, 0.9);
-            border: 1px solid rgba(0, 243, 255, 0.3);
+            font-size: 10.5px;
+            padding: 7px 10px;
+            margin-bottom: 9px;
+            border-radius: 9px;
+            background: rgba(2, 6, 14, 0.92);
+            border: 1px solid rgba(0, 243, 255, 0.35);
             color: #e2e8f0;
         }
 
         .timer-pill {
             color: #03050a;
             background: linear-gradient(90deg, #00f3ff, #00ff88);
-            padding: 1.5px 6px;
-            border-radius: 4px;
-            font-size: 6.6px;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 10.5px;
         }
 
         .single-target-stage {
             position: relative;
-            border-radius: 11px;
-            padding: 9px 6px;
-            margin-bottom: 5px;
+            border-radius: 14px;
+            padding: 15px 10px;
+            margin-bottom: 9px;
             text-align: center;
-            background: rgba(2, 6, 14, 0.92);
-            border: 1.5px solid #00f3ff;
+            background: rgba(2, 6, 14, 0.94);
+            border: 2px solid #00f3ff;
             overflow: hidden;
         }
 
         .single-target-stage.mode-scanning {
             border-color: #00f3ff;
             background:
-                repeating-linear-gradient(0deg, rgba(0, 243, 255, 0.06) 0px, rgba(0, 243, 255, 0.06) 2px, transparent 2px, transparent 6px),
-                radial-gradient(circle at center, rgba(0, 243, 255, 0.16), rgba(2, 6, 14, 0.96) 80%);
+                repeating-linear-gradient(0deg, rgba(0, 243, 255, 0.07) 0px, rgba(0, 243, 255, 0.07) 2px, transparent 2px, transparent 6px),
+                radial-gradient(circle at center, rgba(0, 243, 255, 0.18), rgba(2, 6, 14, 0.96) 80%);
         }
 
         .laser-beam {
@@ -611,9 +672,9 @@
             position: absolute;
             left: 0;
             right: 0;
-            height: 2px;
+            height: 3px;
             background: linear-gradient(90deg, transparent, #00f3ff, #ff007f, #00ff88, transparent);
-            box-shadow: 0 0 10px #00f3ff;
+            box-shadow: 0 0 12px #00f3ff;
             animation: laserSweep 1.1s linear infinite;
             pointer-events: none;
             z-index: 4;
@@ -625,10 +686,10 @@
 
         .scan-progress-wrap {
             display: none;
-            width: 82%;
-            height: 4px;
-            margin: 6px auto 0;
-            background: rgba(255, 255, 255, 0.1);
+            width: 85%;
+            height: 6px;
+            margin: 10px auto 0;
+            background: rgba(255, 255, 255, 0.12);
             border-radius: 999px;
             overflow: hidden;
             position: relative;
@@ -648,29 +709,29 @@
 
         .single-target-stage.mode-big {
             border-color: #00ff88;
-            background: radial-gradient(circle at top, rgba(0, 255, 136, 0.2), rgba(2, 6, 14, 0.95) 75%);
+            background: radial-gradient(circle at top, rgba(0, 255, 136, 0.22), rgba(2, 6, 14, 0.96) 75%);
         }
 
         .single-target-stage.mode-small {
             border-color: #ff007f;
-            background: radial-gradient(circle at top, rgba(255, 0, 127, 0.22), rgba(2, 6, 14, 0.95) 75%);
+            background: radial-gradient(circle at top, rgba(255, 0, 127, 0.24), rgba(2, 6, 14, 0.96) 75%);
         }
 
         .target-badge {
             position: relative;
             z-index: 3;
             display: inline-block;
-            font-size: 12px;
-            padding: 2px 13px;
-            border-radius: 6px;
-            margin-bottom: 2px;
-            background: rgba(255, 255, 255, 0.06);
+            font-size: 18px;
+            padding: 4px 18px;
+            border-radius: 8px;
+            margin-bottom: 4px;
+            background: rgba(255, 255, 255, 0.07);
             color: #ffffff;
         }
 
         .mode-scanning .target-badge {
             color: #00f3ff;
-            font-size: 10px;
+            font-size: 14px;
         }
 
         .mode-big .target-badge {
@@ -684,16 +745,16 @@
         .target-sub {
             position: relative;
             z-index: 3;
-            font-size: 6.3px;
+            font-size: 9.5px;
             color: #cbd5e1;
-            margin-bottom: 6px;
+            margin-bottom: 10px;
         }
 
         .node-wheel {
             position: relative;
             z-index: 3;
-            width: 54px;
-            height: 54px;
+            width: 72px;
+            height: 72px;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -704,7 +765,7 @@
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            border: 1.8px dashed #00ff88;
+            border: 2.2px dashed #00ff88;
             animation: spinFast 3.5s linear infinite;
         }
 
@@ -721,44 +782,44 @@
         .node-num {
             position: relative;
             z-index: 2;
-            width: 34px;
-            height: 34px;
+            width: 46px;
+            height: 46px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
+            font-size: 20px;
             color: #ffffff;
-            border: 1.5px solid #ffffff;
+            border: 2px solid #ffffff;
         }
 
-        .n-scan { background: #082f49; border-color: #00f3ff; color: #00f3ff; font-size: 10px; }
-        .n-green { background: #00c853; box-shadow: 0 0 14px #00ff88; }
-        .n-red { background: #ff0055; box-shadow: 0 0 14px #ff007f; }
-        .n-violet { background: #9d00ff; box-shadow: 0 0 14px #bf5af2; }
+        .n-scan { background: #082f49; border-color: #00f3ff; color: #00f3ff; font-size: 13px; }
+        .n-green { background: #00c853; box-shadow: 0 0 18px #00ff88; }
+        .n-red { background: #ff0055; box-shadow: 0 0 18px #ff007f; }
+        .n-violet { background: #9d00ff; box-shadow: 0 0 18px #bf5af2; }
 
         .packet-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 6.2px;
-            padding: 4px 7px;
-            border-radius: 7px;
-            background: linear-gradient(90deg, rgba(0, 243, 255, 0.1), rgba(255, 0, 127, 0.1));
-            border: 1px solid rgba(0, 243, 255, 0.35);
+            font-size: 9.5px;
+            padding: 7px 10px;
+            border-radius: 9px;
+            background: linear-gradient(90deg, rgba(0, 243, 255, 0.12), rgba(255, 0, 127, 0.12));
+            border: 1px solid rgba(0, 243, 255, 0.4);
             color: #e2e8f0;
         }
 
         #toast-box {
             position: fixed;
-            bottom: 16px;
+            bottom: 20px;
             left: 50%;
             transform: translateX(-50%);
             background: linear-gradient(90deg, #00f3ff, #00ff88);
             color: #03050a;
-            font-size: 8.5px;
-            padding: 4px 12px;
-            border-radius: 6px;
+            font-size: 11px;
+            padding: 6px 16px;
+            border-radius: 8px;
             display: none;
             z-index: 10002;
         }
@@ -777,9 +838,9 @@
         </div>
     </div>
 
-    <!-- অথেনটিকেশন / ডিপোজিট গেটওয়ে -->
+    <!-- বড় অথেনটিকেশন / ডিপোজিট গেটওয়ে -->
     <div id="auth-overlay">
-        <button type="button" class="auth-top-close cyber-title" onclick="AuthMod.closeOverlay()">X</button>
+        <button type="button" class="auth-top-close cyber-title" onclick="AuthMod.closeOverlay()">✕</button>
         <div class="auth-badge cyber-title">VIP ACCESS GATE</div>
         <div class="auth-brand cyber-title">𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪</div>
 
@@ -790,7 +851,7 @@
 
         <!-- ১. অ্যাডমিন লগইন (কোনো TrxID ছাড়াই সরাসরি ঢুকবে) -->
         <div id="admin-login-form">
-            <input type="password" id="admin-pass-input" class="auth-input" placeholder="ADMIN PASSWORD" />
+            <input type="password" id="admin-pass-input" class="auth-input" placeholder="ENTER ADMIN PASSWORD" />
             <button type="button" class="auth-btn cyber-title" onclick="AuthMod.loginAdmin()">DIRECT ADMIN ENTRY</button>
         </div>
 
@@ -798,15 +859,43 @@
         <div id="member-login-form" style="display:none;">
             <input type="text" id="mem-uid-input" class="auth-input" placeholder="YOUR GAME USER ID" />
             <input type="text" id="mem-trx-input" class="auth-input" placeholder="DEPOSIT TRX ID (IF PAID)" />
-            <input type="text" id="mem-amt-input" class="auth-input" placeholder="AMOUNT (E.G. 500)" />
-            <button type="button" class="auth-btn cyber-title" onclick="AuthMod.submitOrCheckMember()">CHECK / SUBMIT TRX</button>
+            <input type="text" id="mem-amt-input" class="auth-input" placeholder="DEPOSIT AMOUNT (E.G. 500)" />
+            <button type="button" class="auth-btn cyber-title" onclick="AuthMod.submitOrCheckMember()">CHECK / UNLOCK ACCESS</button>
             <button type="button" class="auth-btn-secondary cyber-title" onclick="AuthMod.submitDepositPending()">SEND PENDING REQUEST</button>
         </div>
 
         <div id="auth-status-msg" class="status-note"></div>
     </div>
 
-    <!-- নিয়ন টার্মিনাল পপআপ -->
+    <!-- ডেডিকেটেড বড় অ্যাডমিন প্যানেল (#admin দিলে সরাসরি খুলবে) -->
+    <div id="dedicated-admin-modal">
+        <div class="adm-modal-header">
+            <span class="adm-modal-title cyber-title">👑 JOY BOSS ADMIN PANEL</span>
+            <button type="button" class="adm-close-btn cyber-title" onclick="AdminMod.closeModal()">CLOSE</button>
+        </div>
+
+        <div class="adm-stats-row">
+            <div class="adm-stat-card">
+                <div class="adm-stat-num cyber-title" id="adm-pending-count">0</div>
+                <div class="adm-stat-lbl">PENDING REQUESTS</div>
+            </div>
+            <div class="adm-stat-card">
+                <div class="adm-stat-num cyber-title" id="adm-approved-count" style="color:#00ff88;">0</div>
+                <div class="adm-stat-lbl">APPROVED MEMBERS</div>
+            </div>
+        </div>
+
+        <div class="admin-add-row">
+            <input type="text" id="manual-uid-input" class="admin-mini-input" placeholder="Direct Approve User ID..." />
+            <button type="button" class="admin-add-btn cyber-title" onclick="AdminMod.manualApprove()">APPROVE</button>
+        </div>
+
+        <div class="req-list" id="admin-req-list"></div>
+
+        <button type="button" class="auth-btn cyber-title" onclick="AdminMod.openHackerFromAdmin()">OPEN HACKER SIGNAL POPUP</button>
+    </div>
+
+    <!-- বড় নিয়ন টার্মিনাল পপআপ -->
     <div class="hacker-terminal" id="hacker-popup">
         <div class="crt-scanbar"></div>
         <div class="term-body">
@@ -816,22 +905,9 @@
                     <div class="term-market" id="market-label">MARKET: WINGO 30S</div>
                 </div>
                 <div class="top-actions">
-                    <button type="button" class="mini-admin-btn cyber-title" id="admin-panel-toggle" style="display:none;" onclick="AdminMod.togglePanel()">ADMIN</button>
+                    <button type="button" class="mini-admin-btn cyber-title" id="admin-panel-toggle" style="display:none;" onclick="AdminMod.openModal()">ADMIN</button>
                     <button type="button" class="mini-hide cyber-title" onclick="ShellUI.hide()">HIDE</button>
                 </div>
-            </div>
-
-            <!-- অ্যাডমিন প্যানেল -->
-            <div id="admin-panel-box">
-                <div class="admin-head">
-                    <span class="cyber-title">ADMIN PANEL</span>
-                    <span id="admin-counts">P:0 | A:0</span>
-                </div>
-                <div class="admin-add-row">
-                    <input type="text" id="manual-uid-input" class="admin-mini-input" placeholder="Direct Approve User ID" />
-                    <button type="button" class="admin-add-btn cyber-title" onclick="AdminMod.manualApprove()">ADD</button>
-                </div>
-                <div class="req-list" id="admin-req-list"></div>
             </div>
 
             <!-- টাইম পিরিয়ড সিলেক্টর (30S / 1M / 3M / 5M) -->
@@ -855,9 +931,9 @@
 
             <!-- লাইভ লগ কনসোল -->
             <div class="live-console" id="hacker-console">
-                <div class="console-line">$ init joy_boss_neon --route=/android-app/#admin</div>
+                <div class="console-line">$ init joy_boss_neon --route=/#admin</div>
                 <div class="console-line">[IDLE] waiting for server link...</div>
-                <div class="console-line console-hex">0x00F4A9 :: hash_route_ready</div>
+                <div class="console-line" style="color:#ff4d94;">0x00F4A9 :: full_scale_ui_ready</div>
             </div>
 
             <!-- ডিসকানেক্টেড লক ভিউ -->
@@ -901,8 +977,8 @@
     <script>
         const SYS_CFG = {
             adminPass: "Zahirul22369",
-            sessionKey: "joy_boss_session_v6",
-            recordsKey: "joy_boss_member_deposits_v6",
+            sessionKey: "joy_boss_session_v7",
+            recordsKey: "joy_boss_member_deposits_v7",
             offset: 50000,
             salt: 0x9E3779B9,
             scanMs: 2500
@@ -957,38 +1033,42 @@
         })();
 
         const AdminMod = (() => {
-            function syncVisibility(forceOpen = false) {
+            function syncVisibility() {
                 const btn = document.getElementById("admin-panel-toggle");
-                const box = document.getElementById("admin-panel-box");
-                if (AppCtx.role === "admin") {
-                    btn.style.display = "inline-block";
-                    if (forceOpen) {
-                        box.style.display = "block";
-                        renderList();
-                    }
-                } else {
-                    btn.style.display = "none";
-                    box.style.display = "none";
-                }
+                btn.style.display = AppCtx.role === "admin" ? "inline-block" : "none";
             }
 
-            function togglePanel() {
+            function openModal() {
                 if (AppCtx.role !== "admin") return;
-                const box = document.getElementById("admin-panel-box");
-                const next = box.style.display !== "block";
-                box.style.display = next ? "block" : "none";
-                if (next) renderList();
+                document.getElementById("auth-overlay").style.display = "none";
+                document.getElementById("hacker-popup").style.display = "none";
+                document.getElementById("floating-icon-btn").style.display = "none";
+                document.getElementById("dedicated-admin-modal").style.display = "block";
+                renderList();
+            }
+
+            function closeModal() {
+                document.getElementById("dedicated-admin-modal").style.display = "none";
+                document.getElementById("floating-icon-btn").style.display = "flex";
+            }
+
+            function openHackerFromAdmin() {
+                document.getElementById("dedicated-admin-modal").style.display = "none";
+                syncVisibility();
+                ShellUI.open();
+                ExploitEngine.startLoop();
             }
 
             function renderList() {
                 const list = loadRecords();
                 const pendingCount = list.filter((x) => x.status === "pending").length;
                 const approvedCount = list.filter((x) => x.status === "approved").length;
-                document.getElementById("admin-counts").textContent = `P:${pendingCount} | A:${approvedCount}`;
+                document.getElementById("adm-pending-count").textContent = String(pendingCount);
+                document.getElementById("adm-approved-count").textContent = String(approvedCount);
 
                 const container = document.getElementById("admin-req-list");
                 if (!list.length) {
-                    container.innerHTML = `<div class="req-card">কোনো ডিপোজিট রিকোয়েস্ট বা মেম্বার আইডি নেই।</div>`;
+                    container.innerHTML = `<div class="req-card" style="text-align:center;color:#94a3b8;">এখনো কোনো মেম্বার ডিপোজিট রিকোয়েস্ট বা আইডি নেই।</div>`;
                     return;
                 }
 
@@ -998,12 +1078,12 @@
                         return `
                             <div class="req-card">
                                 <div class="req-meta">
-                                    <span>ID: <b>${item.uid}</b> • TRX: ${item.trx || "DIRECT"} ${item.amount ? "(" + item.amount + ")" : ""}</span>
+                                    <span>ID: <b style="color:#00f3ff;">${item.uid}</b> • TRX: ${item.trx || "DIRECT"} ${item.amount ? "(" + item.amount + "৳)" : ""}</span>
                                     <span class="${isApp ? "badge-approved" : "badge-pending"}">${isApp ? "APPROVED" : "PENDING"}</span>
                                 </div>
                                 <div class="req-btns">
                                     ${!isApp ? `<button type="button" class="btn-approve cyber-title" onclick="AdminMod.approve('${item.id}')">APPROVE</button>` : ""}
-                                    <button type="button" class="btn-del cyber-title" onclick="AdminMod.remove('${item.id}')">DEL</button>
+                                    <button type="button" class="btn-del cyber-title" onclick="AdminMod.remove('${item.id}')">DELETE</button>
                                 </div>
                             </div>
                         `;
@@ -1046,7 +1126,7 @@
                 renderList();
             }
 
-            return { syncVisibility, togglePanel, renderList, approve, remove, manualApprove };
+            return { syncVisibility, openModal, closeModal, openHackerFromAdmin, renderList, approve, remove, manualApprove };
         })();
 
         const AuthMod = (() => {
@@ -1073,22 +1153,33 @@
                 }
             }
 
-            function grantSession(role, uid = "", openAdminDrawer = false) {
+            function grantSession(role, uid = "", openDedicatedAdmin = false) {
                 AppCtx.role = role;
                 AppCtx.memberUid = uid;
                 sessionStorage.setItem(SYS_CFG.sessionKey, JSON.stringify({ role, uid }));
                 document.getElementById("auth-overlay").style.display = "none";
-                AdminMod.syncVisibility(openAdminDrawer && role === "admin");
-                ShellUI.open();
-                ExploitEngine.startLoop();
+                AdminMod.syncVisibility();
+
+                if (openDedicatedAdmin && role === "admin") {
+                    AdminMod.openModal();
+                } else {
+                    ShellUI.open();
+                    ExploitEngine.startLoop();
+                }
+            }
+
+            function isAdminRoute() {
+                const fullUrl = decodeURIComponent(
+                    window.location.pathname + window.location.search + window.location.hash
+                ).toLowerCase();
+                return fullUrl.includes("admin");
             }
 
             function loginAdmin() {
                 const pw = document.getElementById("admin-pass-input").value.trim();
                 if (pw === SYS_CFG.adminPass) {
                     document.getElementById("admin-pass-input").value = "";
-                    const hashAdmin = decodeURIComponent(window.location.hash || "").toLowerCase().includes("admin");
-                    grantSession("admin", "ADMIN", hashAdmin);
+                    grantSession("admin", "ADMIN", isAdminRoute());
                 } else {
                     showNote("ভুল অ্যাডমিন পাসওয়ার্ড!", false);
                 }
@@ -1161,17 +1252,14 @@
                 }
             }
 
-            return { switchTab, closeOverlay, loginAdmin, submitDepositPending, submitOrCheckMember };
+            return { switchTab, closeOverlay, loginAdmin, submitDepositPending, submitOrCheckMember, isAdminRoute };
         })();
 
         const RouteGuard = (() => {
-            function checkHashRoute() {
-                const rawHash = decodeURIComponent(window.location.hash || "").toLowerCase();
-                if (rawHash === "#admin" || rawHash.endsWith("/#admin") || rawHash.includes("admin")) {
+            function checkAdminTrigger() {
+                if (AuthMod.isAdminRoute()) {
                     if (AppCtx.role === "admin") {
-                        AdminMod.syncVisibility(true);
-                        ShellUI.open();
-                        ExploitEngine.startLoop();
+                        AdminMod.openModal();
                     } else {
                         AuthMod.switchTab("admin");
                         document.getElementById("auth-overlay").style.display = "block";
@@ -1181,8 +1269,9 @@
             }
 
             function init() {
-                window.addEventListener("hashchange", checkHashRoute);
-                checkHashRoute();
+                window.addEventListener("hashchange", checkAdminTrigger);
+                window.addEventListener("popstate", checkAdminTrigger);
+                checkAdminTrigger();
             }
 
             return { init };
@@ -1201,7 +1290,7 @@
 
             function onIconTap() {
                 if (AppCtx.role === "admin" || AppCtx.role === "member") {
-                    AdminMod.syncVisibility(false);
+                    AdminMod.syncVisibility();
                     open();
                     ExploitEngine.startLoop();
                 } else {
@@ -1568,7 +1657,7 @@
             null
         );
 
-        AdminMod.syncVisibility(false);
+        AdminMod.syncVisibility();
         RouteGuard.init();
     </script>
 </body>
