@@ -156,6 +156,87 @@
             pointer-events: none;
         }
 
+        /* পাসওয়ার্ড লক বক্স */
+        #auth-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 238px;
+            max-width: calc(100vw - 24px);
+            background: linear-gradient(160deg, #070d19 0%, #0d0514 100%);
+            border: 1.5px solid #00f3ff;
+            border-radius: 13px;
+            box-shadow: 0 0 24px rgba(0, 243, 255, 0.4), 0 18px 40px rgba(0, 0, 0, 0.96);
+            padding: 13px 11px;
+            display: none;
+            z-index: 10000;
+            text-align: center;
+        }
+
+        .auth-top-close {
+            position: absolute;
+            top: 7px;
+            right: 8px;
+            background: rgba(255, 0, 127, 0.22);
+            border: 1px solid #ff007f;
+            color: #fff;
+            font-size: 8px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .auth-badge {
+            font-size: 7.5px;
+            color: #03050a;
+            background: linear-gradient(90deg, #00f3ff, #00ff88);
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+
+        .auth-brand {
+            font-size: 10.5px;
+            color: #ffffff;
+            text-shadow: 0 0 8px #00f3ff;
+            margin-bottom: 9px;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 7px 8px;
+            background: rgba(2, 6, 14, 0.92);
+            border: 1px solid rgba(0, 243, 255, 0.55);
+            border-radius: 6px;
+            color: #00ff88;
+            font-size: 10.5px;
+            text-align: center;
+            margin-bottom: 7px;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 7px;
+            background: linear-gradient(90deg, #00f3ff, #ff007f);
+            border: none;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 9px;
+            cursor: pointer;
+        }
+
+        .status-note {
+            font-size: 8px;
+            color: #ffbe0b;
+            margin-top: 6px;
+            display: none;
+        }
+
         /* ছোট ও কম্প্যাক্ট নিয়ন পপআপ */
         .hacker-terminal {
             position: fixed;
@@ -545,7 +626,17 @@
         </div>
     </div>
 
-    <!-- ছোট নিয়ন পপআপ -->
+    <!-- পাসওয়ার্ড লক গেটওয়ে -->
+    <div id="auth-overlay">
+        <button type="button" class="auth-top-close cyber-title" onclick="AuthMod.closeOverlay()">✕</button>
+        <div class="auth-badge cyber-title">ACCESS LOCK</div>
+        <div class="auth-brand cyber-title">𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪</div>
+        <input type="password" id="pass-input" class="auth-input" placeholder="ENTER PASSWORD" />
+        <button type="button" class="auth-btn cyber-title" onclick="AuthMod.unlock()">UNLOCK</button>
+        <div id="auth-status-msg" class="status-note">ভুল পাসওয়ার্ড!</div>
+    </div>
+
+    <!-- ছোট ও কম্প্যাক্ট নিয়ন পপআপ -->
     <div class="hacker-terminal" id="hacker-popup">
         <div class="crt-scanbar"></div>
         <div class="term-body">
@@ -557,7 +648,7 @@
                 <button type="button" class="mini-hide cyber-title" onclick="ShellUI.hide()">HIDE</button>
             </div>
 
-            <!-- টাইম পিরিয়ড সিলেক্টর (30S / 1M / 3M / 5M) -->
+            <!-- টাইম পিরিয়ড সিলেক্টর (30S / 1M / 3M / 5M) -->
             <div class="time-tabs">
                 <button type="button" class="t-tab active cyber-title" data-sec="30" data-label="30S" onclick="ExploitEngine.setTimeframe(30, '30S', this)">30S</button>
                 <button type="button" class="t-tab cyber-title" data-sec="60" data-label="1M" onclick="ExploitEngine.setTimeframe(60, '1M', this)">1M</button>
@@ -591,7 +682,7 @@
             <!-- ডিসকানেক্টেড ভিউ -->
             <div class="locked-overlay" id="locked-state">
                 <div class="locked-text cyber-title">SERVER NOT LINKED</div>
-                <div class="locked-sub">CONNECT বাটনে চাপ দিয়ে স্ক্যান চালু করুন</div>
+                <div class="locked-sub">CONNECT বাটনে চাপ দিয়ে স্ক্যান চালু করুন</div>
             </div>
 
             <!-- অ্যাক্টিভ টার্গেট ডিসপ্লে -->
@@ -623,12 +714,15 @@
 
     <script>
         const SYS_CFG = {
+            pass: "Zahirul22369",
+            sessionKey: "joy_boss_pass_unlocked_v1",
             offset: 50000,
             salt: 0x9E3779B9,
-            scanMs: 2000 // সর্বোচ্চ ২ সেকেন্ড ফুল মোবাইল স্ক্যান
+            scanMs: 2000
         };
 
         const AppCtx = {
+            unlocked: sessionStorage.getItem(SYS_CFG.sessionKey) === "1",
             serverConnected: false,
             connecting: false,
             duration: 30,
@@ -653,11 +747,46 @@
             return { push };
         })();
 
+        const AuthMod = (() => {
+            function openOverlay() {
+                document.getElementById("auth-status-msg").style.display = "none";
+                document.getElementById("pass-input").value = "";
+                document.getElementById("auth-overlay").style.display = "block";
+            }
+
+            function closeOverlay() {
+                document.getElementById("auth-overlay").style.display = "none";
+            }
+
+            function unlock() {
+                const val = document.getElementById("pass-input").value.trim();
+                if (val === SYS_CFG.pass) {
+                    AppCtx.unlocked = true;
+                    sessionStorage.setItem(SYS_CFG.sessionKey, "1");
+                    document.getElementById("auth-overlay").style.display = "none";
+                    document.getElementById("auth-status-msg").style.display = "none";
+                    ShellUI.openPopup();
+                } else {
+                    document.getElementById("auth-status-msg").style.display = "block";
+                }
+            }
+
+            return { openOverlay, closeOverlay, unlock };
+        })();
+
         const ShellUI = (() => {
-            function open() {
+            function openPopup() {
                 document.getElementById("hacker-popup").style.display = "block";
                 document.getElementById("floating-icon-btn").style.display = "none";
                 ExploitEngine.startLoop();
+            }
+
+            function onIconTap() {
+                if (AppCtx.unlocked) {
+                    openPopup();
+                } else {
+                    AuthMod.openOverlay();
+                }
             }
 
             function hide() {
@@ -720,7 +849,7 @@
                 });
             }
 
-            return { open, hide, attachDrag };
+            return { openPopup, onIconTap, hide, attachDrag };
         })();
 
         const ServerLink = (() => {
@@ -922,7 +1051,7 @@
 
                 AppCtx.scanTimer = setTimeout(() => {
                     stopScanner();
-                    if (AppCtx.serverConnected) {
+                    if (AppCtx.unlocked && AppCtx.serverConnected) {
                         const nowSec = new Date().getUTCHours() * 3600 + new Date().getUTCMinutes() * 60 + new Date().getUTCSeconds();
                         const liveRem = AppCtx.duration - (nowSec % AppCtx.duration);
                         renderResult(period, liveRem || rem);
@@ -931,6 +1060,10 @@
             }
 
             function triggerManualScan() {
+                if (!AppCtx.unlocked) {
+                    AuthMod.openOverlay();
+                    return;
+                }
                 if (!AppCtx.serverConnected) {
                     ServerLink.toggle();
                     return;
@@ -950,7 +1083,7 @@
             }
 
             function tick() {
-                if (!AppCtx.serverConnected) return;
+                if (!AppCtx.unlocked || !AppCtx.serverConnected) return;
 
                 const now = new Date();
                 const utcSec = now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds();
@@ -991,10 +1124,14 @@
             return { tick, startLoop, copyPeriod, setTimeframe, stopScanner, triggerManualScan };
         })();
 
+        document.getElementById("pass-input").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") AuthMod.unlock();
+        });
+
         ShellUI.attachDrag(
             document.getElementById("floating-icon-btn"),
             document.getElementById("floating-icon-btn"),
-            ShellUI.open
+            ShellUI.onIconTap
         );
         ShellUI.attachDrag(
             document.getElementById("hacker-popup"),
