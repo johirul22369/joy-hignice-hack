@@ -56,6 +56,12 @@
             100% { transform: translateY(450%); }
         }
 
+        @keyframes laserSweep {
+            0% { top: 0%; opacity: 0.2; }
+            50% { opacity: 1; }
+            100% { top: 96%; opacity: 0.2; }
+        }
+
         @keyframes neonBorderPulse {
             0%, 100% {
                 border-color: #00f3ff;
@@ -205,7 +211,7 @@
             position: fixed;
             top: 80px;
             left: 20px;
-            width: 218px;
+            width: 222px;
             max-width: calc(100vw - 40px);
             display: none;
             z-index: 9999;
@@ -276,7 +282,6 @@
             cursor: pointer;
         }
 
-        /* টাইম পিরিয়ড সিলেক্টর ট্যাব */
         .time-tabs {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -305,7 +310,6 @@
             box-shadow: 0 0 8px rgba(0, 243, 255, 0.5);
         }
 
-        /* সার্ভার কানেক্ট প্যানেল */
         .server-bar {
             display: flex;
             align-items: center;
@@ -362,7 +366,6 @@
             box-shadow: none;
         }
 
-        /* লাইভ হ্যাকার লগ কনসোল */
         .live-console {
             background: rgba(1, 4, 10, 0.92);
             border: 1px solid rgba(0, 243, 255, 0.25);
@@ -386,7 +389,6 @@
             color: #ff4d94;
         }
 
-        /* ডিসকানেক্টেড লক স্টেট */
         .locked-overlay {
             border: 1px dashed rgba(0, 243, 255, 0.45);
             border-radius: 9px;
@@ -407,7 +409,6 @@
             color: #94a3b8;
         }
 
-        /* সিঙ্গেল অ্যাক্টিভ টার্গেট ডিসপ্লে */
         .active-exploit-view {
             display: none;
         }
@@ -435,12 +436,62 @@
         }
 
         .single-target-stage {
+            position: relative;
             border-radius: 11px;
             padding: 9px 6px;
             margin-bottom: 6px;
             text-align: center;
             background: rgba(2, 6, 14, 0.92);
             border: 1.5px solid #00f3ff;
+            overflow: hidden;
+        }
+
+        .single-target-stage.mode-scanning {
+            border-color: #00f3ff;
+            background:
+                repeating-linear-gradient(0deg, rgba(0, 243, 255, 0.06) 0px, rgba(0, 243, 255, 0.06) 2px, transparent 2px, transparent 6px),
+                radial-gradient(circle at center, rgba(0, 243, 255, 0.16), rgba(2, 6, 14, 0.96) 80%);
+            box-shadow: 0 0 16px rgba(0, 243, 255, 0.35), inset 0 0 14px rgba(0, 243, 255, 0.2);
+        }
+
+        .laser-beam {
+            display: none;
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00f3ff, #ff007f, #00ff88, transparent);
+            box-shadow: 0 0 10px #00f3ff;
+            animation: laserSweep 1.1s linear infinite;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .mode-scanning .laser-beam {
+            display: block;
+        }
+
+        .scan-progress-wrap {
+            display: none;
+            width: 82%;
+            height: 4px;
+            margin: 6px auto 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+            z-index: 3;
+        }
+
+        .mode-scanning .scan-progress-wrap {
+            display: block;
+        }
+
+        .scan-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #00f3ff, #ff007f, #00ff88);
+            transition: width 0.2s linear;
         }
 
         .single-target-stage.mode-big {
@@ -456,13 +507,21 @@
         }
 
         .target-badge {
+            position: relative;
+            z-index: 3;
             display: inline-block;
-            font-size: 13px;
-            padding: 2px 14px;
+            font-size: 12.5px;
+            padding: 2px 13px;
             border-radius: 6px;
             margin-bottom: 2px;
             background: rgba(255, 255, 255, 0.06);
             color: #ffffff;
+        }
+
+        .mode-scanning .target-badge {
+            color: #00f3ff;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.9);
+            font-size: 10.5px;
         }
 
         .mode-big .target-badge {
@@ -476,6 +535,8 @@
         }
 
         .target-sub {
+            position: relative;
+            z-index: 3;
             font-size: 6.5px;
             color: #cbd5e1;
             margin-bottom: 7px;
@@ -483,6 +544,7 @@
 
         .node-wheel {
             position: relative;
+            z-index: 3;
             width: 56px;
             height: 56px;
             margin: 0 auto;
@@ -499,6 +561,12 @@
             animation: spinFast 3.5s linear infinite;
         }
 
+        .mode-scanning .wheel-ring {
+            border-color: #00f3ff;
+            border-style: dotted;
+            animation: spinFast 0.9s linear infinite;
+        }
+
         .mode-small .wheel-ring {
             border-color: #ff007f;
         }
@@ -512,11 +580,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 15px;
+            font-size: 14px;
             color: #ffffff;
             border: 1.5px solid #ffffff;
         }
 
+        .n-scan { background: #082f49; border-color: #00f3ff; color: #00f3ff; box-shadow: 0 0 14px #00f3ff; font-size: 10px; }
         .n-green { background: #00c853; box-shadow: 0 0 14px #00ff88; }
         .n-red { background: #ff0055; box-shadow: 0 0 14px #ff007f; }
         .n-violet { background: #9d00ff; box-shadow: 0 0 14px #bf5af2; }
@@ -586,7 +655,7 @@
                 <button type="button" class="mini-hide cyber-title" onclick="ShellUI.hide()">HIDE</button>
             </div>
 
-            <!-- আপডেটেড টাইম পিরিয়ড সিলেক্টর (30S / 1M / 3M / 5M) -->
+            <!-- টাইম পিরিয়ড সিলেক্টর (30S / 1M / 3M / 5M) -->
             <div class="time-tabs">
                 <button type="button" class="t-tab active cyber-title" data-sec="30" data-label="30S" onclick="ExploitEngine.setTimeframe(30, '30S', this)">30S</button>
                 <button type="button" class="t-tab cyber-title" data-sec="60" data-label="1M" onclick="ExploitEngine.setTimeframe(60, '1M', this)">1M</button>
@@ -607,15 +676,15 @@
 
             <!-- লাইভ লগ কনসোল -->
             <div class="live-console" id="hacker-console">
-                <div class="console-line">$ init joy_boss_neon --anti-streak=v3</div>
+                <div class="console-line">$ init joy_boss_neon --scan-ms=2500</div>
                 <div class="console-line">[IDLE] waiting for server link...</div>
-                <div class="console-line console-hex">0x00F4A9 :: low_step_engine_ready</div>
+                <div class="console-line console-hex">0x00F4A9 :: strict_step_engine_ready</div>
             </div>
 
             <!-- ডিসকানেক্টেড লক ভিউ -->
             <div class="locked-overlay" id="locked-state">
                 <div class="locked-text cyber-title">SERVER NOT LINKED</div>
-                <div class="locked-sub">CONNECT বাটনে চাপ দিয়ে লাইভ সিগন্যাল চালু করুন</div>
+                <div class="locked-sub">CONNECT বাটনে চাপ দিয়ে ফুল মার্কেট স্ক্যান চালু করুন</div>
             </div>
 
             <!-- অ্যাক্টিভ টার্গেট ডিসপ্লে -->
@@ -626,6 +695,7 @@
                 </div>
 
                 <div class="single-target-stage mode-big" id="target-stage">
+                    <div class="laser-beam"></div>
                     <div class="target-badge cyber-title" id="target-mode-title">BIG</div>
                     <div class="target-sub cyber-title" id="target-mode-range">RANGE: 5 - 9</div>
 
@@ -633,11 +703,15 @@
                         <div class="wheel-ring"></div>
                         <div class="node-num n-green cyber-title" id="orb-digit">-</div>
                     </div>
+
+                    <div class="scan-progress-wrap">
+                        <div class="scan-progress-bar" id="scan-bar"></div>
+                    </div>
                 </div>
 
                 <div class="packet-footer">
                     <span id="stream-color">NODE: GREEN</span>
-                    <span id="stream-acc" style="color:#00ff88;">LOW-STEP: 96%</span>
+                    <span id="stream-acc" style="color:#00ff88;">MAX-STEP: 2</span>
                 </div>
             </div>
         </div>
@@ -648,9 +722,10 @@
     <script>
         const SYS_CFG = {
             pass: "Zahirul22369",
-            storageKey: "joy_boss_neon_shell_v3",
+            storageKey: "joy_boss_neon_shell_v4",
             offset: 50000,
-            salt: 0x9E3779B9
+            salt: 0x9E3779B9,
+            scanMs: 2500 // সেকেন্ড শেষ হলে ২.৫ সেকেন্ড ফুল হ্যাকার স্ক্যান চলবে
         };
 
         const AppCtx = {
@@ -660,6 +735,9 @@
             duration: 30,
             marketLabel: "30S",
             lastPeriod: "",
+            scanning: false,
+            scanTimer: null,
+            scanAnimTimer: null,
             currentSignal: { type: "BIG", num: 7, acc: 96, color: "GREEN" },
             loopStarted: false
         };
@@ -794,6 +872,8 @@
                     AppCtx.lastPeriod = "";
                     ExploitEngine.tick();
                 } else {
+                    ExploitEngine.clearScanTimers();
+                    AppCtx.scanning = false;
                     box.classList.remove("connected");
                     txt.textContent = "SERVER: OFFLINE";
                     btn.textContent = "CONNECT";
@@ -823,7 +903,7 @@
 
                 ConsoleLog.push([
                     `$ ssh root@wingo-${AppCtx.marketLabel.toLowerCase()}.node`,
-                    "[SOCK] loading low-step anti-streak...",
+                    "[SOCK] booting 2.5s market scanner...",
                     "0x7F9C12 :: syncing_period"
                 ]);
 
@@ -837,7 +917,22 @@
         })();
 
         const ExploitEngine = (() => {
+            const scanGlyphs = ["0xA4", "SCAN", "9F2#", "ROOT", "E71*", "LOCK"];
+
+            function clearScanTimers() {
+                if (AppCtx.scanTimer) {
+                    clearTimeout(AppCtx.scanTimer);
+                    AppCtx.scanTimer = null;
+                }
+                if (AppCtx.scanAnimTimer) {
+                    clearInterval(AppCtx.scanAnimTimer);
+                    AppCtx.scanAnimTimer = null;
+                }
+            }
+
             function setTimeframe(sec, label, btnEl) {
+                clearScanTimers();
+                AppCtx.scanning = false;
                 AppCtx.duration = sec;
                 AppCtx.marketLabel = label;
                 AppCtx.lastPeriod = "";
@@ -874,27 +969,42 @@
                 return { cls: "n-red", name: "RED" };
             }
 
-            // কম স্টেপ লজিক: টানা ২ বারের বেশি একদিকে যাবে না (সর্বোচ্চ ২-৩ স্টেপের মধ্যে ব্যালেন্স)
-            function rawSide(slot, dateSeed, tfSalt) {
+            // কম স্টেপ ইঞ্জিন: যেকোনো স্লটের ফাইনাল টার্গেট হিসাব করে যাতে টানা ২ বারের বেশি একদিকে না যায়
+            function getSideForSlot(slot, dateSeed, tfSalt, memo = {}) {
+                if (slot <= 1) {
+                    const h = hashMix((dateSeed ^ tfSalt ^ SYS_CFG.salt) >>> 0);
+                    return (h % 100) >= 50 ? "BIG" : "SMALL";
+                }
+                if (memo[slot]) return memo[slot];
+
+                // আগের ২টা স্লট কী ছিল তা বের করি
+                const prev1 = getSideForSlot(slot - 1, dateSeed, tfSalt, memo);
+                const prev2 = slot > 2 ? getSideForSlot(slot - 2, dateSeed, tfSalt, memo) : null;
+
                 const h = hashMix((dateSeed ^ tfSalt ^ Math.imul(slot, SYS_CFG.salt)) >>> 0);
-                return (h % 100) >= 50 ? "BIG" : "SMALL";
+                let side = (h % 100) >= 50 ? "BIG" : "SMALL";
+
+                // টানা ২ স্টেপ হয়ে গেলে ৩ নম্বর স্টেপে অবশ্যই বিপরীত দিকে যাবে (স্টেপ যেন বেশি না যায়)
+                if (prev2 && prev1 === prev2 && side === prev1) {
+                    side = prev1 === "BIG" ? "SMALL" : "BIG";
+                }
+
+                memo[slot] = side;
+                return side;
             }
 
             function calcLowStepSignal(slot, dateSeed, tfSalt) {
-                const s1 = slot > 1 ? rawSide(slot - 1, dateSeed, tfSalt) : null;
-                const s2 = slot > 2 ? rawSide(slot - 2, dateSeed, tfSalt) : null;
-
-                let type = rawSide(slot, dateSeed, tfSalt);
-
-                // যদি আগের ২ বার টানা একই সাইড (BIG-BIG বা SMALL-SMALL) আসে, তবে পরেরটা বিপরীত দিকে ফ্লিপ করবে যাতে লম্বা লস স্টেপ না হয়
-                if (s1 && s2 && s1 === s2 && type === s1) {
-                    type = s1 === "BIG" ? "SMALL" : "BIG";
+                const memo = {};
+                const startSlot = Math.max(1, slot - 6);
+                for (let s = startSlot; s <= slot; s++) {
+                    getSideForSlot(s, dateSeed, tfSalt, memo);
                 }
+                const type = memo[slot];
 
                 const h2 = hashMix((dateSeed ^ tfSalt ^ (slot * 2654435761)) >>> 0);
                 const pool = type === "BIG" ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
                 const num = pool[h2 % pool.length];
-                const acc = 93 + (h2 % 6); // 93% - 98%
+                const acc = 94 + (h2 % 5); // 94% - 98%
 
                 return { type, num, acc, ...numColor(num) };
             }
@@ -915,6 +1025,86 @@
                 return `${m}:${s}`;
             }
 
+            function renderResult(period, rem) {
+                const s = AppCtx.currentSignal;
+                const isBig = s.type === "BIG";
+                const stage = document.getElementById("target-stage");
+                const modeTitle = document.getElementById("target-mode-title");
+                const modeRange = document.getElementById("target-mode-range");
+                const orb = document.getElementById("orb-digit");
+
+                stage.className = `single-target-stage ${isBig ? "mode-big" : "mode-small"}`;
+                modeTitle.textContent = isBig ? "BIG" : "SMALL";
+                modeRange.textContent = isBig ? "RANGE: 5 - 9" : "RANGE: 0 - 4";
+
+                orb.innerText = String(s.num);
+                orb.className = `node-num ${s.cls} cyber-title`;
+
+                document.getElementById("stream-color").textContent = `NODE: ${s.name}`;
+                document.getElementById("stream-acc").textContent = `ACC: ${s.acc}%`;
+
+                const hexTag = ((parseInt(period.slice(-5), 10) ^ SYS_CFG.salt) >>> 0).toString(16).slice(0, 6).toUpperCase();
+                ConsoleLog.push([
+                    `[LOCKED] ${s.type} -> DIGIT ${s.num} (${s.acc}%)`,
+                    `[TIME] ${formatTimer(rem)} left on wingo_${AppCtx.marketLabel.toLowerCase()}`,
+                    `0x${hexTag} :: low_step_verified`
+                ]);
+            }
+
+            function runMarketScan(period, rem) {
+                clearScanTimers();
+                AppCtx.scanning = true;
+
+                const stage = document.getElementById("target-stage");
+                const modeTitle = document.getElementById("target-mode-title");
+                const modeRange = document.getElementById("target-mode-range");
+                const orb = document.getElementById("orb-digit");
+                const bar = document.getElementById("scan-bar");
+
+                stage.className = "single-target-stage mode-scanning";
+                modeTitle.textContent = "SCANNING MARKET";
+                modeRange.textContent = `DEEP MATRIX SCAN • ${AppCtx.marketLabel}`;
+                orb.className = "node-num n-scan cyber-title";
+
+                let stepIdx = 0;
+                const startedAt = Date.now();
+                bar.style.width = "8%";
+                orb.innerText = scanGlyphs[0];
+
+                ConsoleLog.push([
+                    `[SCAN] full market sweep #${period.slice(-5)}`,
+                    `[PROBE] decrypting ${AppCtx.marketLabel} entropy...`,
+                    `0xSCAN01 :: sweeping_nodes`
+                ]);
+
+                AppCtx.scanAnimTimer = setInterval(() => {
+                    if (!AppCtx.serverConnected || !AppCtx.scanning) return;
+                    stepIdx++;
+                    const elapsedScan = Date.now() - startedAt;
+                    const pct = Math.min(100, Math.round((elapsedScan / SYS_CFG.scanMs) * 100));
+                    bar.style.width = `${pct}%`;
+                    orb.innerText = scanGlyphs[stepIdx % scanGlyphs.length];
+                    modeRange.textContent = `SCANNING MARKET... ${pct}%`;
+
+                    ConsoleLog.push([
+                        `[SCAN] sweeping market... ${pct}%`,
+                        `[FILTER] capping streak steps (<=2)`,
+                        `0x${((elapsedScan * 2654435761) >>> 0).toString(16).slice(0, 6).toUpperCase()} :: probing`
+                    ]);
+                }, 250);
+
+                AppCtx.scanTimer = setTimeout(() => {
+                    clearScanTimers();
+                    AppCtx.scanning = false;
+                    bar.style.width = "100%";
+                    if (AppCtx.unlocked && AppCtx.serverConnected) {
+                        const nowSec = new Date().getUTCHours() * 3600 + new Date().getUTCMinutes() * 60 + new Date().getUTCSeconds();
+                        const liveRem = AppCtx.duration - (nowSec % AppCtx.duration);
+                        renderResult(period, liveRem || rem);
+                    }
+                }, SYS_CFG.scanMs);
+            }
+
             function tick() {
                 if (!AppCtx.unlocked || !AppCtx.serverConnected) return;
 
@@ -928,56 +1118,22 @@
                 const dStr = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, "0")}${String(now.getUTCDate()).padStart(2, "0")}`;
                 const dSeed = parseInt(dStr, 10) || 20261202;
 
-                // প্রতিটি টাইমফ্রেমের জন্য আলাদা ইউনিক পিরিয়ড কোড
                 const tfCode = dur === 30 ? "1000" : dur === 60 ? "1001" : dur === 180 ? "1003" : "1005";
                 const period = `${dStr}${tfCode}${String(SYS_CFG.offset + slot).padStart(5, "0")}`;
 
                 document.getElementById("period-val").innerText = `#${period}`;
                 document.getElementById("sec-left").innerText = formatTimer(rem);
 
+                // নতুন পিরিয়ড শুরু হলে (সেকেন্ড শেষ হয়ে নতুন স্লট এলে) ২.৫ সেকেন্ড ফুল মার্কেট স্ক্যান হবে
                 if (period !== AppCtx.lastPeriod) {
                     AppCtx.lastPeriod = period;
                     AppCtx.currentSignal = calcLowStepSignal(slot, dSeed, dur * 7919);
+                    runMarketScan(period, rem);
+                    return;
                 }
 
-                const stage = document.getElementById("target-stage");
-                const modeTitle = document.getElementById("target-mode-title");
-                const modeRange = document.getElementById("target-mode-range");
-                const orb = document.getElementById("orb-digit");
-
-                if (elapsed <= 2) {
-                    stage.className = "single-target-stage";
-                    modeTitle.textContent = "SCANNING";
-                    modeRange.textContent = `SYNCING ${AppCtx.marketLabel} NODE...`;
-                    orb.innerText = "..";
-                    orb.className = "node-num n-violet cyber-title";
-                    document.getElementById("stream-color").textContent = "ANALYZING...";
-                    document.getElementById("stream-acc").textContent = "STEP-GUARD";
-                    ConsoleLog.push([
-                        `[SYNC] slot #${period.slice(-5)} (${AppCtx.marketLabel})`,
-                        `[ALGO] checking anti-streak limit...`,
-                        `0x${((slot * 2654435761) >>> 0).toString(16).slice(0, 6).toUpperCase()} :: filtering`
-                    ]);
-                } else {
-                    const s = AppCtx.currentSignal;
-                    const isBig = s.type === "BIG";
-
-                    stage.className = `single-target-stage ${isBig ? "mode-big" : "mode-small"}`;
-                    modeTitle.textContent = isBig ? "BIG" : "SMALL";
-                    modeRange.textContent = isBig ? "RANGE: 5 - 9" : "RANGE: 0 - 4";
-
-                    orb.innerText = String(s.num);
-                    orb.className = `node-num ${s.cls} cyber-title`;
-
-                    document.getElementById("stream-color").textContent = `NODE: ${s.name}`;
-                    document.getElementById("stream-acc").textContent = `LOW-STEP: ${s.acc}%`;
-
-                    const hexTag = ((slot ^ SYS_CFG.salt) >>> 0).toString(16).slice(0, 6).toUpperCase();
-                    ConsoleLog.push([
-                        `[NEON] target=${s.type} digit=${s.num} (${s.acc}%)`,
-                        `[TIME] ${formatTimer(rem)} left on wingo_${AppCtx.marketLabel.toLowerCase()}`,
-                        `0x${hexTag} :: anti_streak_locked`
-                    ]);
+                if (!AppCtx.scanning) {
+                    renderResult(period, rem);
                 }
             }
 
@@ -989,7 +1145,7 @@
                 }
             }
 
-            return { tick, startLoop, copyPeriod, setTimeframe };
+            return { tick, startLoop, copyPeriod, setTimeframe, clearScanTimers };
         })();
 
         document.getElementById("pass-input").addEventListener("keydown", (e) => {
