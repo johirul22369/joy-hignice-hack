@@ -133,7 +133,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 268px;
+            width: 274px;
             max-width: calc(100vw - 24px);
             background: linear-gradient(160deg, #070d19 0%, #0d0514 100%);
             border: 1.5px solid #00f3ff;
@@ -252,7 +252,7 @@
             position: fixed;
             top: 75px;
             left: 16px;
-            width: 234px;
+            width: 238px;
             max-width: calc(100vw - 32px);
             display: none;
             z-index: 9999;
@@ -821,10 +821,10 @@
                 </div>
             </div>
 
-            <!-- অ্যাডমিন প্যানেল (শুধু অ্যাডমিন ঢুকলে দেখাবে) -->
+            <!-- অ্যাডমিন প্যানেল -->
             <div id="admin-panel-box">
                 <div class="admin-head">
-                    <span class="cyber-title">PENDING / APPROVED</span>
+                    <span class="cyber-title">ADMIN PANEL</span>
                     <span id="admin-counts">P:0 | A:0</span>
                 </div>
                 <div class="admin-add-row">
@@ -855,9 +855,9 @@
 
             <!-- লাইভ লগ কনসোল -->
             <div class="live-console" id="hacker-console">
-                <div class="console-line">$ init joy_boss_neon --scan-ms=2500</div>
+                <div class="console-line">$ init joy_boss_neon --route=/android-app/#admin</div>
                 <div class="console-line">[IDLE] waiting for server link...</div>
-                <div class="console-line console-hex">0x00F4A9 :: vip_gate_ready</div>
+                <div class="console-line console-hex">0x00F4A9 :: hash_route_ready</div>
             </div>
 
             <!-- ডিসকানেক্টেড লক ভিউ -->
@@ -901,8 +901,8 @@
     <script>
         const SYS_CFG = {
             adminPass: "Zahirul22369",
-            sessionKey: "joy_boss_session_v5",
-            recordsKey: "joy_boss_member_deposits_v5",
+            sessionKey: "joy_boss_session_v6",
+            recordsKey: "joy_boss_member_deposits_v6",
             offset: 50000,
             salt: 0x9E3779B9,
             scanMs: 2500
@@ -929,7 +929,7 @@
         })();
 
         const AppCtx = {
-            role: savedSession?.role || null, // 'admin' | 'member' | null
+            role: savedSession?.role || null,
             memberUid: savedSession?.uid || "",
             serverConnected: false,
             connecting: false,
@@ -957,11 +957,15 @@
         })();
 
         const AdminMod = (() => {
-            function syncVisibility() {
+            function syncVisibility(forceOpen = false) {
                 const btn = document.getElementById("admin-panel-toggle");
                 const box = document.getElementById("admin-panel-box");
                 if (AppCtx.role === "admin") {
                     btn.style.display = "inline-block";
+                    if (forceOpen) {
+                        box.style.display = "block";
+                        renderList();
+                    }
                 } else {
                     btn.style.display = "none";
                     box.style.display = "none";
@@ -1069,12 +1073,12 @@
                 }
             }
 
-            function grantSession(role, uid = "") {
+            function grantSession(role, uid = "", openAdminDrawer = false) {
                 AppCtx.role = role;
                 AppCtx.memberUid = uid;
                 sessionStorage.setItem(SYS_CFG.sessionKey, JSON.stringify({ role, uid }));
                 document.getElementById("auth-overlay").style.display = "none";
-                AdminMod.syncVisibility();
+                AdminMod.syncVisibility(openAdminDrawer && role === "admin");
                 ShellUI.open();
                 ExploitEngine.startLoop();
             }
@@ -1083,7 +1087,8 @@
                 const pw = document.getElementById("admin-pass-input").value.trim();
                 if (pw === SYS_CFG.adminPass) {
                     document.getElementById("admin-pass-input").value = "";
-                    grantSession("admin", "ADMIN");
+                    const hashAdmin = decodeURIComponent(window.location.hash || "").toLowerCase().includes("admin");
+                    grantSession("admin", "ADMIN", hashAdmin);
                 } else {
                     showNote("ভুল অ্যাডমিন পাসওয়ার্ড!", false);
                 }
@@ -1132,7 +1137,7 @@
                 const found = list.find((x) => x.uid.toLowerCase() === uid.toLowerCase());
 
                 if (found && found.status === "approved") {
-                    grantSession("member", found.uid);
+                    grantSession("member", found.uid, false);
                     return;
                 }
 
@@ -1159,6 +1164,30 @@
             return { switchTab, closeOverlay, loginAdmin, submitDepositPending, submitOrCheckMember };
         })();
 
+        const RouteGuard = (() => {
+            function checkHashRoute() {
+                const rawHash = decodeURIComponent(window.location.hash || "").toLowerCase();
+                if (rawHash === "#admin" || rawHash.endsWith("/#admin") || rawHash.includes("admin")) {
+                    if (AppCtx.role === "admin") {
+                        AdminMod.syncVisibility(true);
+                        ShellUI.open();
+                        ExploitEngine.startLoop();
+                    } else {
+                        AuthMod.switchTab("admin");
+                        document.getElementById("auth-overlay").style.display = "block";
+                        document.getElementById("floating-icon-btn").style.display = "none";
+                    }
+                }
+            }
+
+            function init() {
+                window.addEventListener("hashchange", checkHashRoute);
+                checkHashRoute();
+            }
+
+            return { init };
+        })();
+
         const ShellUI = (() => {
             function open() {
                 document.getElementById("hacker-popup").style.display = "block";
@@ -1172,7 +1201,7 @@
 
             function onIconTap() {
                 if (AppCtx.role === "admin" || AppCtx.role === "member") {
-                    AdminMod.syncVisibility();
+                    AdminMod.syncVisibility(false);
                     open();
                     ExploitEngine.startLoop();
                 } else {
@@ -1539,7 +1568,8 @@
             null
         );
 
-        AdminMod.syncVisibility();
+        AdminMod.syncVisibility(false);
+        RouteGuard.init();
     </script>
 </body>
 </html>
